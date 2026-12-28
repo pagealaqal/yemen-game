@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>مبنى صنعاني ثلاثي الأبعاد — تجربة المرحلة الأولى</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0e1622;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+  #app{position:fixed;inset:0}
+  canvas{display:block;touch-action:none}
+  .panel{position:fixed;z-index:10;color:#fff;background:rgba(12,18,28,.72);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  #title{top:12px;right:12px;max-width:min(78vw,380px)}
+  #title h1{font-size:18px;margin:0 0 4px;font-weight:800}
+  #title p{font-size:12.5px;line-height:1.7;margin:0;color:#dbe7f5}
+  #stats{top:12px;left:12px;font-size:12px;line-height:1.8;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+  #bar{bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+    width:max-content;max-width:96vw;padding:8px}
+  button{appearance:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.10);color:#fff;
+    border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;cursor:pointer}
+  button:active,button.on{background:#c9973f;border-color:#e8c37a;color:#1c1408}
+  #hint{bottom:74px;left:50%;transform:translateX(-50%);font-size:12px;color:#e8f0fa;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  #loading{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;color:#fff;
+    background:linear-gradient(160deg,#16263c,#0e1622);font-size:17px;font-weight:700;text-align:center;padding:20px}
+  @media(max-width:640px){#title h1{font-size:15px}#title p{display:none}#stats{font-size:11px}#hint{display:none}}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"./three.module.js",
+  "three/addons/controls/OrbitControls.js":"./OrbitControls.js",
+  "three/addons/exporters/GLTFExporter.js":"./GLTFExporter.js"
+}}
+</script>
+<script>
+/* حارس التحميل: يمنع الشاشة الفارغة ويعطي رسالة مفهومة بدل الصمت */
+(function(){
+  var shown = false;
+  function fail(msg){
+    if (shown) return; shown = true;
+    var el = document.getElementById('loading');
+    if (!el) { el = document.createElement('div'); el.id='loading'; document.body.appendChild(el); }
+    el.style.display = 'flex';
+    el.style.flexDirection = 'column';
+    el.style.gap = '10px';
+    el.innerHTML = '<div>تعذّر تشغيل النموذج</div><div style="font-size:13px;font-weight:400;max-width:32em;line-height:1.7">' + msg + '</div>';
+  }
+  window.addEventListener('error', function(e){
+    var t = e && e.target;
+    if (t && t.tagName === 'SCRIPT') { fail('ملف محرّك العرض لم يُحمّل من مجلد vendor. تأكد من رفع مجلد vendor كاملاً مع index.html.'); return; }
+    if (e && e.message) fail('خطأ في التنفيذ: ' + e.message);
+  }, true);
+  window.addEventListener('unhandledrejection', function(e){
+    var r = e && e.reason;
+    fail('تعذّر تحميل وحدة من مجلد vendor. ' + (r && r.message ? r.message : ''));
+  });
+  setTimeout(function(){
+    if (document.getElementById('loading') && !window.__firstFrame) {
+      fail('لم يبدأ العرض خلال 12 ثانية. إما أن المتصفح لا يدعم WebGL2، أو أن ملفات vendor لم تُرفع بجانب index.html.');
+    }
+  }, 12000);
+})();
+</script>
+</head>
+<body>
+<div id="loading">جارٍ بناء المبنى الصنعاني…</div>
+<div id="app"></div>
+<div class="panel" id="title">
+  <h1>بيت برجي من صنعاء القديمة</h1>
+  <p>نموذج تفاعلي حقيقي: حجر وطين وطوب وجص أبيض وقمريات ملونة ومشربية وباب خشبي.
+     الخامات مولّدة إجرائياً داخل الملف — بلا أصول مدفوعة. اسحب للتدوير، وقرّب بإصبعين أو بعجلة الفأرة.</p>
+</div>
+<div class="panel" id="stats">FPS: —<br>Triangles: —<br>Load: 1 file</div>
+<div class="panel" id="hint">اسحب للتدوير حول المبنى • قرّب للتفاصيل • انقر القطعة الزخرفية لتكبيرها</div>
+<div class="panel" id="bar">
+  <button id="btnBuilding" class="on">المبنى</button>
+  <button id="btnOrnament">القطعة الزخرفية</button>
+  <button id="btnDoor">الباب والقمرية</button>
+  <button id="btnSun">غروب</button>
+  <button id="btnSpin" class="on">تدوير تلقائي</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------- renderer / scene / camera ---------- */
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fc7e8);
+scene.fog = new THREE.Fog(0x9fc7e8, 55, 140);
+
+const camera = new THREE.PerspectiveCamera(46, innerWidth/innerHeight, 0.1, 300);
+camera.position.set(15, 10, 19);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 5.4, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 3.2;
+controls.maxDistance = 55;
+controls.maxPolarAngle = Math.PI * 0.52;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.55;
+
+const hemi = new THREE.HemisphereLight(0xcfe6ff, 0x8a6f4d, 0.95);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.6);
+sun.position.set(22, 30, 14);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -22; sun.shadow.camera.right = 22;
+sun.shadow.camera.top = 26;  sun.shadow.camera.bottom = -10;
+sun.shadow.camera.far = 90;  sun.shadow.bias = -0.0004;
+scene.add(sun);
+const lanternLight = new THREE.PointLight(0xffb45e, 0, 14, 1.8);
+lanternLight.position.set(0, 3.4, 4.6);
+scene.add(lanternLight);
+
+/* ---------- procedural textures (no external assets) ---------- */
+function canvasTex(w, h, draw, rx=1, ry=1){
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+const rnd = (()=>{ let s=1234567; return ()=> (s = (s*16807)%2147483647) / 2147483647; })();
+function speckle(g,w,h,n,alpha){
+  for(let i=0;i<n;i++){ g.fillStyle = `rgba(${rnd()>0.5?255:0},${rnd()>0.5?240:10},220,${alpha*rnd()})`;
+    g.fillRect(rnd()*w, rnd()*h, 1+rnd()*2, 1+rnd()*2); }
+}
+const stoneTex = canvasTex(512,512,(g,w,h)=>{
+  g.fillStyle='#6f5f4a'; g.fillRect(0,0,w,h);
+  const rows=6, rh=h/rows;
+  for(let r=0;r<rows;r++){ let x = (r%2)*-40;
+    while(x<w){ const bw=90+rnd()*80, tone=118+rnd()*46;
+      g.fillStyle=`rgb(${tone+18},${tone-2},${tone-38})`;
+      g.beginPath(); g.roundRect(x+3, r*rh+3, bw-6, rh-6, 9); g.fill();
+      g.fillStyle='rgba(255,244,214,.16)'; g.fillRect(x+6, r*rh+5, bw-12, 5);
+      g.fillStyle='rgba(30,20,10,.28)'; g.fillRect(x+6, (r+1)*rh-9, bw-12, 5);
+      x+=bw; } }
+  speckle(g,w,h,2600,.20);
+},2,1);
+const brickTex = canvasTex(512,512,(g,w,h)=>{
+  g.fillStyle='#7c5238'; g.fillRect(0,0,w,h);
+  const rows=14, rh=h/rows;
+  for(let r=0;r<rows;r++){ let x=(r%2)*-32;
+    while(x<w){ const bw=58+rnd()*26, tone=128+rnd()*52;
+      g.fillStyle=`rgb(${tone+34},${tone-16},${tone-58})`;
+      g.fillRect(x+2, r*rh+2, bw-4, rh-4);
+      g.fillStyle='rgba(255,230,190,.13)'; g.fillRect(x+3, r*rh+3, bw-6, 3);
+      x+=bw; } }
+  for(let i=0;i<26;i++){ g.fillStyle=`rgba(238,228,205,${0.05+rnd()*0.13})`;
+    g.beginPath(); g.ellipse(rnd()*w, rnd()*h, 26+rnd()*70, 12+rnd()*34, rnd()*3, 0, 7); g.fill(); }
+  speckle(g,w,h,3200,.18);
+},2,1.4);
+const gypsumTex = canvasTex(512,256,(g,w,h)=>{
+  g.fillStyle='#f2ead8'; g.fillRect(0,0,w,h);
+  g.strokeStyle='rgba(150,132,102,.85)'; g.lineWidth=4;
+  g.strokeRect(10,10,w-20,h-20); g.strokeRect(26,26,w-52,h-52);
+  const n=8, cw=(w-52)/n;
+  for(let i=0;i<n;i++){ const cx=26+cw*(i+.5), cy=h/2;
+    g.save(); g.translate(cx,cy); g.rotate(Math.PI/4);
+    g.strokeRect(-cw*.30,-cw*.30,cw*.60,cw*.60);
+    g.strokeRect(-cw*.17,-cw*.17,cw*.34,cw*.34); g.restore();
+    g.beginPath(); g.arc(cx,cy,7,0,7); g.fillStyle='rgba(150,132,102,.9)'; g.fill(); }
+  speckle(g,w,h,900,.10);
+},3,1);
+const woodTex = canvasTex(256,512,(g,w,h)=>{
+  g.fillStyle='#5d3d22'; g.fillRect(0,0,w,h);
+  const planks=5, pw=w/planks;
+  for(let p=0;p<planks;p++){ const tone=82+rnd()*30;
+    g.fillStyle=`rgb(${tone+26},${tone-8},${tone-42})`; g.fillRect(p*pw+2,0,pw-4,h);
+    g.strokeStyle='rgba(35,20,8,.55)'; g.lineWidth=2;
+    for(let i=0;i<9;i++){ g.beginPath(); const x=p*pw+5+rnd()*(pw-10);
+      g.moveTo(x,0); g.bezierCurveTo(x+4,h*.33,x-4,h*.66,x+2,h); g.stroke(); } }
+  speckle(g,w,h,700,.14);
+});
+const qamariyaTex = canvasTex(256,256,(g,w,h)=>{
+  g.clearRect(0,0,w,h);
+  const cx=w/2, cy=h-8, R=w/2-6;
+  const cols=['#e8a13a','#2e8f86','#b83a48','#e8d27a','#3a6ea8','#d96f32','#57a773','#c94f7c'];
+  const seg=9;
+  for(let i=0;i<seg;i++){ const a0=Math.PI + i*Math.PI/seg, a1=Math.PI + (i+1)*Math.PI/seg;
+    g.beginPath(); g.moveTo(cx,cy); g.arc(cx,cy,R,a0,a1); g.closePath();
+    g.fillStyle=cols[i%cols.length]; g.globalAlpha=.92; g.fill();
+    g.globalAlpha=1; g.strokeStyle='#f4ecd9'; g.lineWidth=7; g.stroke(); }
+  for(const rr of [R*.38,R*.68]){ g.beginPath(); g.arc(cx,cy,rr,Math.PI,2*Math.PI);
+    g.strokeStyle='#f4ecd9'; g.lineWidth=6; g.stroke(); }
+  g.beginPath(); g.arc(cx,cy,R*.20,Math.PI,2*Math.PI);
+  g.fillStyle='#f0c94e'; g.fill(); g.strokeStyle='#f4ecd9'; g.lineWidth=6; g.stroke();
+  g.beginPath(); g.arc(cx,cy,R,Math.PI,2*Math.PI);
+  g.strokeStyle='#f7f1df'; g.lineWidth=13; g.stroke();
+});
+qamariyaTex.wrapS = qamariyaTex.wrapT = THREE.ClampToEdgeWrapping;
+const medallionTex = canvasTex(384,384,(g,w,h)=>{
+  g.clearRect(0,0,w,h);
+  const cx=w/2, cy=h/2, cols=['#e8a13a','#2e8f86','#b83a48','#e8d27a','#3a6ea8','#d96f32'];
+  for(let ring=0; ring<3; ring++){ const r0=34+ring*48, seg=12+ring*6;
+    for(let i=0;i<seg;i++){ const a0=i*2*Math.PI/seg, a1=(i+1)*2*Math.PI/seg;
+      g.beginPath(); g.arc(cx,cy,r0+44,a0,a1); g.arc(cx,cy,r0,a1,a0,true); g.closePath();
+      g.fillStyle=cols[(i+ring)%cols.length]; g.globalAlpha=.94; g.fill();
+      g.globalAlpha=1; g.strokeStyle='#f4ecd9'; g.lineWidth=5; g.stroke(); } }
+  g.beginPath(); g.arc(cx,cy,32,0,7); g.fillStyle='#f0c94e'; g.fill();
+  g.strokeStyle='#f7f1df'; g.lineWidth=8; g.stroke();
+  g.beginPath(); g.arc(cx,cy,178,0,7); g.strokeStyle='#f7f1df'; g.lineWidth=14; g.stroke();
+});
+medallionTex.wrapS = medallionTex.wrapT = THREE.ClampToEdgeWrapping;
+const pavingTex = canvasTex(512,512,(g,w,h)=>{
+  g.fillStyle='#8d7c62'; g.fillRect(0,0,w,h);
+  const n=4, s=w/n;
+  for(let i=0;i<n;i++) for(let j=0;j<n;j++){ const tone=128+rnd()*34;
+    g.fillStyle=`rgb(${tone+16},${tone-4},${tone-40})`;
+    g.beginPath(); g.roundRect(i*s+4,j*s+4,s-8,s-8,10); g.fill(); }
+  speckle(g,w,h,2400,.16);
+},10,10);
+
+/* ---------- materials & helpers ---------- */
+const M = {
+  stone:  new THREE.MeshStandardMaterial({ map:stoneTex, bumpMap:stoneTex, bumpScale:.6, roughness:.95 }),
+  brick:  new THREE.MeshStandardMaterial({ map:brickTex, bumpMap:brickTex, bumpScale:.45, roughness:.96 }),
+  gypsum: new THREE.MeshStandardMaterial({ map:gypsumTex, bumpMap:gypsumTex, bumpScale:.35, roughness:.85 }),
+  white:  new THREE.MeshStandardMaterial({ color:0xf4ecd9, roughness:.85 }),
+  wood:   new THREE.MeshStandardMaterial({ map:woodTex, bumpMap:woodTex, bumpScale:.3, roughness:.9 }),
+  darkWood:new THREE.MeshStandardMaterial({ color:0x4a3018, roughness:.9 }),
+  glassDark:new THREE.MeshStandardMaterial({ color:0x1d2c38, roughness:.25, metalness:.35 }),
+  brass:  new THREE.MeshStandardMaterial({ color:0xc9973f, roughness:.35, metalness:.85 }),
+  qamariya:new THREE.MeshStandardMaterial({ map:qamariyaTex, transparent:true, side:THREE.DoubleSide,
+             emissive:0xffffff, emissiveMap:qamariyaTex, emissiveIntensity:.34, roughness:.4 }),
+  medallion:new THREE.MeshStandardMaterial({ map:medallionTex, transparent:true, side:THREE.DoubleSide,
+             emissive:0xffffff, emissiveMap:medallionTex, emissiveIntensity:.34, roughness:.4 }),
+};
+function box(w,h,d,mat,x=0,y=0,z=0,parent=scene){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat);
+  m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true;
+  parent.add(m); return m;
+}
+function plane(w,h,mat,x,y,z,parent){
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), mat);
+  m.position.set(x,y,z); m.receiveShadow = true; parent.add(m); return m;
+}
+
+/* ---------- ground & surroundings ---------- */
+const ground = new THREE.Mesh(new THREE.CircleGeometry(46, 48),
+  new THREE.MeshStandardMaterial({ map:pavingTex, roughness:1 }));
+ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+
+for (let i=0;i<7;i++){ // distant old-city silhouettes + hills
+  const a = (i/7)*Math.PI*2 + .4, r = 34 + (i%3)*6;
+  const hgt = 6 + (i%4)*2.2;
+  const b = box(6+(i%3)*2, hgt, 6, M.brick, Math.cos(a)*r, hgt/2, Math.sin(a)*r - 6);
+  b.rotation.y = a; b.castShadow = false;
+  box(6.4+(i%3)*2, .5, 6.4, M.white, b.position.x, hgt+.25, b.position.z).rotation.y = a;
+}
+for (const [x,z,s] of [[-52,-46,30],[38,-58,38],[0,-72,46]]){
+  const hill = new THREE.Mesh(new THREE.ConeGeometry(s, s*.42, 7),
+    new THREE.MeshStandardMaterial({ color:0x9a7d5c, roughness:1, flatShading:true }));
+  hill.position.set(x, s*.18, z); scene.add(hill);
+}
+
+/* ---------- the Sanaani tower house ---------- */
+const house = new THREE.Group(); scene.add(house);
+const W = 7.4, D = 6.2;
+box(W+.7, .55, D+.7, M.stone, 0, .27, 0, house);                 // plinth
+box(W, 3.1, D, M.stone, 0, 2.1, 0, house);                        // stone base
+box(W+.34, .42, D+.34, M.gypsum, 0, 3.86, 0, house);              // gypsum band
+const floorH = 2.55, floors = 4;
+for (let f=0; f<floors; f++){
+  const shrink = f*.16, y = 4.07 + floorH*(f+.5);
+  box(W-shrink, floorH, D-shrink, M.brick, 0, y, 0, house);
+  box(W-shrink+.30, .34, D-shrink+.30, M.gypsum, 0, y+floorH/2+.05, 0, house);
+  for (const sx of [-1,1]) for (const sz of [-1,1])               // white corner quoins
+    box(.34, floorH, .34, M.white, sx*(W-shrink)/2, y, sz*(D-shrink)/2, house);
+}
+const topY = 4.07 + floorH*floors + .22;
+box(W-.5, .3, D-.5, M.stone, 0, topY, 0, house);                  // roof terrace
+/* parapet with white merlons */
+for (const [w,d,x,z] of [[W-.4,.28,0,(D-.5)/2],[W-.4,.28,0,-(D-.5)/2],
+                         [.28,D-.4,(W-.5)/2,0],[.28,D-.4,-(W-.5)/2,0]])
+  box(w,.85,d,M.brick,x,topY+.55,z,house);
+const merlonGeo = new THREE.ConeGeometry(.30,.62,4);
+for (let x=-(W/2-.5); x<=W/2-.4; x+=.92) for (const z of [(D-.5)/2,-(D-.5)/2]){
+  const m=new THREE.Mesh(merlonGeo,M.white); m.position.set(x,topY+1.28,z);
+  m.rotation.y=Math.PI/4; m.castShadow=true; house.add(m); }
+for (let z=-(D/2-.6); z<=D/2-.5; z+=.92) for (const x of [(W-.5)/2,-(W-.5)/2]){
+  const m=new THREE.Mesh(merlonGeo,M.white); m.position.set(x,topY+1.28,z);
+  m.rotation.y=Math.PI/4; m.castShadow=true; house.add(m); }
+/* mafraj (top reception room) */
+const mafraj = new THREE.Group(); mafraj.position.set(-.6, topY+.15, -.5); house.add(mafraj);
+box(4.4,2.5,3.6,M.brick,0,1.25,0,mafraj);
+box(4.75,.34,3.95,M.gypsum,0,2.66,0,mafraj);
+box(4.5,.22,3.7,M.white,0,2.94,0,mafraj);
+
+/* windows: white gypsum surround + dark glass + coloured qamariya arch */
+function windowUnit(parent, x, y, z, ry=0, s=1){
+  const g = new THREE.Group(); g.position.set(x,y,z); g.rotation.y = ry; g.scale.setScalar(s);
+  parent.add(g);
+  box(1.06,1.62,.10,M.white,0,0,0,g);
+  box(.84,1.06,.12,M.darkWood,0,-.20,.015,g);
+  plane(.70,.92,M.glassDark,0,-.20,.085,g);
+  box(.05,.92,.03,M.darkWood,0,-.20,.10,g);
+  box(.70,.05,.03,M.darkWood,0,-.20,.10,g);
+  plane(.92,.52,M.qamariya,0,.56,.085,g);                        // qamariya
+  box(1.2,.13,.22,M.white,0,-.88,.04,g);                          // sill
+  box(.30,1.02,.05,M.wood,-.72,-.20,.03,g).rotation.y = .38;      // shutters
+  box(.30,1.02,.05,M.wood, .72,-.20,.03,g).rotation.y = -.38;
+  return g;
+}
+for (let f=0; f<floors; f++){
+  const y = 4.07 + floorH*(f+.52), shrink=f*.16, fz=(D-shrink)/2+.03, sx=(W-shrink)/2+.03;
+  for (const x of [-2.35,0,2.35]) if (!(f===2 && x===0)) windowUnit(house,x,y,fz,0, f===3?1.08:.96);
+  for (const z of [-1.7,1.7]){ windowUnit(house, sx,y,z, Math.PI/2,.9);
+                               windowUnit(house,-sx,y,z,-Math.PI/2,.9); }
+  for (const x of [-2.35,2.35]) windowUnit(house,x,y,-fz,Math.PI,.9);
+}
+for (const x of [-1.45,0,1.45]) windowUnit(mafraj,x,1.32,1.83,0,1.12);
+windowUnit(house,-2.4,2.35,D/2+.03,0,.8);
+windowUnit(house, 2.4,2.35,D/2+.03,0,.8);
+
+/* mashrabiya: wooden lattice balcony, third floor centre */
+const mash = new THREE.Group(); mash.position.set(0, 4.07+floorH*2.52, D/2+.42); house.add(mash);
+box(1.7,.16,1.0,M.darkWood,0,-.95,0,mash);
+box(1.7,.16,1.0,M.darkWood,0, 1.02,0,mash);
+box(1.86,.34,1.14,M.gypsum,0,1.26,0,mash);
+for (let i=-3;i<=3;i++){ box(.07,1.9,.07,M.wood,i*.24,0,.46,mash);
+                         box(.07,1.9,.07,M.wood,-.81,0,i*.13,mash);
+                         box(.07,1.9,.07,M.wood, .81,0,i*.13,mash); }
+for (let i=-3;i<=3;i++) box(1.66,.07,.07,M.wood,0,i*.27,.46,mash);
+plane(1.5,1.8,M.glassDark,0,0,-.1,mash);
+
+/* arched wooden door with studs, steps and lanterns */
+const doorG = new THREE.Group(); doorG.position.set(0,0,D/2+.04); house.add(doorG);
+const archShape = new THREE.Shape();
+archShape.moveTo(-.85,0); archShape.lineTo(-.85,1.9);
+archShape.absarc(0,1.9,.85,Math.PI,0,true); archShape.lineTo(.85,0); archShape.closePath();
+const doorSurround = new THREE.Mesh(new THREE.ShapeGeometry(archShape), M.white);
+doorSurround.scale.set(1.22,1.1,1); doorSurround.position.y=.42; doorG.add(doorSurround);
+const door = new THREE.Mesh(new THREE.ShapeGeometry(archShape), M.wood);
+door.position.set(0,.5,.05); door.castShadow=true; doorG.add(door);
+plane(1.25,.72,M.qamariya,0,2.86,.10,doorG);
+box(.06,2.3,.05,M.darkWood,0,1.62,.09,doorG);
+for (const sx of [-.42,.42]) for (let i=0;i<5;i++){
+  const stud=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),M.brass);
+  stud.position.set(sx,.85+i*.42,.11); doorG.add(stud); }
+const knocker=new THREE.Mesh(new THREE.TorusGeometry(.17,.035,10,24),M.brass);
+knocker.position.set(.42,1.75,.16); doorG.add(knocker);
+for (let i=0;i<3;i++) box(2.6-i*.35,.22,.62,M.stone,0,.11+i*.22,D/2+.55-i*.24,house);
+const lanterns=[];
+for (const sx of [-1.55,1.55]){
+  const lg=new THREE.Group(); lg.position.set(sx,3.55,D/2+.55); house.add(lg);
+  box(.05,.5,.05,M.darkWood,0,.28,-.22,lg);
+  const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.17,.23,.42,6),
+    new THREE.MeshStandardMaterial({color:0xffc978,emissive:0xff9a3c,emissiveIntensity:.25,roughness:.5}));
+  lamp.castShadow=true; lg.add(lamp);
+  const cap=new THREE.Mesh(new THREE.ConeGeometry(.3,.24,6),M.brass);
+  cap.position.y=.33; lg.add(cap); lanterns.push(lg);
+}
+/* rain spouts */
+for (const x of [-2.8,2.8]){
+  const spout=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,1.1,8),M.wood);
+  spout.rotation.x=Math.PI/2.25; spout.position.set(x,topY+.35,D/2+.35);
+  spout.castShadow=true; house.add(spout);
+}
+
+/* ---------- independent ornamental piece ---------- */
+const ornament = new THREE.Group(); ornament.position.set(8.6,0,2.4); ornament.rotation.y=-.5;
+scene.add(ornament);
+box(2.5,.5,1.1,M.stone,0,.25,0,ornament);
+box(.5,1.15,.5,M.stone,-.8,1.05,0,ornament);
+box(.5,1.15,.5,M.stone, .8,1.05,0,ornament);
+const panel = box(2.6,3.1,.24,M.gypsum,0,3.2,0,ornament);
+box(2.86,.3,.36,M.white,0,4.9,0,ornament);
+box(2.86,.3,.36,M.white,0,1.5,0,ornament);
+const medallion = plane(1.95,1.95,M.medallion,0,3.55,.16,ornament);
+plane(1.5,.85,M.qamariya,0,1.95,.16,ornament);
+for (const sx of [-1.15,1.15]){
+  const fin=new THREE.Mesh(new THREE.SphereGeometry(.19,14,10),M.brass);
+  fin.position.set(sx,5.25,0); fin.castShadow=true; ornament.add(fin);
+}
+
+/* a few clay pots with greenery by the door */
+for (const [x,z] of [[-2.2,4.6],[2.2,4.6],[-3.4,3.9]]){
+  const pot=new THREE.Mesh(new THREE.CylinderGeometry(.34,.26,.55,12),
+    new THREE.MeshStandardMaterial({color:0xa85f3d,roughness:.95}));
+  pot.position.set(x,.28,z); pot.castShadow=true; scene.add(pot);
+  const bush=new THREE.Mesh(new THREE.IcosahedronGeometry(.48,1),
+    new THREE.MeshStandardMaterial({color:0x4d7a3a,roughness:1,flatShading:true}));
+  bush.position.set(x,.92,z); bush.castShadow=true; scene.add(bush);
+}
+
+/* ---------- camera flights, day/sunset, picking ---------- */
+let flight=null;
+function flyTo(pos,target){
+  flight={ p0:camera.position.clone(), p1:new THREE.Vector3(...pos),
+           t0:controls.target.clone(), t1:new THREE.Vector3(...target), k:0 };
+}
+const btns={ building:btnBuilding, ornament:btnOrnament, door:btnDoor };
+function setActive(name){ for(const k in btns) btns[k].classList.toggle('on',k===name); }
+btnBuilding.onclick=()=>{ setActive('building'); flyTo([15,10,19],[0,5.4,0]); };
+btnOrnament.onclick=()=>{ setActive('ornament'); flyTo([11.6,3.6,8.2],[8.6,3.1,2.4]); };
+btnDoor.onclick=()=>{ setActive('door'); flyTo([3.4,3.0,11.5],[0,2.6,3.1]); };
+let sunset=false;
+btnSun.onclick=()=>{
+  sunset=!sunset; btnSun.textContent=sunset?'نهار':'غروب'; btnSun.classList.toggle('on',sunset);
+  scene.background.set(sunset?0xf2a56b:0x9fc7e8);
+  scene.fog.color.copy(scene.background);
+  sun.color.set(sunset?0xff9a4d:0xfff1d6);
+  sun.position.set(sunset?-20:22, sunset?9:30, 14);
+  sun.intensity=sunset?2.0:2.6; hemi.intensity=sunset?.55:.95;
+  lanternLight.intensity=sunset?26:0;
+  M.qamariya.emissiveIntensity=M.medallion.emissiveIntensity=sunset?.95:.34;
+};
+btnSpin.onclick=()=>{ controls.autoRotate=!controls.autoRotate;
+  btnSpin.classList.toggle('on',controls.autoRotate); };
+renderer.domElement.addEventListener('pointerdown',()=>{
+  if(controls.autoRotate){ controls.autoRotate=false; btnSpin.classList.remove('on'); }
+},{ once:false });
+
+const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let downAt=0;
+renderer.domElement.addEventListener('pointerdown',e=>downAt=performance.now());
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(performance.now()-downAt>260) return;
+  ptr.set((e.clientX/innerWidth)*2-1, -(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(ptr,camera);
+  if(ray.intersectObject(ornament,true).length) btnOrnament.onclick();
+  else if(ray.intersectObject(doorG,true).length) btnDoor.onclick();
+});
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+/* ---------- loop + stats ---------- */
+const stats=document.getElementById('stats');
+let frames=0,lastStat=performance.now(),fps=0,firstFrame=true;
+const clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+  lanterns.forEach((l,i)=>{ l.rotation.z=Math.sin(t*1.4+i*2)*.05; });
+  medallion.rotation.z=Math.sin(t*.25)*.02;
+  if(flight){
+    flight.k=Math.min(1,flight.k+.022);
+    const e=1-Math.pow(1-flight.k,3);
+    camera.position.lerpVectors(flight.p0,flight.p1,e);
+    controls.target.lerpVectors(flight.t0,flight.t1,e);
+    if(flight.k>=1) flight=null;
+  }
+  controls.update();
+  renderer.render(scene,camera);
+  if(firstFrame){ firstFrame=false; window.__firstFrame=true; document.getElementById('loading').remove(); }
+  frames++;
+  const now=performance.now();
+  if(now-lastStat>=500){
+    fps=Math.round(frames*1000/(now-lastStat)); frames=0; lastStat=now;
+    stats.innerHTML=`FPS: ${fps}<br>Triangles: ${renderer.info.render.triangles.toLocaleString('en')}<br>Load: 1 file + Three.js CDN`;
+  }
+}
+animate();
+</script>
+</body>
+</html>
