@@ -1092,7 +1092,7 @@ function animate(){
     fps=Math.round(frames*1000/(now-lastStat));frames=0;lastStat=now;
     stats.innerHTML='Sana\'a v2<br>FPS: '+fps+'<br>Triangles: '+renderer.info.render.triangles.toLocaleString('en')+
       '<br>Quality: '+quality+' / '+QUALITY[quality].texture+
-      '<br>Load: 1 file + Three.js CDN';
+      '<br>Load: local Three.js, no CDN';
   }
 }
 animate();
