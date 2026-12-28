@@ -100,7 +100,8 @@ scene.background = new THREE.Color(0x9fc7e8);
 scene.fog = new THREE.Fog(0x9fc7e8, 55, 140);
 
 const camera = new THREE.PerspectiveCamera(46, innerWidth/innerHeight, 0.1, 300);
-camera.position.set(15, 10, 19);
+const portrait = innerWidth < innerHeight;
+camera.position.set(...(portrait ? [20, 13, 26] : [15, 10, 19]));
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 5.4, 0);
@@ -407,7 +408,7 @@ function flyTo(pos,target){
 }
 const btns={ building:btnBuilding, ornament:btnOrnament, door:btnDoor };
 function setActive(name){ for(const k in btns) btns[k].classList.toggle('on',k===name); }
-btnBuilding.onclick=()=>{ setActive('building'); flyTo([15,10,19],[0,5.4,0]); };
+btnBuilding.onclick=()=>{ setActive('building'); flyTo(innerWidth < innerHeight ? [20,13,26] : [15,10,19],[0,5.4,0]); };
 btnOrnament.onclick=()=>{ setActive('ornament'); flyTo([11.6,3.6,8.2],[8.6,3.1,2.4]); };
 btnDoor.onclick=()=>{ setActive('door'); flyTo([3.4,3.0,11.5],[0,2.6,3.1]); };
 let sunset=false;
@@ -465,7 +466,7 @@ function animate(){
   const now=performance.now();
   if(now-lastStat>=500){
     fps=Math.round(frames*1000/(now-lastStat)); frames=0; lastStat=now;
-    stats.innerHTML=`FPS: ${fps}<br>Triangles: ${renderer.info.render.triangles.toLocaleString('en')}<br>Load: 1 file + Three.js CDN`;
+    stats.innerHTML=`FPS: ${fps}<br>Triangles: ${renderer.info.render.triangles.toLocaleString('en')}<br>Load: local Three.js, no CDN`;
   }
 }
 animate();
