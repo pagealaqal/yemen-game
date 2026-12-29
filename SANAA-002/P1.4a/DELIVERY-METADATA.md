@@ -8,6 +8,6 @@
 - Actual acceptance command: `node --test SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs`.
 - No `main`, r1, P1.2, P1.3, `sanaa-bridge.js`, or camera/player wiring is changed. No merge has occurred.
 - Security scope: no timers, animation frames, listeners, network, secret reads, `eval`, or process execution in the new module.
-- Size decision: the owner delegated the technical decision to Manus 2. The original `<=180` line cap is waived for this isolated delivery because the 124-line resolver and 84-line acceptance test keep the bridge contract, fail-closed checks, and reproductions readable; no line compression will be used to hide safety logic. The measured total is 208 new lines for those two files.
+- Size decision: the owner delegated the technical decision to Manus 2. The original `<=180` line cap is waived for this isolated delivery because the 129-line resolver and 88-line acceptance test keep the bridge contract, fail-closed checks, and reproductions readable; no line compression will be used to hide safety logic. The measured total is 217 new lines for those two files.
 - Delivery artifacts are regenerated from the current branch base; any earlier patch based on another commit is not authoritative.
 - Rollback: reset the isolated branch to `e8433c14c55b56d13764705d754695e9a6b7561c` or revert the P1.4a commits.
