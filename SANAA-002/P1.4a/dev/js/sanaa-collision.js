@@ -1,119 +1,124 @@
 (() => {
   'use strict';
 
-  const PLAYER_RADIUS = 0.35;
-  const GROUND_EPS = 0.05;
-  const MAX_RESOLVE_ITERS = 3;
-  const MAX_SUBSTEP_DIST = 0.35;
-  const AREA = Object.freeze({ minX: -1050, maxX: 750, minZ: -1050, maxZ: 1260 });
-  const finite = (value) => typeof value === 'number' && Number.isFinite(value);
-  const finiteVec = (value) => Boolean(value && typeof value === 'object' && finite(value.x) && finite(value.y) && finite(value.z));
-  const cloneVec = (value) => ({ x: value.x, y: value.y, z: value.z });
-  const freezeVec = (value) => Object.freeze({ x: value.x, y: value.y, z: value.z });
-  const freezeResult = (result) => Object.freeze({
-    ...result,
-    position: freezeVec(result.position),
-    normal: freezeVec(result.normal),
+  const DEFAULT_BOUNDS = Object.freeze({ minX: -1050, maxX: 750, minZ: -1050, maxZ: 1260 });
+  const CONFIG = Object.freeze({
+    PLAYER_RADIUS: 0.35, GROUND_EPS: 0.05, MAX_RESOLVE_ITERS: 3, MAX_SUBSTEP_DIST: 0.35, MAX_SUBSTEPS: 32, MAX_DEPTH_RATIO: 2,
   });
-  const defaultBounds = () => AREA;
-  const defaultIsBlocked = () => false;
-  const defaultQueryCircle = () => ({ blocked: false, normal: { x: 0, y: 0, z: 0 }, depth: 0 });
-  const defaultGroundHeightAt = () => 0;
+  const isFin = (v) => typeof v === 'number' && Number.isFinite(v);
+  const validVec3 = (p) => Boolean(p && typeof p === 'object' && isFin(p.x) && isFin(p.y) && isFin(p.z));
+  const validBounds = (b, r) => Boolean(b && typeof b === 'object' && isFin(b.minX) && isFin(b.maxX) && isFin(b.minZ) && isFin(b.maxZ) && b.minX + r <= b.maxX - r && b.minZ + r <= b.maxZ - r);
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const freezeRes = (ok, reason, pos, blocked, grounded, groundY, hit, nx, nz, depth, clamped, degraded, degReason) => Object.freeze({
+    ok, reason: reason || null, position: Object.freeze({ x: pos.x, y: pos.y, z: pos.z }), blocked: Boolean(blocked), grounded: Boolean(grounded), groundY,
+    hit: Boolean(hit), normal: Object.freeze({ x: nx, z: nz }), depth, clampedByBounds: Boolean(clamped), degraded: Boolean(degraded), degradedReason: degReason || null,
+  });
 
-  function readBounds(source) {
-    const bounds = typeof source === 'function' ? source() : source;
-    if (!bounds || !finite(bounds.minX) || !finite(bounds.maxX) || !finite(bounds.minZ) || !finite(bounds.maxZ) || bounds.minX > bounds.maxX || bounds.minZ > bounds.maxZ) return null;
-    return bounds;
-  }
+  function createCollisionSystem(deps) {
+    const d = deps && typeof deps === 'object' ? deps : {};
+    const defaultBounds = d.bounds || DEFAULT_BOUNDS;
+    const isBlockedFn = typeof d.isBlocked === 'function' ? d.isBlocked : null;
+    const queryCircleFn = typeof d.queryCircle === 'function' ? d.queryCircle : null;
+    const raycast2DFn = typeof d.raycast2D === 'function' ? d.raycast2D : null;
+    const groundHeightAtFn = typeof d.groundHeightAt === 'function' ? d.groundHeightAt : null;
+    const degraded = !raycast2DFn;
+    const degReason = degraded ? 'missing_raycast2d' : null;
 
-  function clampToBounds(position, bounds, radius) {
-    return {
-      x: Math.min(bounds.maxX - radius, Math.max(bounds.minX + radius, position.x)),
-      y: position.y,
-      z: Math.min(bounds.maxZ - radius, Math.max(bounds.minZ + radius, position.z)),
+    const safeGround = (x, z, refY) => {
+      if (!groundHeightAtFn) return { ok: false, reason: 'missing_ground_fn' };
+      try { const y = groundHeightAtFn(x, z, refY); return isFin(y) ? { ok: true, y } : { ok: false, reason: 'invalid_ground_y' }; } catch (_) { return { ok: false, reason: 'ground_query_error' }; }
     };
-  }
+    const safeBlocked = (x, z, y) => {
+      if (!isBlockedFn) return { ok: false, reason: 'missing_blocked_fn' };
+      try { const b = isBlockedFn(x, z, y); return typeof b === 'boolean' ? { ok: true, blocked: b } : { ok: false, reason: 'invalid_blocked_result' }; } catch (_) { return { ok: false, reason: 'blocked_query_error' }; }
+    };
+    const safeCircle = (x, z, r, y) => {
+      if (!queryCircleFn) return { ok: false, reason: 'missing_circle_fn' };
+      try {
+        const c = queryCircleFn(x, z, r, y);
+        if (!c || typeof c !== 'object' || typeof c.hit !== 'boolean' || !isFin(c.nx) || !isFin(c.nz) || !isFin(c.depth) || c.depth < 0) return { ok: false, reason: 'invalid_circle_result' };
+        if (!c.hit) return { ok: true, hit: false, nx: 0, nz: 0, depth: 0 };
+        if (c.depth > r * CONFIG.MAX_DEPTH_RATIO) return { ok: false, reason: 'invalid_circle_depth' };
+        const nl = Math.hypot(c.nx, c.nz);
+        return isFin(nl) && nl > 1e-6 ? { ok: true, hit: true, nx: c.nx / nl, nz: c.nz / nl, depth: c.depth } : { ok: false, reason: 'invalid_circle_normal' };
+      } catch (_) { return { ok: false, reason: 'circle_query_error' }; }
+    };
+    const safeRay = (x0, z0, x1, z1, y) => {
+      if (!raycast2DFn) return { ok: true, skip: true };
+      try {
+        const res = raycast2DFn(x0, z0, x1, z1, y);
+        if (!res || typeof res !== 'object' || typeof res.hit !== 'boolean') return { ok: false, reason: 'invalid_ray_result' };
+        if (!res.hit) return { ok: true, hit: false };
+        return isFin(res.x) && isFin(res.z) && isFin(res.t) && res.t >= 0 && res.t <= 1 ? { ok: true, hit: true, t: res.t } : { ok: false, reason: 'invalid_ray_result' };
+      } catch (_) { return { ok: false, reason: 'ray_query_error' }; }
+    };
 
-  function readHit(raw) {
-    if (raw === false || raw == null) return { blocked: false, normal: { x: 0, y: 0, z: 0 }, depth: 0 };
-    if (typeof raw === 'boolean') return { blocked: raw, normal: { x: 0, y: 0, z: 0 }, depth: raw ? 0 : 0 };
-    if (!raw || typeof raw !== 'object') return null;
-    const blocked = raw.blocked === undefined ? true : raw.blocked;
-    const normal = raw.normal || { x: 0, y: 0, z: 0 };
-    const depth = raw.depth === undefined ? 0 : raw.depth;
-    if (typeof blocked !== 'boolean' || !finiteVec(normal) || !finite(depth) || depth < 0) return null;
-    return { blocked, normal: cloneVec(normal), depth };
-  }
-
-  function createCollisionSystem(dependencies, options) {
-    const deps = dependencies && typeof dependencies === 'object' ? dependencies : {};
-    const opts = options && typeof options === 'object' ? options : {};
-    const radius = opts.radius === undefined ? PLAYER_RADIUS : opts.radius;
-    const maxIterations = opts.maxIterations === undefined ? MAX_RESOLVE_ITERS : opts.maxIterations;
-    const boundsSource = deps.bounds || defaultBounds;
-    const isBlocked = typeof deps.isBlocked === 'function' ? deps.isBlocked : defaultIsBlocked;
-    const queryCircle = typeof deps.queryCircle === 'function' ? deps.queryCircle : defaultQueryCircle;
-    const raycast2D = typeof deps.raycast2D === 'function' ? deps.raycast2D : null;
-    const groundHeightAt = typeof deps.groundHeightAt === 'function' ? deps.groundHeightAt : defaultGroundHeightAt;
-
-    function fail(prev, reason) {
-      return freezeResult({ ok: false, reason, position: cloneVec(prev), normal: { x: 0, y: 0, z: 0 }, depth: 0, grounded: false, blocked: true, iterations: 0 });
-    }
-
-    function resolve(prevPos, nextPos) {
-      if (!finiteVec(prevPos) || !finiteVec(nextPos) || !finite(radius) || radius <= 0 || !Number.isInteger(maxIterations) || maxIterations < 1 || maxIterations > MAX_RESOLVE_ITERS) return fail(finiteVec(prevPos) ? prevPos : { x: 0, y: 0, z: 0 }, 'invalid_input');
-      const bounds = (() => { try { return readBounds(boundsSource); } catch (_) { return null; } })();
-      if (!bounds || bounds.maxX - bounds.minX < radius * 2 || bounds.maxZ - bounds.minZ < radius * 2) return fail(prevPos, 'invalid_bounds');
-      const distance = Math.hypot(nextPos.x - prevPos.x, nextPos.z - prevPos.z);
-      if (!finite(distance)) return fail(prevPos, 'non_finite');
-      const steps = Math.max(1, Math.ceil(distance / MAX_SUBSTEP_DIST));
-      let current = cloneVec(prevPos), lastNormal = { x: 0, y: 0, z: 0 }, lastDepth = 0, iterations = 0;
-      for (let step = 1; step <= steps; step++) {
-        const t = step / steps;
-        let candidate = { x: prevPos.x + (nextPos.x - prevPos.x) * t, y: prevPos.y + (nextPos.y - prevPos.y) * t, z: prevPos.z + (nextPos.z - prevPos.z) * t };
-        candidate = clampToBounds(candidate, bounds, radius);
-        if (raycast2D) {
-          let rayHit;
-          try { rayHit = readHit(raycast2D(current, candidate, radius)); } catch (_) { return fail(prevPos, 'bridge_exception'); }
-          if (rayHit === null) return fail(prevPos, 'invalid_raycast');
-          if (rayHit.blocked && finiteVec(rayHit.normal) && rayHit.depth > 0) {
-            candidate.x += rayHit.normal.x * rayHit.depth;
-            candidate.z += rayHit.normal.z * rayHit.depth;
-            candidate = clampToBounds(candidate, bounds, radius);
-            lastNormal = rayHit.normal; lastDepth = rayHit.depth;
-          }
+    function resolveMove(prevPos, nextPos, opts) {
+      const o = opts && typeof opts === 'object' ? opts : {};
+      const fb = validVec3(prevPos) ? { x: prevPos.x, y: prevPos.y, z: prevPos.z } : { x: 0, y: 0, z: 0 };
+      const fail = (reason) => freezeRes(false, reason, fb, true, false, fb.y, false, 0, 0, 0, false, degraded, degReason);
+      if (!validVec3(prevPos) || !validVec3(nextPos)) return fail('invalid_position');
+      const r = o.radius === undefined ? CONFIG.PLAYER_RADIUS : o.radius;
+      if (!isFin(r) || r <= 0 || r > 20) return fail('invalid_radius');
+      const b = o.bounds || defaultBounds;
+      if (!validBounds(b, r)) return fail('invalid_bounds');
+      const refY = prevPos.y, minX = b.minX + r, maxX = b.maxX - r, minZ = b.minZ + r, maxZ = b.maxZ - r;
+      if (prevPos.x < minX || prevPos.x > maxX || prevPos.z < minZ || prevPos.z > maxZ) return fail('prev_out_of_bounds');
+      let tx = clamp(nextPos.x, minX, maxX), tz = clamp(nextPos.z, minZ, maxZ);
+      let clamped = tx !== nextPos.x || tz !== nextPos.z;
+      const moveDist = Math.hypot(tx - prevPos.x, tz - prevPos.z);
+      if (!isFin(moveDist)) return fail('non_finite_position');
+      let blocked = clamped, hitAny = false, lastNx = 0, lastNz = 0, maxDepth = 0;
+      if (moveDist > 0) {
+        const ray = safeRay(prevPos.x, prevPos.z, tx, tz, refY);
+        if (!ray.ok) return fail(ray.reason);
+        if (ray.hit) {
+          const backT = Math.max(0, ray.t - Math.min(0.02, r / Math.max(moveDist, 1e-6)));
+          tx = prevPos.x + (tx - prevPos.x) * backT; tz = prevPos.z + (tz - prevPos.z) * backT; blocked = true; hitAny = true;
         }
-        let accepted = false;
-        for (let attempt = 0; attempt < maxIterations; attempt++) {
-          iterations++;
-          let hit;
-          try { hit = readHit(queryCircle(candidate, radius)); } catch (_) { return fail(prevPos, 'bridge_exception'); }
-          if (hit === null) return fail(prevPos, 'invalid_query');
-          if (!hit.blocked) { accepted = true; break; }
-          if (!finiteVec(hit.normal) || !finite(hit.depth) || hit.depth <= 0) return fail(prevPos, 'invalid_contact');
-          candidate.x += hit.normal.x * hit.depth;
-          candidate.z += hit.normal.z * hit.depth;
-          candidate = clampToBounds(candidate, bounds, radius);
-          lastNormal = hit.normal; lastDepth = hit.depth;
-        }
-        if (!accepted) return fail(prevPos, 'unresolved_collision');
-        let finalBlocked;
-        try { finalBlocked = isBlocked(candidate, radius); } catch (_) { return fail(prevPos, 'bridge_exception'); }
-        if (typeof finalBlocked !== 'boolean') return fail(prevPos, 'invalid_blocked_result');
-        if (finalBlocked) return fail(prevPos, 'final_collision');
-        current = candidate;
       }
-      let groundY;
-      try { groundY = groundHeightAt(current.x, current.z, prevPos.y); } catch (_) { return fail(prevPos, 'bridge_exception'); }
-      if (!finite(groundY)) return fail(prevPos, 'invalid_ground');
-      const grounded = current.y <= groundY + GROUND_EPS && prevPos.y >= current.y;
-      return freezeResult({ ok: true, reason: 'resolved', position: current, normal: lastNormal, depth: lastDepth, grounded, blocked: false, iterations });
+      const remDist = Math.hypot(tx - prevPos.x, tz - prevPos.z);
+      const steps = Math.max(1, Math.ceil(remDist / CONFIG.MAX_SUBSTEP_DIST));
+      if (steps > CONFIG.MAX_SUBSTEPS) return fail('substeps_exceeded');
+      let sx = prevPos.x, sz = prevPos.z;
+      for (let s = 1; s <= steps; s++) {
+        const f = s / steps; const rawX = prevPos.x + (tx - prevPos.x) * f, rawZ = prevPos.z + (tz - prevPos.z) * f;
+        let cx = clamp(rawX, minX, maxX), cz = clamp(rawZ, minZ, maxZ);
+        if (cx !== rawX || cz !== rawZ) clamped = true;
+        let stepOk = false;
+        for (let it = 0; it < CONFIG.MAX_RESOLVE_ITERS; it++) {
+          const qc = safeCircle(cx, cz, r, refY);
+          if (!qc.ok) return fail(qc.reason);
+          if (!qc.hit) { stepOk = true; break; }
+          hitAny = true; blocked = true; lastNx = qc.nx; lastNz = qc.nz; if (qc.depth > maxDepth) maxDepth = qc.depth;
+          cx = clamp(cx + qc.nx * qc.depth, minX, maxX); cz = clamp(cz + qc.nz * qc.depth, minZ, maxZ);
+          if (!isFin(cx) || !isFin(cz)) return fail('non_finite_position');
+        }
+        if (!stepOk) {
+          const recheck = safeCircle(cx, cz, r, refY);
+          if (!recheck.ok) return fail(recheck.reason);
+          if (recheck.hit) return fail('resolve_exhausted');
+        }
+        const blk = safeBlocked(cx, cz, refY);
+        if (!blk.ok) return fail(blk.reason);
+        if (blk.blocked) { blocked = true; hitAny = true; break; }
+        sx = cx; sz = cz;
+      }
+      sx = clamp(sx, minX, maxX); sz = clamp(sz, minZ, maxZ);
+      const finalBlk = safeBlocked(sx, sz, refY);
+      if (!finalBlk.ok || finalBlk.blocked) return fail(finalBlk.ok ? 'final_blocked' : finalBlk.reason);
+      const g = safeGround(sx, sz, refY);
+      if (!g.ok) return fail(g.reason);
+      const grounded = prevPos.y >= nextPos.y && nextPos.y <= g.y + CONFIG.GROUND_EPS;
+      return freezeRes(true, null, { x: sx, y: grounded ? g.y : nextPos.y, z: sz }, blocked, grounded, g.y, hitAny, lastNx, lastNz, maxDepth, clamped, degraded, degReason);
     }
 
-    return Object.freeze({ version: '1.4.0', PLAYER_RADIUS, GROUND_EPS, MAX_RESOLVE_ITERS, MAX_SUBSTEP_DIST, AREA, resolve });
+    return Object.freeze({ version: '1.4.1', CONFIG, DEFAULT_BOUNDS, resolveMove });
   }
 
-  const core = Object.freeze({ version: '1.4.0', PLAYER_RADIUS, GROUND_EPS, MAX_RESOLVE_ITERS, MAX_SUBSTEP_DIST, AREA, createCollisionSystem });
+  const core = { version: '1.4.1', CONFIG, DEFAULT_BOUNDS, createCollisionSystem };
   if (typeof module !== 'undefined' && module.exports) module.exports = core;
-  if (typeof window !== 'undefined' && !window.SanaaCollision) Object.defineProperty(window, 'SanaaCollision', { value: core, writable: false, configurable: false, enumerable: true });
+  if (typeof window !== 'undefined' && !window.SanaaCollision) {
+    try { Object.defineProperty(window, 'SanaaCollision', { value: Object.freeze({ ...core }), writable: false, configurable: false, enumerable: true }); } catch (err) { try { console.error('[SANAA] P1.4a-r2 collision init failed safely', err); } catch (_) {} }
+  }
 })();

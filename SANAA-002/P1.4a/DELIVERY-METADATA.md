@@ -1,12 +1,12 @@
-# P1.4a isolated delivery — Collision Resolution (`v1.4.0`)
+# P1.4a-r2 isolated delivery — Player Collision & Grounding (`v1.4.1`)
 
-- Scope: isolated collision resolver with dependency injection, tunneling prevention, explicit ground-layer reference, fail-closed bridge handling, bounded push-out, deep-frozen results, and no player/camera/page integration.
-- Branch: `p1.4a-collision-delivery`.
-- Base: approved P1.3-r3 commit `e8433c14c55b56d13764705d754695e9a6b7561c`.
-- Protected references unchanged by this delivery: `main` `89ed8e7d42111e9e7615be49062bbc871c048ee2`, r1 `c8ead6cd930af32fd4b4793721b9f82d835a48fd`, P1.2 delivery branch unchanged.
-- Delivery mode: local `ZIP` + `patch` + `SHA-256`; upload only to the independent P1.4a branch after review.
-- Actual acceptance test command: `node --test SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs`.
-- Actual result on the working tree: `10/10 PASS`; `git diff --check` clean.
-- Security scope: no `child_process`, `exec`, `spawn`, `eval`, network calls, secret reads, timers, animation frames, or event listeners in the new module.
-- Integration status: intentionally deferred. This package does not modify `sanaa-bridge.js`, `dev/index.html`, the player system, the camera system, P1.1, P1.2, or P1.3.
-- Rollback: revert the P1.4a commit or reset the isolated branch to `e8433c14c55b56d13764705d754695e9a6b7561c`.
+- Canonical implementation: `resolveMove(prevPos, nextPos, opts)` matching the real bridge signatures `isBlocked(x,z,y)`, `queryCircle(x,z,r,y) -> {hit,nx,nz,depth}`, `raycast2D(x0,z0,x1,z1,y)`, `groundHeightAt(x,z,refY)`, and `bounds`.
+- Branch: `p1.4a-collision-delivery`; base remains approved P1.3-r3 `e8433c14c55b56d13764705d754695e9a6b7561c`.
+- r2 fixes: full rollback to exact `prevPos`, `MAX_DEPTH_RATIO=2`, reject previous positions outside bounds, `MAX_SUBSTEPS=32`, and explicit degraded output when `raycast2D` is absent.
+- Cue #804 correction: `queryCircle` output fields `hit`, `nx`, `nz`, and `depth` are all required to be finite even when `hit:false`; non-finite values fail closed with `invalid_circle_result` and exact `prevPos`.
+- Integration note: `substeps_exceeded` is a collision-resolution rejection for ordinary movement. Respawn/teleport callers must use direct validated placement rather than silently treating teleport as a normal movement step.
+- Actual acceptance command: `node --test SANAA-002/P1.4a/tests/p1.4a-collision-test.mjs`.
+- No `main`, r1, P1.2, P1.3, `sanaa-bridge.js`, or camera/player wiring is changed. No merge has occurred.
+- Security scope: no timers, animation frames, listeners, network, secret reads, `eval`, or process execution in the new module.
+- Delivery artifacts are regenerated from the current branch base; any earlier patch based on another commit is not authoritative.
+- Rollback: reset the isolated branch to `e8433c14c55b56d13764705d754695e9a6b7561c` or revert the P1.4a commits.
