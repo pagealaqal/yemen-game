@@ -23,7 +23,7 @@ function movingPlayer() {
 }
 
 test('static is the explicit default, mode is written in export, frozen cached reads', () => {
-  assert.equal(version, '1.3.0');
+  assert.equal(version, '1.3.2');
   assert.deepEqual([...MODES], ['static', 'follow']);
   const c = createCameraFollow();
   assert.equal(c.getMode(), 'static');
@@ -140,11 +140,12 @@ test('measure page, dragging, flyTo and auto-orbit always win over follow', () =
   const still = { getKinematics: () => ({ position: { x: 40, y: 0.06, z: 40 } }), getSnapshot: () => ({ state: 'idle' }) };
   const c = createCameraFollow({ measurePage: true });
   c.seedFrom([0, 1.66, 0]);
-  c.setMode('follow');
+  assert.equal(c.setMode('follow').ok, false);
   const before = c.getSnapshot();
   assert.equal(c.update(0.016, still).yielded, 'measure_page');
   assert.equal(c.getSnapshot() === before, true);
   c.setMeasurePage(false);
+  assert.equal(c.setMode('follow').ok, true);
   for (const [guard, reason] of [['measurePage', 'measure_page'], ['dragging', 'dragging'], ['camAnim', 'cam_anim'], ['autoOrbit', 'auto_orbit']]) {
     const r = c.update(0.016, still, { [guard]: true });
     assert.equal(r.yielded, reason);
@@ -194,4 +195,113 @@ test('P1.1/P1.2 frozen files are untouched and diagnostics pass', () => {
   assert.equal(c.runDiagnostics().ok, true);
   // Static guarantees: no own loop, timers, input interception or network.
   assert.equal(/requestAnimationFrame|setInterval|setTimeout|preventDefault|stopPropagation|addEventListener|https?:\/\//.test(cameraSrc), false);
+});
+
+test('r2 guard: setMode(follow, cam) and applyTo reject measurePage without mutating cam', () => {
+  const cam = { yaw: 0.4, pitch: 0.30, dist: 54, target: [100, 200, 300] };
+  const c = createCameraFollow({ measurePage: true });
+  const rSet = c.setMode('follow', cam);
+  assert.deepEqual([rSet.ok, rSet.reason, c.getMode(), cam.dist, cam.pitch], [false, 'measure_page_locked', 'static', 54, 0.30]);
+  assert.deepEqual(cam.target, [100, 200, 300]);
+  const rApp = c.applyTo(cam);
+  assert.equal(rApp.ok === false && rApp.reason === 'measure_page_locked', true);
+  assert.deepEqual(cam.target, [100, 200, 300]);
+
+  const c2 = createCameraFollow();
+  const still = { getKinematics: () => ({ position: { x: 2, y: 0.06, z: 3 } }), getSnapshot: () => ({ state: 'idle' }) };
+  c2.seedFrom([0, 1.66, 0]);
+  assert.equal(c2.setMode('follow').ok, true);
+  assert.equal(c2.update(0.016, still).ok, true);
+  assert.equal(c2.setMeasurePage(true).ok, true);
+  const midCam = { yaw: 0, pitch: 0.3, dist: 12, target: [100, 200, 300] };
+  const midApp = c2.applyTo(midCam);
+  assert.equal(midApp.ok === false && midApp.reason === 'measure_page_locked', true);
+  assert.deepEqual(midCam.target, [100, 200, 300]);
+});
+
+test('r2 guard: applyTo refuses to overwrite cam.target after any yield, invalid_dt, invalid_player, or locked state', () => {
+  const still = { getKinematics: () => ({ position: { x: 5, y: 0.06, z: 5 } }), getSnapshot: () => ({ state: 'idle' }) };
+  const c = createCameraFollow();
+  c.seedFrom([0, 1.66, 0]);
+  assert.equal(c.setMode('follow').ok, true);
+  assert.equal(c.update(0.016, still).ok, true);
+
+  const cases = [
+    () => c.update(0.016, still, { dragging: true }),
+    () => c.update(0.016, still, { camAnim: true }),
+    () => c.update(0.016, still, { autoOrbit: true }),
+    () => c.update(0.016, still, { measurePage: true }),
+    () => c.update(0.016, null),
+    () => c.update(NaN, still),
+    () => c.update(0.016, { getKinematics: () => ({ position: { x: 5, y: 0.06, z: 5 } }), getSnapshot: () => ({ state: 'paused' }) }),
+    () => c.update(0.016, { getKinematics: () => ({ position: { x: 5, y: 0.06, z: 5 } }), getSnapshot: () => ({ state: 'disabled' }) }),
+    () => c.update(0.016, { getKinematics: () => ({ position: { x: 5, y: 0.06, z: 5 } }), getSnapshot: () => ({ state: 'error' }) }),
+  ];
+
+  for (const trigger of cases) {
+    const cam = { yaw: 0, pitch: 0.3, dist: 10, target: [100, 200, 300] };
+    trigger();
+    const res = c.applyTo(cam);
+    assert.equal(res.ok, false);
+    assert.deepEqual(cam.target, [100, 200, 300]);
+  }
+
+  // Subsequent clean update restores applyTo cleanly.
+  const okCam = { yaw: 0, pitch: 0.3, dist: 10, target: [100, 200, 300] };
+  assert.equal(c.update(0.016, still, {}).ok, true);
+  assert.equal(c.applyTo(okCam).ok, true);
+  assert.equal(near(okCam.target[0], c.getSnapshot().target.x), true);
+});
+
+test('r2 guard: applyTo requires array cam.target and blocks right after setMode until update succeeds', () => {
+  const still = { getKinematics: () => ({ position: { x: 4, y: 0.06, z: 4 } }), getSnapshot: () => ({ state: 'idle' }) };
+  const c = createCameraFollow();
+  c.seedFrom([1, 2, 3]);
+  assert.equal(c.setMode('follow').ok, true);
+  const cam = { yaw: 0, pitch: 0.3, dist: 10, target: [100, 200, 300] };
+  assert.equal(c.applyTo(cam).ok === false && c.applyTo(cam).reason === 'not_updated', true);
+  assert.deepEqual(cam.target, [100, 200, 300]);
+  assert.deepEqual(c.applyTo({ target: { x: 0, y: 0, z: 0 } }), { ok: false, reason: 'invalid_cam' });
+  assert.equal(c.update(0.016, still).ok, true);
+  assert.equal(c.applyTo(cam).ok, true);
+  assert.equal(c.reset().ok, true);
+  assert.equal(c.getMode(), 'static');
+});
+
+test('r3 guard: seedFrom and applyTo reject bad length/non-finite/frozen/non-writable targets without throwing or mutating', () => {
+  const still = { getKinematics: () => ({ position: { x: 4, y: 0.06, z: 4 } }), getSnapshot: () => ({ state: 'idle' }) };
+  const c = createCameraFollow();
+  for (const badSeed of [[], [1, 2], [1, 2, 3, 9], [NaN, 0, 0], [0, Infinity, 0], [0, 0, 'x']]) {
+    assert.deepEqual(c.seedFrom(badSeed), { ok: false, reason: 'invalid_target' });
+  }
+  assert.equal(c.setMode('follow').ok, true);
+  assert.equal(c.update(0.016, still).ok, true);
+
+  const badTargets = [[], [1, 2], [1, 2, 3, 9], [NaN, 0, 0], [0, Infinity, 0], [0, -Infinity, 0], [0, 0, 'x']];
+  for (const t of badTargets) {
+    const snap = [...t];
+    const r = c.applyTo({ target: t });
+    assert.deepEqual(r, { ok: false, reason: 'invalid_cam' });
+    assert.deepEqual(t, snap);
+  }
+
+  const frozen = Object.freeze([10, 20, 30]);
+  assert.doesNotThrow(() => {
+    const r = c.applyTo({ target: frozen });
+    assert.deepEqual(r, { ok: false, reason: 'target_not_writable', mode: 'follow' });
+  });
+  assert.deepEqual(frozen, [10, 20, 30]);
+
+  const partial = [10, 20, 30];
+  Object.defineProperty(partial, 2, { writable: false });
+  assert.doesNotThrow(() => {
+    const r = c.applyTo({ target: partial });
+    assert.deepEqual(r, { ok: false, reason: 'target_not_writable', mode: 'follow' });
+  });
+  assert.deepEqual(partial, [10, 20, 30]);
+
+  // Valid mutable target still writes cleanly after rejections.
+  const okTarget = [0, 0, 0];
+  assert.deepEqual(c.applyTo({ target: okTarget }), { ok: true, mode: 'follow' });
+  assert.equal(near(okTarget[0], c.getSnapshot().target.x), true);
 });
