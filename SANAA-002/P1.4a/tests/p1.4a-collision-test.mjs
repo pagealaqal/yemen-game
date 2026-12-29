@@ -13,7 +13,7 @@ const fullDeps = (extra = {}) => noRay({ raycast2D: () => ({ hit: false }), ...e
 const near = (a, b, eps = 1e-6) => Math.abs(a - b) < eps;
 
 test('exports, deep freeze, non-mutation, raycast2D degraded disclosure, and static guarantees', () => {
-  assert.equal(version, '1.4.1');
+  assert.equal(version, '1.4.2');
   assert.deepEqual(CONFIG, { PLAYER_RADIUS: 0.35, GROUND_EPS: 0.05, MAX_RESOLVE_ITERS: 3, MAX_SUBSTEP_DIST: 0.35, MAX_SUBSTEPS: 32, MAX_DEPTH_RATIO: 2 });
   assert.deepEqual(DEFAULT_BOUNDS, { minX: -1050, maxX: 750, minZ: -1050, maxZ: 1260 });
   const prev = { x: 0, y: 0.06, z: 0 }, next = { x: 1, y: 0.06, z: 2 };
@@ -78,6 +78,10 @@ test('full rollback on later substep exhaustion, depth cap, bad/throwing deps, a
     const r = createCollisionSystem(fullDeps({ queryCircle: () => bad })).resolveMove({ x: 2, y: 0.06, z: 3 }, { x: 2.2, y: 0.06, z: 3 });
     assert.equal(r.ok === false && r.reason === 'invalid_circle_result' && r.position.x === 2 && r.position.z === 3, true);
   }
+  const bareNoHit = createCollisionSystem(fullDeps({ queryCircle: () => ({ hit: false }) })).resolveMove({ x: 2, y: 0.06, z: 3 }, { x: 2.2, y: 0.06, z: 3 });
+  assert.equal(bareNoHit.ok && bareNoHit.position.x > 2 && bareNoHit.reason === null, true);
+  const hitMissing = createCollisionSystem(fullDeps({ queryCircle: () => ({ hit: true, nx: 1, nz: 0 }) })).resolveMove({ x: 2, y: 0.06, z: 3 }, { x: 2.2, y: 0.06, z: 3 });
+  assert.equal(hitMissing.ok === false && hitMissing.reason === 'invalid_circle_result' && hitMissing.position.x === 2, true);
   assert.equal(createCollisionSystem(fullDeps()).resolveMove({ x: NaN, y: 0, z: 0 }, { x: 0, y: 0, z: 0 }).ok, false);
   assert.equal(createCollisionSystem(fullDeps()).resolveMove({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { radius: -1 }).ok, false);
   assert.equal(createCollisionSystem(fullDeps()).resolveMove({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { bounds: { minX: 0, maxX: 0.2, minZ: 0, maxZ: 10 } }).ok, false);

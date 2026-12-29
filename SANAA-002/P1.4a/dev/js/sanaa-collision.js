@@ -36,8 +36,13 @@
       if (!queryCircleFn) return { ok: false, reason: 'missing_circle_fn' };
       try {
         const c = queryCircleFn(x, z, r, y);
-        if (!c || typeof c !== 'object' || typeof c.hit !== 'boolean' || !isFin(c.nx) || !isFin(c.nz) || !isFin(c.depth) || c.depth < 0) return { ok: false, reason: 'invalid_circle_result' };
+        if (!c || typeof c !== 'object' || typeof c.hit !== 'boolean') return { ok: false, reason: 'invalid_circle_result' };
+        const has = (key) => Object.prototype.hasOwnProperty.call(c, key);
+        if ((!has('nx') || !isFin(c.nx)) && has('nx')) return { ok: false, reason: 'invalid_circle_result' };
+        if ((!has('nz') || !isFin(c.nz)) && has('nz')) return { ok: false, reason: 'invalid_circle_result' };
+        if ((!has('depth') || !isFin(c.depth)) && has('depth')) return { ok: false, reason: 'invalid_circle_result' };
         if (!c.hit) return { ok: true, hit: false, nx: 0, nz: 0, depth: 0 };
+        if (!has('nx') || !has('nz') || !has('depth') || c.depth < 0) return { ok: false, reason: 'invalid_circle_result' };
         if (c.depth > r * CONFIG.MAX_DEPTH_RATIO) return { ok: false, reason: 'invalid_circle_depth' };
         const nl = Math.hypot(c.nx, c.nz);
         return isFin(nl) && nl > 1e-6 ? { ok: true, hit: true, nx: c.nx / nl, nz: c.nz / nl, depth: c.depth } : { ok: false, reason: 'invalid_circle_normal' };
@@ -113,10 +118,10 @@
       return freezeRes(true, null, { x: sx, y: grounded ? g.y : nextPos.y, z: sz }, blocked, grounded, g.y, hitAny, lastNx, lastNz, maxDepth, clamped, degraded, degReason);
     }
 
-    return Object.freeze({ version: '1.4.1', CONFIG, DEFAULT_BOUNDS, resolveMove });
+    return Object.freeze({ version: '1.4.2', CONFIG, DEFAULT_BOUNDS, resolveMove });
   }
 
-  const core = { version: '1.4.1', CONFIG, DEFAULT_BOUNDS, createCollisionSystem };
+  const core = { version: '1.4.2', CONFIG, DEFAULT_BOUNDS, createCollisionSystem };
   if (typeof module !== 'undefined' && module.exports) module.exports = core;
   if (typeof window !== 'undefined' && !window.SanaaCollision) {
     try { Object.defineProperty(window, 'SanaaCollision', { value: Object.freeze({ ...core }), writable: false, configurable: false, enumerable: true }); } catch (err) { try { console.error('[SANAA] P1.4a-r2 collision init failed safely', err); } catch (_) {} }
