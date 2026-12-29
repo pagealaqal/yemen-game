@@ -1,0 +1,284 @@
+diff --git a/dev/js/sanaa-player.js b/dev/js/sanaa-player.js
+index e68f36d..3c65993 100644
+--- a/dev/js/sanaa-player.js
++++ b/dev/js/sanaa-player.js
+@@ -14,6 +14,7 @@
+   });
+   const EMPTY_INTENT = Object.freeze({ moveX: 0, moveY: 0, run: false, jump: false, interact: false, source: 'none', mode: 'foot', seq: 0 });
+   const KEY_SET = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', ' ', 'e']);
++  const KINEMATICS = Object.freeze({ WALK_SPEED: 1.6, RUN_SPEED: 4.5, MAX_DT: 0.05, MAX_STEP_DISP: 0.5, GROUND_Y: 0.06 });
+   const finite = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+   const deriveState = (mag, run, jump, interact, paused) => paused ? 'paused' : interact ? 'interacting' : jump ? 'jumping' : mag > 0 ? (run ? 'running' : 'moving') : 'idle';
+   const fillVec = (x, y, out) => { const fx = finite(x), fy = finite(y), l = Math.hypot(fx, fy); out.moveX = l > 1 ? fx / l : fx; out.moveY = l > 1 ? fy / l : fy; };
+@@ -38,24 +39,33 @@
+     const heldKeys = new Set(), listeners = new Set(), transitions = [];
+     const scratch = { moveX: 0, moveY: 0, run: false, jump: false, interact: false, paused: false, mode: 'foot', source: 'none' };
+     const intent = { moveX: 0, moveY: 0, run: false, jump: false, interact: false, source: 'none', mode: 'foot', seq: 0 };
+-    let cachedIntent = EMPTY_INTENT, cachedSnapshot = Object.freeze({ state, bridgeStatus, lastError, intent: cachedIntent, transitions: 0 });
++    const pos = { x: 0, y: KINEMATICS.GROUND_Y, z: 0 }, vel = { x: 0, y: 0, z: 0 };
++    let steps = 0, cachedIntent = EMPTY_INTENT, cachedSnapshot = Object.freeze({ state, bridgeStatus, lastError, intent: cachedIntent, transitions: 0 });
++    let cachedKinematics = Object.freeze({ position: Object.freeze({ ...pos }), velocity: Object.freeze({ ...vel }), grounded: true, steps });
+     const rebuildCache = () => {
+       cachedIntent = Object.freeze({ ...intent });
+       cachedSnapshot = Object.freeze({ state, bridgeStatus, lastError, intent: cachedIntent, transitions: transitions.length });
+     };
++    const rebuildKinematics = () => {
++      cachedKinematics = Object.freeze({ position: Object.freeze({ ...pos }), velocity: Object.freeze({ ...vel }), grounded: true, steps });
++    };
+     const notify = () => { for (const fn of listeners) { try { fn(cachedSnapshot); } catch (_) {} } };
+     const zeroIntent = (source) => {
+       heldKeys.clear();
+       intent.moveX = 0; intent.moveY = 0; intent.run = false; intent.jump = false; intent.interact = false;
+       intent.source = source || 'reset'; intent.seq = ++seq;
+     };
++    const zeroVelocity = () => {
++      if (vel.x === 0 && vel.y === 0 && vel.z === 0) return false;
++      vel.x = 0; vel.y = 0; vel.z = 0; rebuildKinematics(); return true;
++    };
+     const canTransition = (to) => Boolean(TRANSITIONS[state] && TRANSITIONS[state].includes(to));
+ 
+     function setState(to, reason) {
+       if (to === 'idle' && bridgeStatus === 'disabled') return { ok: false, reason: 'bridge_disabled', from: state, to };
+       if (!canTransition(to)) return { ok: false, reason: 'invalid_transition', from: state, to };
+       const from = state; state = to;
+-      if (to === 'paused' || to === 'disabled' || to === 'error') zeroIntent(reason || to);
++      if (to === 'paused' || to === 'disabled' || to === 'error') { zeroIntent(reason || to); zeroVelocity(); }
+       pauseReason = to === 'paused' ? (reason || 'manual') : null;
+       if (to !== 'error') lastError = null;
+       if (transitions.length >= 64) transitions.shift();
+@@ -96,7 +106,7 @@
+     }
+ 
+     function resetSafe(reason) {
+-      if (state === 'disabled' || state === 'error' || state === 'paused') { zeroIntent(reason || 'focus-loss'); rebuildCache(); notify(); return { ok: true, from: state, to: state }; }
++      if (state === 'disabled' || state === 'error' || state === 'paused') { zeroIntent(reason || 'focus-loss'); zeroVelocity(); rebuildCache(); notify(); return { ok: true, from: state, to: state }; }
+       return setState('paused', reason || 'focus-loss');
+     }
+ 
+@@ -109,38 +119,62 @@
+ 
+     function disableByBridge() {
+       bridgeStatus = 'disabled';
+-      if (state === 'disabled') { zeroIntent('bridge-disabled'); rebuildCache(); notify(); return { ok: true, from: 'disabled', to: 'disabled' }; }
++      if (state === 'disabled') { zeroIntent('bridge-disabled'); zeroVelocity(); rebuildCache(); notify(); return { ok: true, from: 'disabled', to: 'disabled' }; }
+       return setState('disabled', 'bridge-disabled');
+     }
+ 
++    function update(dt) {
++      if (typeof dt !== 'number' || !Number.isFinite(dt) || dt <= 0) return { ok: false, reason: 'invalid_dt' };
++      if (state === 'disabled' || state === 'error' || state === 'paused') { zeroVelocity(); return { ok: false, reason: 'state_locked', state, dt: 0, displacement: 0 }; }
++      const cdt = dt > KINEMATICS.MAX_DT ? KINEMATICS.MAX_DT : dt;
++      const mx = finite(intent.moveX), my = finite(intent.moveY), len = Math.hypot(mx, my);
++      const nx = len > 1 ? mx / len : mx, ny = len > 1 ? my / len : my;
++      const speed = len > 0 ? (intent.run ? KINEMATICS.RUN_SPEED : KINEMATICS.WALK_SPEED) : 0;
++      const vx = nx * speed, vz = ny * speed, dx = vx * cdt, dz = vz * cdt, disp = Math.hypot(dx, dz);
++      if (!Number.isFinite(disp) || !Number.isFinite(pos.x + dx) || !Number.isFinite(pos.z + dz)) return { ok: false, reason: 'non_finite', dt: cdt, displacement: 0 };
++      if (disp > KINEMATICS.MAX_STEP_DISP) return { ok: false, reason: 'step_disp_exceeded', dt: cdt, displacement: disp };
++      if (disp === 0 && vel.x === 0 && vel.y === 0 && vel.z === 0) return { ok: true, dt: cdt, clamped: dt > KINEMATICS.MAX_DT, displacement: 0, unchanged: true, kinematics: cachedKinematics };
++      pos.x += dx; pos.y = KINEMATICS.GROUND_Y; pos.z += dz; vel.x = vx; vel.y = 0; vel.z = vz; steps++;
++      rebuildKinematics();
++      return { ok: true, dt: cdt, clamped: dt > KINEMATICS.MAX_DT, displacement: disp, kinematics: cachedKinematics };
++    }
++
++    function resetKinematics() {
++      pos.x = 0; pos.y = KINEMATICS.GROUND_Y; pos.z = 0;
++      vel.x = 0; vel.y = 0; vel.z = 0; steps = 0;
++      rebuildKinematics();
++      return { ok: true, kinematics: cachedKinematics };
++    }
++
+     function runDiagnostics() {
+       const probe = createPlayerSystem(), log = [];
+       const rec = (label, r) => log.push(Object.freeze({ label, ok: r.ok, from: r.from || probe.getSnapshot().state, to: r.to || probe.getSnapshot().state }));
+       rec('invalid-from-disabled', probe.setState('moving', 'diag'));
+       rec('enable', probe.setState('idle', 'diag'));
+       rec('mobile-run', probe.applyMobileInput({ action: 'move', x: 3, y: 4, run: true, mode: 'foot' }));
++      rec('kinematics-step', probe.update(0.05));
+       rec('manual-pause-zero', probe.setState('paused', 'manual'));
+       rec('resume-after-pause', probe.resume('diag', false));
+       rec('disable', probe.setState('disabled', 'diag'));
+-      const snap = probe.getSnapshot();
+-      const ok = log[0].ok === false && log.slice(1).every((x) => x.ok) && snap.state === 'disabled' && snap.intent.moveX === 0 && !snap.intent.run;
++      const snap = probe.getSnapshot(), kin = probe.getKinematics();
++      const ok = log[0].ok === false && log.slice(1).every((x) => x.ok) && snap.state === 'disabled' && snap.intent.moveX === 0 && !snap.intent.run && kin.velocity.x === 0 && kin.velocity.z === 0 && kin.grounded === true && kin.position.z > 0;
+       return Object.freeze({ ok, log: Object.freeze(log), finalState: snap.state });
+     }
+ 
+     return {
+-      version: '1.1.3', states: STATES, transitions: TRANSITIONS, emptyIntent: EMPTY_INTENT,
++      version: '1.2.0', states: STATES, transitions: TRANSITIONS, emptyIntent: EMPTY_INTENT, KINEMATICS,
+       setState, setBridgeStatus(s) { bridgeStatus = String(s || 'unknown'); rebuildCache(); },
+       failSafe(err) { lastError = String((err && err.message) || err || 'error'); return setState('error', 'error'); },
+       disableByBridge, applyMobileInput(d) { return applyAdapted(fillMobile(d, scratch), 'mobile-input'); },
+-      applyKeyboardEvent, resetSafe, resume,
+-      getIntent: () => cachedIntent, getSnapshot: () => cachedSnapshot,
++      applyKeyboardEvent, resetSafe, resume, update, resetKinematics,
++      getIntent: () => cachedIntent, getSnapshot: () => cachedSnapshot, getKinematics: () => cachedKinematics,
+       getTransitionLog: () => Object.freeze(transitions.slice()),
+       subscribe(fn) { if (typeof fn === 'function') listeners.add(fn); return () => listeners.delete(fn); },
+       runDiagnostics,
+     };
+   }
+ 
+-  const core = { version: '1.1.3', STATES, TRANSITIONS, createPlayerSystem, adaptMobileSnapshot, adaptKeyboardState };
++  const core = { version: '1.2.0', STATES, TRANSITIONS, KINEMATICS, createPlayerSystem, adaptMobileSnapshot, adaptKeyboardState };
+   if (typeof module !== 'undefined' && module.exports) module.exports = core;
+ 
+   if (typeof window !== 'undefined' && !window.SanaaPlayer) {
+@@ -156,7 +190,7 @@
+       window.addEventListener('blur', () => instance.resetSafe('window-blur'), { passive: true });
+       window.addEventListener('focus', () => { if (typeof document === 'undefined' || !document.hidden) instance.resume('window-focus', true); }, { passive: true });
+       if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) instance.resetSafe('tab-hidden'); else instance.resume('tab-visible', true); }, { passive: true });
+-      Object.defineProperty(window, 'SanaaPlayer', { value: Object.freeze({ ...core, instance, runDiagnostics: () => instance.runDiagnostics(), getSnapshot: () => instance.getSnapshot(), getIntent: () => instance.getIntent() }), writable: false, configurable: false, enumerable: true });
+-    } catch (err) { try { console.error('[SANAA] P1.1 player init failed safely', err); } catch (_) {} }
++      Object.defineProperty(window, 'SanaaPlayer', { value: Object.freeze({ ...core, instance, runDiagnostics: () => instance.runDiagnostics(), getSnapshot: () => instance.getSnapshot(), getIntent: () => instance.getIntent(), getKinematics: () => instance.getKinematics() }), writable: false, configurable: false, enumerable: true });
++    } catch (err) { try { console.error('[SANAA] P1.2 player init failed safely', err); } catch (_) {} }
+   }
+ })();
+diff --git a/docs/P1.2-PLAYER-KINEMATICS.md b/docs/P1.2-PLAYER-KINEMATICS.md
+new file mode 100644
+index 0000000..d235654
+--- /dev/null
++++ b/docs/P1.2-PLAYER-KINEMATICS.md
+@@ -0,0 +1,28 @@
++# SANAA-002 / P1.2 — Player Kinematics (`v1.2.0`)
++
++## Approved Contract (`PR #2`, `commit 348288b`, Instinct `#625`, Gemini 2 `#629`)
++- **Units & Axes:** meters (`m`), seconds (`s`), horizontal plane `x/z`, vertical up `+y`, forward axis `+Z` (`W`/`moveY` → `+Z`, `D`/`moveX` → `+X`), matching `sanaa-bridge.js` conventions.
++- **Constants (`KINEMATICS`, frozen):**
++  - `WALK_SPEED = 1.6` m/s
++  - `RUN_SPEED = 4.5` m/s
++  - `MAX_DT = 0.05` s (clamped before integration)
++  - `MAX_STEP_DISP = 0.5` m (explicit failure guard; worst legal step is `4.5 * 0.05 = 0.225` m)
++  - `GROUND_Y = 0.06` m (`grounded = true` constant until collision in `P1.4`)
++- **Scope Exclusions (deferred):** camera binding, collision queries, jumping physics, interaction logic, rendering changes, measurement pages, and manual browser resume trigger (`onlyAutoReasons=true` in `focus`/`visibilitychange` stays as in `P1.1`; auto-pause only in browser until later phase).
++
++## Behavior & Invariants
++1. **Frozen Cached Reads:** `getKinematics()` returns a cached, deeply frozen object `{ position, velocity, grounded, steps }`. Repeated reads and zero-displacement idle steps preserve object identity (zero allocation on steady reads). `getSnapshot()` and `getIntent()` remain backward-compatible with `P1.1`.
++2. **Deterministic `update(dt)`:**
++   - Rejects non-number, `NaN`, `±Infinity`, `dt <= 0` with `{ ok: false, reason: 'invalid_dt' }` and zero state mutation.
++   - Rejects `disabled`, `paused`, and `error` with `{ ok: false, reason: 'state_locked', state, dt: 0, displacement: 0 }`, keeping `position` frozen and `velocity` at `{ 0, 0, 0 }`.
++   - Clamps `dt > MAX_DT` to `MAX_DT` (`clamped: true`).
++   - Fails loudly with `non_finite` or `step_disp_exceeded` (no silent displacement clamping) without mutating state.
++   - No `requestAnimationFrame`, `setInterval`, `setTimeout`, network calls, or event interception (`preventDefault`/`stopPropagation`/`pointerdown`/`pointermove`/`wheel`).
++3. **Centralized Velocity Zeroing:** `setState` calls `zeroVelocity()` alongside `zeroIntent()` on `paused`, `disabled`, and `error`, preventing residual velocity after `resume()`. `resetKinematics()` restores `{ x: 0, y: 0.06, z: 0 }`, `{ x: 0, y: 0, z: 0 }`, `grounded: true`, `steps: 0`.
++
++## Frozen Baseline & Rollback
++- Pre-edit baseline tag: `p1.1-r4-approved` (`831d7a2d51a7b9ac9187daabaafe0d25b04affac` local, `089a794f4b7796459b3cf2bc2016a22bfa5b8c7c` remote delivery branch).
++- Pre-edit `dev/js/sanaa-player.js` SHA-256: `480fc2fa1e0e1850de723931859a89a30a369f9bf43bd23f04853c7f0b905615`.
++- Frozen `tests/p1.1-player-test.mjs` SHA-256: `25e15b2d97a97026a8fb4664585e1fa1ce8d6a9926d01000323e935a1404fbf2`.
++- Original `backup/old-sanaa-original.html` SHA-256: `e660fe706a63dae22daafb607279f802387a1a5a540a5a8e32a5492716409f58` (untouched).
++- **Rollback:** `git checkout p1.1-r4-approved -- dev/js/sanaa-player.js` and remove `tests/p1.2-player-kinematics-test.mjs` and `docs/P1.2-PLAYER-KINEMATICS.md` (or revert the `P1.2` commit). `dev/index.html` is unchanged.
+diff --git a/tests/p1.2-player-kinematics-test.mjs b/tests/p1.2-player-kinematics-test.mjs
+new file mode 100644
+index 0000000..d150975
+--- /dev/null
++++ b/tests/p1.2-player-kinematics-test.mjs
+@@ -0,0 +1,107 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import crypto from 'node:crypto';
++import { fileURLToPath } from 'node:url';
++import { createRequire } from 'node:module';
++
++const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const playerSrc = fs.readFileSync(path.join(root, 'dev/js/sanaa-player.js'), 'utf8');
++const p11Hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'tests/p1.1-player-test.mjs'))).digest('hex');
++const { createPlayerSystem, KINEMATICS, version } = createRequire(import.meta.url)('../dev/js/sanaa-player.js');
++const near = (a, b, eps = 1e-9) => Math.abs(a - b) < eps;
++
++test('contract constants, initial kinematics, cached frozen reads, and P1.1 test hash', () => {
++  assert.equal(version, '1.2.0');
++  assert.deepEqual(KINEMATICS, { WALK_SPEED: 1.6, RUN_SPEED: 4.5, MAX_DT: 0.05, MAX_STEP_DISP: 0.5, GROUND_Y: 0.06 });
++  assert.equal(p11Hash, '25e15b2d97a97026a8fb4664585e1fa1ce8d6a9926d01000323e935a1404fbf2');
++  const p = createPlayerSystem();
++  const k1 = p.getKinematics(), k2 = p.getKinematics(), s1 = p.getSnapshot();
++  assert.equal(k1 === k2 && k1.position === k2.position && k1.velocity === k2.velocity, true);
++  assert.equal(Object.isFrozen(k1) && Object.isFrozen(k1.position) && Object.isFrozen(k1.velocity), true);
++  assert.deepEqual([k1.position.x, k1.position.y, k1.position.z, k1.velocity.x, k1.velocity.y, k1.velocity.z, k1.grounded, k1.steps], [0, 0.06, 0, 0, 0, 0, true, 0]);
++  assert.equal(p.getSnapshot() === s1, true);
++});
++
++test('axes and speeds: W->+Z, D->+X, walk=1.6, run=4.5, grounded=true at Y=0.06', () => {
++  const p = createPlayerSystem();
++  p.setState('idle');
++  assert.equal(p.update(0.05).unchanged, true);
++  const idleK = p.getKinematics();
++  assert.equal(p.update(0.05).kinematics === idleK, true);
++  p.applyKeyboardEvent('keydown', 'w', false);
++  const rW = p.update(0.05);
++  assert.equal(rW.ok && rW.clamped === false && near(rW.dt, 0.05) && near(rW.displacement, 0.08), true);
++  assert.equal(near(rW.kinematics.position.x, 0) && near(rW.kinematics.position.y, 0.06) && near(rW.kinematics.position.z, 0.08), true);
++  assert.equal(near(rW.kinematics.velocity.x, 0) && near(rW.kinematics.velocity.z, 1.6) && rW.kinematics.grounded, true);
++  p.applyKeyboardEvent('keyup', 'w', false);
++  p.applyKeyboardEvent('keydown', 'd', false);
++  p.applyKeyboardEvent('keydown', 'Shift', false);
++  const rD = p.update(0.05);
++  assert.equal(rD.ok && near(rD.kinematics.position.x, 0.225) && near(rD.kinematics.position.z, 0.08), true);
++  assert.equal(near(rD.kinematics.velocity.x, 4.5) && near(rD.kinematics.velocity.z, 0) && near(rD.displacement, 0.225), true);
++});
++
++test('determinism across identical runs and diagonal MAX_DT clamp below MAX_STEP_DISP', () => {
++  const runSeq = () => {
++    const p = createPlayerSystem();
++    p.setState('idle');
++    p.applyMobileInput({ action: 'move', x: 3, y: 4, run: true, mode: 'foot' });
++    const r1 = p.update(12.5);
++    const r2 = p.update(0.025);
++    return { r1, r2, k: p.getKinematics() };
++  };
++  const a = runSeq(), b = runSeq();
++  assert.deepEqual(a.k, b.k);
++  assert.equal(a.r1.ok && a.r1.clamped && near(a.r1.dt, 0.05) && near(a.r1.displacement, 0.225), true);
++  assert.equal(a.r1.displacement <= KINEMATICS.MAX_STEP_DISP && a.r2.displacement <= KINEMATICS.MAX_STEP_DISP, true);
++  assert.equal(near(a.k.position.x, 0.6 * 4.5 * 0.075) && near(a.k.position.z, 0.8 * 4.5 * 0.075) && near(a.k.position.y, 0.06), true);
++});
++
++test('invalid_dt (NaN, Infinity, <=0, non-number) causes zero mutation and keeps finite values', () => {
++  const p = createPlayerSystem();
++  p.setState('idle');
++  p.applyMobileInput({ action: 'move', x: 1, y: 0, run: false });
++  p.update(0.05);
++  const before = p.getKinematics(), snapBefore = p.getSnapshot();
++  for (const bad of [NaN, Infinity, -Infinity, 0, -0.01, '0.05', null, undefined, {}]) {
++    assert.deepEqual(p.update(bad), { ok: false, reason: 'invalid_dt' });
++  }
++  assert.equal(p.getKinematics() === before && p.getSnapshot() === snapBefore, true);
++  assert.equal(Number.isFinite(before.position.x) && Number.isFinite(before.position.z) && Number.isFinite(before.velocity.x), true);
++});
++
++test('paused/disabled/error zero velocity centrally, freeze position, and never revive intent after resume', () => {
++  for (const target of ['paused', 'disabled', 'error']) {
++    const p = createPlayerSystem();
++    p.setState('idle');
++    p.applyMobileInput({ action: 'move', x: 0.6, y: 0.8, run: true });
++    p.update(0.05);
++    const posBefore = p.getKinematics().position;
++    assert.equal(p.setState(target, 'test-' + target).to, target);
++    const k = p.getKinematics();
++    assert.deepEqual([k.velocity.x, k.velocity.y, k.velocity.z], [0, 0, 0]);
++    assert.deepEqual(k.position, posBefore);
++    assert.equal(p.update(0.05).reason, 'state_locked');
++    assert.deepEqual(p.getKinematics().position, posBefore);
++    if (target === 'paused') {
++      assert.equal(p.resume('manual-resume', false).to, 'idle');
++      assert.deepEqual([p.getIntent().moveX, p.getIntent().moveY, p.getIntent().run], [0, 0, false]);
++      assert.equal(p.update(0.05).displacement, 0);
++      assert.deepEqual(p.getKinematics().position, posBefore);
++    }
++  }
++});
++
++test('resetKinematics restores origin, diagnostics pass, and static guarantees hold', () => {
++  const p = createPlayerSystem();
++  p.setState('idle');
++  p.applyMobileInput({ action: 'move', x: 1, y: 1, run: true });
++  p.update(0.05);
++  const r = p.resetKinematics();
++  assert.equal(r.ok && r.kinematics === p.getKinematics(), true);
++  assert.deepEqual([r.kinematics.position.x, r.kinematics.position.y, r.kinematics.position.z, r.kinematics.velocity.x, r.kinematics.velocity.y, r.kinematics.velocity.z, r.kinematics.steps, r.kinematics.grounded], [0, 0.06, 0, 0, 0, 0, 0, true]);
++  assert.equal(p.runDiagnostics().ok, true);
++  assert.equal(/requestAnimationFrame|setInterval|setTimeout|preventDefault|stopPropagation|pointerdown|pointermove|wheel|https?:\/\//.test(playerSrc), false);
++});
