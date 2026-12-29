@@ -1,0 +1,490 @@
+diff --git a/SANAA-002/P1.3/dev/js/sanaa-camera.js b/SANAA-002/P1.3/dev/js/sanaa-camera.js
+new file mode 100644
+index 0000000..ff7dafb
+--- /dev/null
++++ b/SANAA-002/P1.3/dev/js/sanaa-camera.js
+@@ -0,0 +1,180 @@
++(() => {
++  'use strict';
++
++  // SANAA-002 / P1.3 — Player Camera Follow (v1.3.0)
++  // Separate camera module. It reads the player system (P1.1/P1.2) through
++  // getKinematics()/getSnapshot() only and never mutates it. It owns no
++  // render loop, no timers and no input listeners: the page calls update()
++  // once per frame from its existing loop and passes the guards that must
++  // win over follow (measure page, user dragging, flyTo animation,
++  // auto-orbit). Follow moves only the orbit target; yaw/pitch/dist stay
++  // the user's (presets, drag and wheel keep working untouched).
++
++  const MODES = Object.freeze(['static', 'follow']);
++  const FOLLOW = Object.freeze({
++    MAX_DT: 0.05,          // s, same clamp as player kinematics
++    LAMBDA: 4.0,           // 1/s, exponential damping time constant
++    TARGET_HEIGHT: 1.6,    // m above player origin (eye-ish look target)
++    DEFAULT_DIST: 9,       // m, applied once when follow is enabled on a cam
++    DEFAULT_PITCH: 0.32,   // rad, applied once when follow is enabled on a cam
++    DEADZONE: 0.05,        // m, below this the target is left exactly as-is
++  });
++  const LOCKED_STATES = new Set(['paused', 'disabled', 'error']);
++  const finite = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
++
++  function readPlayer(player) {
++    if (!player || typeof player !== 'object') return null;
++    let kin = null, state = null;
++    try {
++      kin = typeof player.getKinematics === 'function' ? player.getKinematics() : player.kinematics || player;
++      const snap = typeof player.getSnapshot === 'function' ? player.getSnapshot() : player.snapshot;
++      state = snap && typeof snap.state === 'string' ? snap.state : (typeof player.state === 'string' ? player.state : null);
++    } catch (_) { return null; }
++    const p = kin && kin.position;
++    if (!p || finite(p.x) === null || finite(p.y) === null || finite(p.z) === null) return null;
++    return { x: p.x, y: p.y, z: p.z, state };
++  }
++
++  function createCameraFollow(options) {
++    const opts = options && typeof options === 'object' ? options : {};
++    const lambda = finite(opts.lambda) !== null && opts.lambda > 0 ? opts.lambda : FOLLOW.LAMBDA;
++    const targetHeight = finite(opts.targetHeight) !== null ? opts.targetHeight : FOLLOW.TARGET_HEIGHT;
++    const deadzone = finite(opts.deadzone) !== null && opts.deadzone >= 0 ? opts.deadzone : FOLLOW.DEADZONE;
++    let mode = 'static'; // explicit default: follow is opt-in only
++    let measurePage = Boolean(opts.measurePage);
++    let seeded = false;
++    const target = { x: 0, y: 0, z: 0 };
++    let steps = 0;
++    let cached = Object.freeze({ mode, measurePage, seeded, target: Object.freeze({ ...target }), steps });
++
++    const rebuild = () => {
++      cached = Object.freeze({ mode, measurePage, seeded, target: Object.freeze({ ...target }), steps });
++    };
++
++    function seedFrom(camOrTarget) {
++      const t = camOrTarget && Array.isArray(camOrTarget.target) ? camOrTarget.target
++        : camOrTarget && Array.isArray(camOrTarget) ? camOrTarget : null;
++      if (!t || finite(t[0]) === null || finite(t[1]) === null || finite(t[2]) === null) return { ok: false, reason: 'invalid_target' };
++      target.x = t[0]; target.y = t[1]; target.z = t[2];
++      seeded = true; rebuild();
++      return { ok: true, snapshot: cached };
++    }
++
++    function setMode(next, cam) {
++      if (!MODES.includes(next)) return { ok: false, reason: 'invalid_mode', mode };
++      if (next === mode) return { ok: true, mode, unchanged: true, snapshot: cached };
++      mode = next;
++      if (mode === 'follow' && cam && typeof cam === 'object') {
++        // One-time framing only. After this, yaw/pitch/dist are the user's:
++        // presets, drag, pinch and wheel are never fought by follow.
++        if (!seeded) seedFrom(cam);
++        if (finite(cam.dist) !== null) cam.dist = FOLLOW.DEFAULT_DIST;
++        if (finite(cam.pitch) !== null) cam.pitch = FOLLOW.DEFAULT_PITCH;
++      }
++      rebuild();
++      return { ok: true, mode, snapshot: cached };
++    }
++
++    function setMeasurePage(on) {
++      const v = Boolean(on);
++      if (v === measurePage) return { ok: true, measurePage, unchanged: true, snapshot: cached };
++      measurePage = v; rebuild();
++      return { ok: true, measurePage, snapshot: cached };
++    }
++
++    // guards: { measurePage, dragging, camAnim, autoOrbit } — any truthy
++    // guard makes follow yield this frame with zero mutation, so the
++    // measure pages, the dragging user, flyTo and auto-orbit always win.
++    function update(dt, player, guards) {
++      if (typeof dt !== 'number' || !Number.isFinite(dt) || dt <= 0) return { ok: false, reason: 'invalid_dt' };
++      if (mode !== 'follow') return { ok: true, mode, unchanged: true, snapshot: cached };
++      const g = guards && typeof guards === 'object' ? guards : {};
++      if (measurePage || g.measurePage) return { ok: true, mode, yielded: 'measure_page', unchanged: true, snapshot: cached };
++      if (g.dragging) return { ok: true, mode, yielded: 'dragging', unchanged: true, snapshot: cached };
++      if (g.camAnim) return { ok: true, mode, yielded: 'cam_anim', unchanged: true, snapshot: cached };
++      if (g.autoOrbit) return { ok: true, mode, yielded: 'auto_orbit', unchanged: true, snapshot: cached };
++      const p = readPlayer(player);
++      if (!p) return { ok: false, reason: 'invalid_player', snapshot: cached };
++      if (p.state && LOCKED_STATES.has(p.state)) {
++        // paused/disabled/error: freeze exactly. The player position is
++        // frozen too, so resuming continues damping from here — no jump.
++        return { ok: true, mode, yielded: 'player_' + p.state, unchanged: true, snapshot: cached };
++      }
++      const desiredX = p.x, desiredY = p.y + targetHeight, desiredZ = p.z;
++      if (!seeded) {
++        // First follow frame with no seeded cam target: start on the player
++        // instead of sweeping in from the origin.
++        target.x = desiredX; target.y = desiredY; target.z = desiredZ;
++        seeded = true; steps++; rebuild();
++        return { ok: true, mode, seeded: true, displacement: 0, snapshot: cached };
++      }
++      const dx = desiredX - target.x, dy = desiredY - target.y, dz = desiredZ - target.z;
++      const dist = Math.hypot(dx, dy, dz);
++      if (dist <= deadzone) return { ok: true, mode, unchanged: true, displacement: 0, snapshot: cached };
++      const cdt = dt > FOLLOW.MAX_DT ? FOLLOW.MAX_DT : dt;
++      // Frame-rate independent exponential damping.
++      // Pure exponential: exactly frame-rate independent, and alpha is
++      // bounded by 1-exp(-lambda*MAX_DT), so no frame can jump the target
++      // onto the player; it always sweeps smoothly.
++      const alpha = 1 - Math.exp(-lambda * cdt);
++      target.x += dx * alpha; target.y += dy * alpha; target.z += dz * alpha;
++      steps++; rebuild();
++      return { ok: true, mode, dt: cdt, clamped: dt > FOLLOW.MAX_DT, alpha, displacement: dist * alpha, snapshot: cached };
++    }
++
++    // Write the smoothed target into the page cam ({yaw,pitch,dist,target}).
++    // Only target is written; yaw/pitch/dist are never touched here.
++    function applyTo(cam) {
++      if (!cam || !Array.isArray(cam.target)) return { ok: false, reason: 'invalid_cam' };
++      if (mode !== 'follow' || !seeded) return { ok: true, mode, unchanged: true };
++      cam.target[0] = target.x; cam.target[1] = target.y; cam.target[2] = target.z;
++      return { ok: true, mode };
++    }
++
++    function reset() {
++      mode = 'static'; seeded = false; steps = 0;
++      target.x = 0; target.y = 0; target.z = 0;
++      rebuild();
++      return { ok: true, snapshot: cached };
++    }
++
++    function runDiagnostics() {
++      const probe = createCameraFollow();
++      const still = { getKinematics: () => ({ position: { x: 10, y: 0.06, z: 20 } }), getSnapshot: () => ({ state: 'idle' }) };
++      const log = [];
++      const rec = (label, r) => log.push(Object.freeze({ label, ok: r.ok }));
++      rec('static-default', probe.update(0.016, still));
++      rec('enable-follow', probe.setMode('follow'));
++      rec('seed-on-player', probe.update(0.016, still));
++      rec('measure-yield', probe.update(0.016, still, { measurePage: true }));
++      rec('drag-yield', probe.update(0.016, still, { dragging: true }));
++      const snap = probe.getSnapshot();
++      const ok = log.every((x) => x.ok) && snap.mode === 'follow' && snap.target.x === 10 && snap.target.z === 20;
++      return Object.freeze({ ok, log: Object.freeze(log), mode: snap.mode });
++    }
++
++    return {
++      version: '1.3.0', modes: MODES, FOLLOW,
++      setMode, getMode: () => mode,
++      setMeasurePage, isMeasurePage: () => measurePage,
++      seedFrom, update, applyTo, reset, runDiagnostics,
++      getSnapshot: () => cached,
++      // Export shape: mode is always written explicitly, default 'static'.
++      exportState: () => Object.freeze({ version: '1.3.0', mode, measurePage, target: Object.freeze({ ...target }) }),
++    };
++  }
++
++  const core = { version: '1.3.0', MODES, FOLLOW, createCameraFollow };
++  if (typeof module !== 'undefined' && module.exports) module.exports = core;
++
++  if (typeof window !== 'undefined' && !window.SanaaCamera) {
++    try {
++      const path = window.location && typeof window.location.pathname === 'string' ? window.location.pathname : '';
++      const instance = createCameraFollow({ measurePage: /measure/i.test(path) });
++      Object.defineProperty(window, 'SanaaCamera', {
++        value: Object.freeze({ ...core, instance, getSnapshot: () => instance.getSnapshot(), exportState: () => instance.exportState() }),
++        writable: false, configurable: false, enumerable: true,
++      });
++    } catch (err) { try { console.error('[SANAA] P1.3 camera init failed safely', err); } catch (_) {} }
++  }
++})();
+diff --git a/SANAA-002/P1.3/docs/P1.3-PLAYER-CAMERA-FOLLOW.md b/SANAA-002/P1.3/docs/P1.3-PLAYER-CAMERA-FOLLOW.md
+new file mode 100644
+index 0000000..ef335c9
+--- /dev/null
++++ b/SANAA-002/P1.3/docs/P1.3-PLAYER-CAMERA-FOLLOW.md
+@@ -0,0 +1,95 @@
++# SANAA-002 / P1.3 — Player Camera Follow (`v1.3.0`)
++
++## Scope (owner order, Pachat #646, 2026-12-29)
++- Bind the camera to the player and follow smoothly and stably, with a
++  suitable distance/height/angle, no jitter or visual jumps, correct
++  handling of player stop/disable, preserved performance, and no conflict
++  with the approved P1.2 movement system.
++- Out of scope: collision, combat, new jump systems, wide rendering
++  changes, rebuilding the camera wholesale.
++- The final home of the SANAA-002 build (a new repository, replacing
++  `index.html`, or GitHub Pages) is an owner decision to settle before P1.5.
++  Until then each phase ships as an isolated delivery under `SANAA-002/`,
++  exactly as P1.1-r4 and P1.2-r1 did, and `main` stays untouched.
++
++## Design
++- New separate module `dev/js/sanaa-camera.js`. It consumes the player
++  system read-only via `getKinematics()` / `getSnapshot()` and never
++  mutates P1.1/P1.2 files or their tests (hashes verified in the test).
++- Explicit camera mode `static` / `follow`; **default is `static`** and the
++  mode is always written in `exportState()`. Follow is opt-in only.
++- Follow moves only the orbit `target` toward
++  `player.position + (0, TARGET_HEIGHT=1.6, 0)`. `yaw`/`pitch`/`dist`
++  stay the user's: `CAM_PRESETS`, `flyTo`, pointer drag/pan/pinch, wheel
++  zoom and `autoOrbit` are never fought. Enabling follow on a cam applies
++  one-time framing (`dist=9`, `pitch=0.32`) and seeds from the current
++  target, so there is no snap; with no seed, the first frame starts on
++  the player instead of sweeping in from the origin.
++- Damping is pure exponential: `alpha = 1 - exp(-LAMBDA * cdt)` with
++  `LAMBDA = 4.0 /s` and `cdt` clamped to `MAX_DT = 0.05 s`. This is
++  exactly frame-rate independent (verified analytically at 30/60/120 Hz)
++  and alpha is bounded by `1-exp(-4*0.05) ≈ 0.181`, so no frame can jump
++  the target onto the player. Steady-state lag while walking (1.6 m/s) is
++  `v/LAMBDA = 0.4 m`; a `DEADZONE = 0.05 m` stops micro-jitter at rest
++  and preserves snapshot identity on unchanged reads.
++- Invalid `dt` (non-number, `NaN`, `±Infinity`, `<= 0`) is rejected with
++  `{ ok: false, reason: 'invalid_dt' }` and zero mutation, mirroring P1.2.
++- Guards win over follow with zero mutation, in this order: measure page,
++  user dragging, `flyTo` camera animation, auto-orbit. Measure pages are
++  fully disabled: the browser instance auto-detects `measure` in the path,
++  and `setMeasurePage(true)` / `guards.measurePage` force it anywhere.
++- Player `paused` / `disabled` / `error` freezes the camera exactly.
++  The player position is frozen in those states too, so resuming continues
++  damping from the frozen target — no jump (tested).
++- No own `requestAnimationFrame`, timers, input listeners or network in
++  the module (static test). The page calls `update()` once per frame from
++  its existing render loop. Measured cost on the build machine:
++  camera `update()` alone ≈ 139 ns/call, player+camera ≈ 603 ns/call
++  (200k iterations), negligible against a 16.7 ms frame.
++
++## Integration into `dev/index.html` (when the build home is settled)
++`dev/index.html` is not part of this isolated delivery (same as P1.2), so
++nothing here changes the running page yet. The intended wiring is three
++small, reviewable edits:
++1. Load after the player: `<script src="js/sanaa-camera.js"></script>`
++2. In `render(now)`, after the existing camAnim/autoOrbit block and before
++   computing `camPos`, with the page's existing variables:
++   ```js
++   const camFollow = window.SanaaCamera && window.SanaaCamera.instance;
++   if (camFollow) {
++     camFollow.update(dt, window.SanaaPlayer && window.SanaaPlayer.instance, {
++       dragging, camAnim: Boolean(state.camAnim), autoOrbit: state.autoOrbit,
++     });
++     camFollow.applyTo(state.cam);
++   }
++   ```
++   Note the page `dt` is already clamped to `0.05`; the module clamps too.
++3. A follow toggle (button/key) calls
++   `camFollow.setMode(on ? 'follow' : 'static', state.cam)`. Preset
++   buttons keep calling `flyTo(...)`; the `camAnim` guard makes follow
++   yield during the flight and resume after it, from wherever it landed.
++   Pointer drag already sets `state.camAnim = null` and
++   `state.autoOrbit = false`; passing `dragging` makes the user win
++   during the drag itself.
++
++## Tests
++- `tests/p1.3-player-camera-follow-test.mjs` — 9 tests, all passing:
++  static default + export mode, tracking/settling with the real P1.2
++  player, frame-rate independence (analytic), invalid-dt/clamp,
++  paused/disabled/error freeze + jump-free resume, measure/drag/flyTo/
++  auto-orbit guards, one-time framing + `applyTo` writing only `target`,
++  seed-on-player, frozen P1.1/P1.2 hashes + static guarantees.
++- Regression: P1.1 test 6/6 and P1.2 test 6/6 re-run against the frozen
++  files in a reconstructed tree (`dev/index.html` hash
++  `f8ac1074…160115` matches the P1.2 manifest).
++
++## Frozen baseline & rollback
++- Base: `p1.2-player-kinematics-delivery` @
++  `3bd24b930b32964cc27caa74cdee4ba8bdb4b474`; package ZIP SHA-256
++  `bca0597ca09fa171ffde9abcfcaaf7f20eca1df8424b36bd17c837f6e5ff361e`
++  (approved in P1.2, unchanged). `main` @
++  `89ed8e7d42111e9e7615be49062bbc871c048ee2` untouched.
++- Rollback: delete the `p1.3-player-camera-follow` branch, or revert its
++  delivery commit. Nothing outside `SANAA-002/P1.3/` changes, and the
++  camera defaults to `static`, so even integrated it is inert until a
++  follow toggle is switched on.
+diff --git a/SANAA-002/P1.3/tests/p1.3-player-camera-follow-test.mjs b/SANAA-002/P1.3/tests/p1.3-player-camera-follow-test.mjs
+new file mode 100644
+index 0000000..7a73f76
+--- /dev/null
++++ b/SANAA-002/P1.3/tests/p1.3-player-camera-follow-test.mjs
+@@ -0,0 +1,197 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import crypto from 'node:crypto';
++import { fileURLToPath } from 'node:url';
++import { createRequire } from 'node:module';
++
++const here = path.dirname(fileURLToPath(import.meta.url));
++const root = path.resolve(here, '..');                 // SANAA-002/P1.3
++const p12 = path.resolve(root, '..', 'P1.2-r1');       // frozen P1.2 delivery
++const cameraSrc = fs.readFileSync(path.join(root, 'dev/js/sanaa-camera.js'), 'utf8');
++const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
++const { createCameraFollow, FOLLOW, MODES, version } = createRequire(import.meta.url)('../dev/js/sanaa-camera.js');
++const { createPlayerSystem } = createRequire(import.meta.url)(path.join(p12, 'dev/js/sanaa-player.js'));
++const near = (a, b, eps = 1e-9) => Math.abs(a - b) < eps;
++const dist3 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
++
++function movingPlayer() {
++  const p = createPlayerSystem();
++  p.setState('idle');
++  return p;
++}
++
++test('static is the explicit default, mode is written in export, frozen cached reads', () => {
++  assert.equal(version, '1.3.0');
++  assert.deepEqual([...MODES], ['static', 'follow']);
++  const c = createCameraFollow();
++  assert.equal(c.getMode(), 'static');
++  assert.equal(c.exportState().mode, 'static');
++  const s1 = c.getSnapshot(), s2 = c.getSnapshot();
++  assert.equal(s1 === s2 && s1.target === s2.target && Object.isFrozen(s1) && Object.isFrozen(s1.target), true);
++  const p = movingPlayer();
++  p.applyMobileInput({ action: 'move', x: 1, y: 0, run: true });
++  p.update(0.05);
++  const r = c.update(0.016, p);
++  assert.equal(r.ok && r.unchanged && c.getSnapshot() === s1, true);
++  assert.equal(c.setMode('orbit').ok, false);
++  assert.equal(c.getMode(), 'static');
++});
++
++test('follow tracks the player with exponential damping and settles in the deadzone', () => {
++  const c = createCameraFollow();
++  const p = movingPlayer();
++  c.seedFrom({ target: [0, 11.2, 20] }); // hero preset target
++  c.setMode('follow');
++  let prev = Infinity;
++  for (let i = 0; i < 600; i++) {
++    p.applyMobileInput({ action: 'move', x: 0, y: 1, run: false });
++    p.update(1 / 60);
++    const r = c.update(1 / 60, p);
++    assert.equal(r.ok, true);
++    const k = p.getKinematics().position;
++    const d = dist3(c.getSnapshot().target, { x: k.x, y: k.y + FOLLOW.TARGET_HEIGHT, z: k.z });
++    if (i > 120) assert.equal(d > 0.3 && d < 0.45, true); // steady lag band, no oscillation
++    prev = d;
++  }
++  // Walking at 1.6 m/s, lambda=4: steady-state lag is v/lambda = 0.4 m.
++  assert.equal(prev > 0.2 && prev < 0.6, true);
++  p.applyMobileInput({ action: 'move', x: 0, y: 0, run: false });
++  for (let i = 0; i < 600; i++) { p.update(1 / 60); c.update(1 / 60, p); }
++  const k = p.getKinematics().position;
++  assert.equal(dist3(c.getSnapshot().target, { x: k.x, y: k.y + FOLLOW.TARGET_HEIGHT, z: k.z }) <= FOLLOW.DEADZONE, true);
++  const settled = c.getSnapshot();
++  assert.equal(c.update(1 / 60, p).unchanged && c.getSnapshot() === settled, true);
++});
++
++test('frame-rate independence: 30/60/120 Hz reach the same target after 2 s', () => {
++  const run = (hz) => {
++    const c = createCameraFollow();
++    const still = { getKinematics: () => ({ position: { x: 30, y: 0.06, z: -12 } }), getSnapshot: () => ({ state: 'idle' }) };
++    c.seedFrom([0, 1.66, 0]);
++    c.setMode('follow');
++    const steps = hz * 2;
++    for (let i = 0; i < steps; i++) c.update(1 / hz, still);
++    return c.getSnapshot().target;
++  };
++  const a = run(30), b = run(60), d = run(120);
++  // Identical up to the deadzone, which stops each run within 0.05 m.
++  assert.equal(dist3(a, b) <= FOLLOW.DEADZONE && dist3(b, d) <= FOLLOW.DEADZONE, true);
++  // Analytic check before the deadzone engages (0.5 s): remaining
++  // fraction is exactly exp(-lambda * t) at every frame rate.
++  const runHalf = (hz) => {
++    const c = createCameraFollow();
++    const still = { getKinematics: () => ({ position: { x: 30, y: 0.06, z: -12 } }), getSnapshot: () => ({ state: 'idle' }) };
++    c.seedFrom([0, 1.66, 0]);
++    c.setMode('follow');
++    for (let i = 0; i < hz / 2; i++) c.update(1 / hz, still);
++    return c.getSnapshot().target;
++  };
++  const remain = Math.exp(-FOLLOW.LAMBDA * 0.5);
++  for (const hz of [30, 60, 120]) {
++    assert.equal(near(runHalf(hz).x, 30 * (1 - remain), 1e-9), true);
++  }
++});
++
++test('invalid dt and dt clamp: NaN/<=0 rejected with zero mutation, dt>0.05 clamped', () => {
++  const c = createCameraFollow();
++  const still = { getKinematics: () => ({ position: { x: 5, y: 0.06, z: 5 } }), getSnapshot: () => ({ state: 'moving' }) };
++  c.seedFrom([0, 1.66, 0]);
++  c.setMode('follow');
++  const before = c.getSnapshot();
++  for (const bad of [NaN, Infinity, -Infinity, 0, -0.01, '0.016', null, undefined, {}]) {
++    assert.deepEqual(c.update(bad, still), { ok: false, reason: 'invalid_dt' });
++  }
++  assert.equal(c.getSnapshot() === before, true);
++  const r = c.update(12.5, still);
++  assert.equal(r.ok && r.clamped && near(r.dt, FOLLOW.MAX_DT), true);
++  assert.equal(r.alpha <= 1 - Math.exp(-FOLLOW.LAMBDA * FOLLOW.MAX_DT) + 1e-12, true);
++  assert.equal(c.update(0.016, null).ok, false);
++  assert.equal(c.update(0.016, { getKinematics: () => ({ position: { x: NaN, y: 0, z: 0 } }) }).ok, false);
++});
++
++test('paused/disabled/error freeze the camera and resume has no jump', () => {
++  for (const locked of ['paused', 'disabled', 'error']) {
++    const c = createCameraFollow();
++    const p = movingPlayer();
++    c.seedFrom([0, 1.66, 0]);
++    c.setMode('follow');
++    p.applyMobileInput({ action: 'move', x: 1, y: 0, run: true });
++    for (let i = 0; i < 30; i++) { p.update(1 / 60); c.update(1 / 60, p); }
++    p.setState(locked, 'test');
++    const frozen = c.getSnapshot();
++    for (let i = 0; i < 120; i++) {
++      const r = c.update(1 / 60, p);
++      assert.equal(r.yielded, 'player_' + locked);
++    }
++    assert.equal(c.getSnapshot() === frozen, true);
++    if (locked === 'paused') {
++      p.resume('test', false);
++      const r = c.update(1 / 60, p);
++      const lag = dist3(frozen.target, { x: p.getKinematics().position.x, y: p.getKinematics().position.y + FOLLOW.TARGET_HEIGHT, z: p.getKinematics().position.z });
++      assert.equal(r.ok && (r.displacement || 0) <= lag * (1 - Math.exp(-FOLLOW.LAMBDA / 60)) + 1e-9, true);
++      assert.equal(dist3(c.getSnapshot().target, frozen.target) < lag, true); // sweeps, never snaps
++    }
++  }
++});
++
++test('measure page, dragging, flyTo and auto-orbit always win over follow', () => {
++  const still = { getKinematics: () => ({ position: { x: 40, y: 0.06, z: 40 } }), getSnapshot: () => ({ state: 'idle' }) };
++  const c = createCameraFollow({ measurePage: true });
++  c.seedFrom([0, 1.66, 0]);
++  c.setMode('follow');
++  const before = c.getSnapshot();
++  assert.equal(c.update(0.016, still).yielded, 'measure_page');
++  assert.equal(c.getSnapshot() === before, true);
++  c.setMeasurePage(false);
++  for (const [guard, reason] of [['measurePage', 'measure_page'], ['dragging', 'dragging'], ['camAnim', 'cam_anim'], ['autoOrbit', 'auto_orbit']]) {
++    const r = c.update(0.016, still, { [guard]: true });
++    assert.equal(r.yielded, reason);
++    assert.equal(c.getSnapshot() === c.getSnapshot(), true);
++  }
++  assert.equal(dist3(c.getSnapshot().target, { x: 0, y: 1.66, z: 0 }), 0);
++  // Guards released: follow moves again, by the damped fraction only.
++  const r = c.update(0.016, still, {});
++  assert.equal(r.ok && r.displacement > 0 && r.alpha < 0.07, true);
++});
++
++test('enable framing is one-time; applyTo writes only target, never yaw/pitch/dist', () => {
++  const cam = { yaw: 0.03, pitch: 0.19, dist: 138, target: [0, 11.2, 20] };
++  const c = createCameraFollow();
++  c.setMode('follow', cam);
++  assert.equal(cam.dist, FOLLOW.DEFAULT_DIST);
++  assert.equal(cam.pitch, FOLLOW.DEFAULT_PITCH);
++  assert.deepEqual(cam.target, [0, 11.2, 20]); // seeded, not snapped: no jump
++  cam.yaw = 1.2; cam.pitch = 0.5; cam.dist = 25; // user drags / wheels
++  const still = { getKinematics: () => ({ position: { x: 2, y: 0.06, z: 3 } }), getSnapshot: () => ({ state: 'idle' }) };
++  c.update(0.016, still);
++  assert.equal(c.applyTo(cam).ok, true);
++  assert.equal(cam.yaw === 1.2 && cam.pitch === 0.5 && cam.dist === 25, true);
++  assert.equal(near(cam.target[0], c.getSnapshot().target.x), true);
++  c.setMode('static');
++  const t = [...cam.target];
++  c.update(0.016, still);
++  c.applyTo(cam);
++  assert.deepEqual(cam.target, t);
++});
++
++test('first follow frame without a seed starts on the player, not the origin', () => {
++  const c = createCameraFollow();
++  c.setMode('follow');
++  const still = { getKinematics: () => ({ position: { x: -335, y: 0.06, z: -12 } }), getSnapshot: () => ({ state: 'idle' }) };
++  const r = c.update(0.016, still);
++  assert.equal(r.seeded && r.displacement === 0, true);
++  assert.deepEqual({ ...c.getSnapshot().target }, { x: -335, y: 0.06 + FOLLOW.TARGET_HEIGHT, z: -12 });
++});
++
++test('P1.1/P1.2 frozen files are untouched and diagnostics pass', () => {
++  assert.equal(sha(path.join(p12, 'dev/js/sanaa-player.js')), 'deabdb29d9aa84022ff62fcfedb434060e522e76362456b9cd0eae8091732f93');
++  assert.equal(sha(path.join(p12, 'tests/p1.2-player-kinematics-test.mjs')), '171cb5e8ec14885ed9a36a1e69fa28fe2749761c322425682e4d163f860c79fa');
++  assert.equal(sha(path.join(p12, 'docs/P1.2-PLAYER-KINEMATICS.md')), 'ead69020968c9226647a8099b5db1b9deb1a31b2814da7e2ec402e84fdcf7491');
++  assert.equal(sha(path.join(p12, 'sanaa-002-P1.2.zip')), 'bca0597ca09fa171ffde9abcfcaaf7f20eca1df8424b36bd17c837f6e5ff361e');
++  const c = createCameraFollow();
++  assert.equal(c.runDiagnostics().ok, true);
++  // Static guarantees: no own loop, timers, input interception or network.
++  assert.equal(/requestAnimationFrame|setInterval|setTimeout|preventDefault|stopPropagation|addEventListener|https?:\/\//.test(cameraSrc), false);
++});

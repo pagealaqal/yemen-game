@@ -1,0 +1,5 @@
+d653dc692b84d12ae1ec194ccd542c3e4dc4c868fad458b421db816e95d6e1c5  dev/js/sanaa-camera.js
+25649f405f4d66e4e196809a7613bdfceaeebca43781ea4a55630abd3bad517c  tests/p1.3-player-camera-follow-test.mjs
+12f5bf3485dcd4a510c9a0e5b8ab9125b3abde6a90e69407747f13367b4d1b76  docs/P1.3-PLAYER-CAMERA-FOLLOW.md
+d09664a0d63f868ed1fb7f4362a07c0a05b3202f9bc0a83c3b7d080bda52b4f6  SANAA-P1.3.patch
+786da7078c617e6cccabe446aa065eec8fde3aaf9b664efaef65e982729a4956  DELIVERY-METADATA.md
