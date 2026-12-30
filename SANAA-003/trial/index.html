@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#93a7ba">
+<link rel="icon" href="data:,">
+<title>SANAA-003 — تجربة الشخصية المهيكلة</title>
+<style>
+  :root {
+    --pad: env(safe-area-inset-bottom, 0px);
+    --ui-bg: rgba(18, 22, 28, 0.62);
+    --ui-fg: #f2f5f8;
+    --ui-accent: #ffcf5c;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #93a7ba;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  #view {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    touch-action: none;
+    outline: none;
+  }
+  #overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 20, 26, 0.55);
+    color: #fff;
+    font-size: 18px;
+    text-align: center;
+    padding: 24px;
+    z-index: 30;
+    backdrop-filter: blur(2px);
+  }
+  #hud {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: 10px;
+    z-index: 20;
+    background: var(--ui-bg);
+    color: var(--ui-fg);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    text-align: left;
+    pointer-events: none;
+    min-width: 148px;
+  }
+  #hud .row { display: flex; justify-content: space-between; gap: 12px; }
+  #hud .k { opacity: 0.65; }
+  #hud .v { font-weight: 600; }
+  #hud .title { font-weight: 700; margin-bottom: 2px; color: var(--ui-accent); }
+  #touch {
+    position: fixed;
+    inset: auto 0 0 0;
+    padding: 12px 14px calc(14px + var(--pad));
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    z-index: 20;
+    pointer-events: none;
+  }
+  #touch > * { pointer-events: auto; }
+  #dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 58px);
+    grid-template-rows: repeat(3, 58px);
+    gap: 6px;
+    direction: ltr;
+  }
+  .btn {
+    border: 0;
+    border-radius: 14px;
+    background: var(--ui-bg);
+    color: var(--ui-fg);
+    font-size: 22px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+  .btn:active, .btn.active { background: rgba(255, 207, 92, 0.9); color: #1b1f26; }
+  .btn small { font-size: 12px; font-weight: 700; }
+  #actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    direction: ltr;
+  }
+  #actions .btn {
+    width: 96px;
+    height: 64px;
+    font-size: 16px;
+  }
+  #btn-run.active { background: rgba(120, 220, 150, 0.92); color: #10231a; }
+  #btn-jump { background: rgba(255, 207, 92, 0.92); color: #1b1f26; }
+  #hint {
+    position: fixed;
+    bottom: calc(10px + var(--pad));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 19;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    direction: ltr;
+  }
+  @media (max-width: 520px) {
+    #hint { display: none; }
+    #dpad { grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px); }
+    #actions .btn { width: 84px; height: 58px; }
+  }
+  @media (hover: none) and (pointer: coarse) {
+    #hint { display: none; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="overlay"><span id="overlay-text">جارٍ التحميل…</span></div>
+
+<div id="hud">
+  <div class="title">SANAA-003 trial</div>
+  <div class="row"><span class="k">state</span><span class="v" id="hud-state">-</span></div>
+  <div class="row"><span class="k">speed</span><span class="v" id="hud-speed">0.00</span></div>
+  <div class="row"><span class="k">yaw</span><span class="v" id="hud-yaw">0°</span></div>
+  <div class="row"><span class="k">clip</span><span class="v" id="hud-clip">-</span></div>
+  <div class="row"><span class="k">fps</span><span class="v" id="hud-fps">0</span></div>
+  <div class="row"><span class="k">draws</span><span class="v" id="hud-draws">0</span></div>
+</div>
+
+<div id="touch">
+  <div id="dpad">
+    <span></span>
+    <button class="btn" type="button" data-input="forward" aria-label="أمام">▲</button>
+    <span></span>
+    <button class="btn" type="button" data-input="left" aria-label="يسار">◀</button>
+    <span></span>
+    <button class="btn" type="button" data-input="right" aria-label="يمين">▶</button>
+    <span></span>
+    <button class="btn" type="button" data-input="back" aria-label="خلف">▼</button>
+    <span></span>
+  </div>
+  <div id="actions">
+    <button class="btn" type="button" id="btn-run" data-input="run" aria-label="جري"><small>جري</small></button>
+    <button class="btn" type="button" id="btn-jump" data-input="jump" aria-label="قفز"><small>قفز</small></button>
+  </div>
+</div>
+
+<div id="hint">WASD/Arrows: move · Shift: run · Space: jump</div>
+
+<script src="../dev/js/sanaa-character.js"></script>
+<script src="../dev/js/sanaa-bridge-adapter.js"></script>
+<script src="../dev/js/sanaa-player-controller.js"></script>
+<script type="module" src="./sanaa-trial-app.js"></script>
+</body>
+</html>
