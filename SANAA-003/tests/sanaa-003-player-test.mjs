@@ -585,6 +585,21 @@ test('constructor blocked spawn fails closed to the safe position', () => {
   assert.deepEqual(player.getState().position, { x: 10, y: 0, z: 10 });
 });
 
+test('blocked safe position falls back to a free origin', () => {
+  const collision = makeFakeCollision();
+  const player = createPlayerController({
+    resolveMove: collision.resolveMove,
+    isBlocked: collision.isBlocked,
+    groundHeightAt: collision.groundHeightAt,
+    spawn: { x: 0, y: 0, z: -5 }, // blocked
+    safePosition: { x: 1, y: 0, z: -6 } // also blocked
+  });
+  assert.deepEqual(player.getState().position, { x: 0, y: 0, z: 0 });
+  assert.deepEqual(player.getState().safePosition, { x: 0, y: 0, z: 0 });
+  assert.equal(player.respawn().ok, true);
+  assert.deepEqual(player.getState().position, { x: 0, y: 0, z: 0 });
+});
+
 test('unknown ground is explicit unknown, never grounded or airborne', () => {
   const player = createPlayerController({
     resolveMove: (prev, proposed) => ({

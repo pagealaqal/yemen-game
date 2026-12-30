@@ -24,11 +24,11 @@ muse2 as deputy.
 | File | Lines |
 | --- | --- |
 | `dev/js/sanaa-character.js` | 193 |
-| `dev/js/sanaa-player-controller.js` | 650 |
+| `dev/js/sanaa-player-controller.js` | 663 |
 | `dev/js/sanaa-bridge-adapter.js` | 294 |
-| `tests/sanaa-003-player-test.mjs` | 691 |
-| `docs/SANAA-003-CHARACTER-CONTRACT.md` | 230 |
-| `DELIVERY-METADATA.md` | 104 |
+| `tests/sanaa-003-player-test.mjs` | 706 |
+| `docs/SANAA-003-CHARACTER-CONTRACT.md` | 232 |
+| `DELIVERY-METADATA.md` | 106 |
 | `SANAA-003-SHA256.txt` | 6 |
 
 No existing file is modified: `index.html`, `grok.html`, `muse.html`,
@@ -43,14 +43,15 @@ Command (from the repository root, Node built-ins only):
 node SANAA-003/tests/sanaa-003-player-test.mjs
 ```
 
-Result: **34 passed, 0 failed, 34 total.**
+Result: **35 passed, 0 failed, 35 total.**
 
 Covered: character descriptor and idle/walk/run/jump transitions;
 bridge adapter fail-closed behavior; collision degradation
 (`degraded`/`degradedReason`, e.g. `missing_raycast2d`) passing
 through adapter and controller (review fix for Pachat #868, closed
-in #874); constructor blocked spawn and explicit unknown-ground
-state (review fixes for Pachat #870); update-path result-object
+in #874); constructor blocked spawn (including a blocked safe position
+falling back to a free origin) and explicit unknown-ground
+state (review fixes for Pachat #870/#871); update-path result-object
 reuse (zero-allocation design, contract #855 section seven);
 finite position; no penetration
 against a fake wall; exact previous position on every failure shape;
@@ -66,10 +67,11 @@ input release; module isolation scan.
 collision that reuses its result object (as a real collision must for
 a zero-allocation frame), Node with `--expose-gc`, 20,000-update
 warmup, direction toggled every 1,000 updates to stay in bounds.
-Three runs on 2026-12-30: 487.2, 234.1 and 360.7 ns/call (VM noise;
-all far under the 1 ms/frame budget, but this is a simulator figure,
-not the device gate). Heap after forced GC showed no growth versus
-the pre-run baseline in any run (about -25 KB each time).
+Three runs on 2026-12-30 (Node v24.22.1): 334.7, 312.0 and
+235.9 ns/call, all 200,000 updates ok (VM noise; all far under the
+1 ms/frame budget, but this is a simulator figure, not the device
+gate). Heap after forced GC showed no growth versus the pre-run
+baseline in any run (about -26 KB each time).
 
 Not measured here and not claimed as passed: the 30-second
 real-device p95 run against the merged P1.3 baseline,

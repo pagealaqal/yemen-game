@@ -610,6 +610,19 @@
       return stepResult(true, null, prevX, prevY, prevZ, dtUsed, dtClamped, moved);
     }
 
+    // A blocked safe position cannot be the fail-closed target: fall
+    // back to the origin when it is not blocked, so neither the
+    // constructor start nor a later invalid spawn settles inside an
+    // obstacle. (If the origin is blocked too, no known free point
+    // exists and the supplied safe position is kept as-is.)
+    if (
+      checkBlocked(safePosition) &&
+      !checkBlockedXYZ(0, 0, 0)
+    ) {
+      safePosition.x = 0;
+      safePosition.y = 0;
+      safePosition.z = 0;
+    }
     // Constructor spawn goes through the same validation as spawn():
     // a blocked start point fails closed to the safe position instead
     // of settling inside an obstacle.

@@ -111,7 +111,9 @@ point is not a move through the world.
   the last valid spawn point.
 - The constructor spawn goes through the same validation: a blocked
   start point fails closed to the safe position (which also becomes
-  the stored spawn point) instead of settling inside an obstacle.
+  the stored spawn point) instead of settling inside an obstacle. A
+  blocked safe position itself falls back to the origin when the
+  origin is not blocked.
 - `respawn()` returns to the exact stored start point and resets
   velocity and input state, so no input is ever stuck after respawn.
 
