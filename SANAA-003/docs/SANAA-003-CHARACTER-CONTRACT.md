@@ -78,7 +78,14 @@ Invalid context fails safe to a grounded idle.
 7. **Grounded** means `|y - groundY| <= 0.05`. Ground height comes from
    the collision result (`groundY`) or an injected `groundHeightAt`;
    unknown ground height is `null`, never invented. Landing clamps `y`
-   to the ground and zeroes vertical velocity.
+   to the ground and zeroes vertical velocity. Unknown ground is an
+   explicit state, not grounded and not airborne: `grounded: false`,
+   `groundKnown: false`, `groundState: 'unknown'` in both the `step`
+   result and `getState()` (`groundState` is `'grounded'` or
+   `'airborne'` when the ground is known). Jump requires known ground
+   contact and fails closed on unknown ground; no fall is invented
+   either. Animation on unknown ground follows horizontal speed
+   (idle/walk/run), never `jump`.
 8. **Determinism.** Identical input scripts at identical `dt` produce
    identical positions. Diagonal movement is normalized; input axes use
    a reference yaw, so strafing never rotates its own direction. The
@@ -102,6 +109,9 @@ point is not a move through the world.
   (`safePosition`, itself validated, defaulting to the origin) and
   reports `usedSafePosition: true`. An invalid attempt never overwrites
   the last valid spawn point.
+- The constructor spawn goes through the same validation: a blocked
+  start point fails closed to the safe position (which also becomes
+  the stored spawn point) instead of settling inside an obstacle.
 - `respawn()` returns to the exact stored start point and resets
   velocity and input state, so no input is ever stuck after respawn.
 
@@ -138,6 +148,56 @@ When P1.4a merges and a real `sanaa-bridge.js` exists, integration
 supplies that collision object to the adapter; the controller and its
 invariants do not change.
 
+## Acceptance and performance gates (contract #855, sections six and seven)
+
+These are acceptance gates, not estimates, measured on the same device
+and scene against the merged P1.3 baseline. Any excess is documented
+and blocks acceptance until fixed or explicitly approved by the
+owner's deputy. Simulator measurements are separate from device
+measurements and never substitute for them.
+
+Section six (acceptance and tests):
+
+- Per-frame invariants checkable automatically: finite position, no
+  penetration, exact `prevPos` on failure, the 11.2 cap, the grounded
+  condition, camera disabled before a real player, full determinism.
+- `dt` independence: 30/60/120 Hz over the same total time, same path;
+  touch/keyboard equivalence at the same `dt`; portrait/landscape;
+  input release never stuck.
+- Collision: straight wall, inner corner, slope, world bounds from 8
+  directions, without penetration or jitter. Respawn: long movement
+  rejected, direct placement exact.
+- Load: 200,000 player-update iterations with an ns/call report, and a
+  30-second run on a real device measuring p95.
+
+Section seven (performance budget):
+
+- player + collision + camera <= 1 ms/frame.
+- p95 no more than 2 ms worse than the P1.3 baseline.
+- <= 5 additional draw calls for the player.
+- Heap growth < 5 MB after 60 seconds of continuous running.
+- Zero allocations per frame in the update path.
+
+Status for this isolated batch (no page, camera or rendering yet):
+
+- Zero allocations in the update path: `step()` and the bridge
+  adapter reuse preallocated scratch/result objects and allocate
+  nothing per call, provided the injected collision functions also
+  reuse their results (the adapter does). Step/adapter result objects
+  are reused across calls: read immediately, copy to retain.
+  `getState()`, `spawn()`/`respawn()` and `normalizeInput()` allocate
+  snapshots and are outside the per-frame update path. A test pins
+  the result-object reuse.
+- 200,000-update load report (Node, simulator only): see
+  `DELIVERY-METADATA.md` for the measured ns/call and heap figures.
+- Not yet measurable in this batch, therefore **not claimed as
+  passed**: the 30-second real-device p95 run against the P1.3
+  baseline, player+collision+camera <= 1 ms/frame in the real scene,
+  p95 regression, draw calls, and 60-second heap growth in the game.
+  These require page integration (forbidden in this batch before the
+  visual review gate) and a real device; they remain open acceptance
+  gates for the integration stage.
+
 ## Camera
 
 No camera code is included or changed. Per the contract, the camera
@@ -161,9 +221,10 @@ node SANAA-003/tests/sanaa-003-player-test.mjs
 Covers: descriptor and state transitions; adapter fail-closed behavior;
 collision degradation (`degraded`/`degradedReason`) passing through the
 adapter and controller without being dropped; finite position; no
-penetration against a fake wall; exact `prevPos` on
-every failure shape; the 11.2 cap (boundary inclusive); the grounded
-condition; determinism; dt independence at 30/60/120 Hz; spawn/respawn
-exactness and invalid-data fail-closed; input release with no stuck
-input; and a scan proving the three modules contain no nondeterministic
-or I/O facilities.
+penetration against a fake wall; exact `prevPos` on every failure
+shape; the 11.2 cap (boundary inclusive); the grounded condition and
+the explicit unknown-ground state; determinism; dt independence at
+30/60/120 Hz; spawn/respawn exactness, invalid-data and
+constructor-blocked-spawn fail-closed; input release with no stuck
+input; update-path result-object reuse; and a scan proving the three
+modules contain no nondeterministic or I/O facilities.

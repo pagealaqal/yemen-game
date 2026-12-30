@@ -24,11 +24,11 @@ muse2 as deputy.
 | File | Lines |
 | --- | --- |
 | `dev/js/sanaa-character.js` | 193 |
-| `dev/js/sanaa-player-controller.js` | 477 |
-| `dev/js/sanaa-bridge-adapter.js` | 235 |
-| `tests/sanaa-003-player-test.mjs` | 628 |
-| `docs/SANAA-003-CHARACTER-CONTRACT.md` | 169 |
-| `DELIVERY-METADATA.md` | 81 |
+| `dev/js/sanaa-player-controller.js` | 650 |
+| `dev/js/sanaa-bridge-adapter.js` | 294 |
+| `tests/sanaa-003-player-test.mjs` | 691 |
+| `docs/SANAA-003-CHARACTER-CONTRACT.md` | 230 |
+| `DELIVERY-METADATA.md` | 104 |
 | `SANAA-003-SHA256.txt` | 6 |
 
 No existing file is modified: `index.html`, `grok.html`, `muse.html`,
@@ -43,12 +43,15 @@ Command (from the repository root, Node built-ins only):
 node SANAA-003/tests/sanaa-003-player-test.mjs
 ```
 
-Result: **31 passed, 0 failed, 31 total.**
+Result: **34 passed, 0 failed, 34 total.**
 
 Covered: character descriptor and idle/walk/run/jump transitions;
 bridge adapter fail-closed behavior; collision degradation
 (`degraded`/`degradedReason`, e.g. `missing_raycast2d`) passing
-through adapter and controller (review fix for Pachat #868);
+through adapter and controller (review fix for Pachat #868, closed
+in #874); constructor blocked spawn and explicit unknown-ground
+state (review fixes for Pachat #870); update-path result-object
+reuse (zero-allocation design, contract #855 section seven);
 finite position; no penetration
 against a fake wall; exact previous position on every failure shape;
 the 11.2 units/frame normal-move cap (boundary inclusive); grounded
@@ -56,6 +59,26 @@ condition `|y - groundY| <= 0.05`; dt clamp to 0.05; determinism;
 dt independence at 30/60/120 Hz; spawn/respawn exactness, invalid-data
 fail-closed to the safe position, and no stuck input after respawn or
 input release; module isolation scan.
+
+## Load report (contract #855 section six, simulator only)
+
+200,000 player updates through controller + bridge adapter + a fake
+collision that reuses its result object (as a real collision must for
+a zero-allocation frame), Node with `--expose-gc`, 20,000-update
+warmup, direction toggled every 1,000 updates to stay in bounds.
+Three runs on 2026-12-30: 487.2, 234.1 and 360.7 ns/call (VM noise;
+all far under the 1 ms/frame budget, but this is a simulator figure,
+not the device gate). Heap after forced GC showed no growth versus
+the pre-run baseline in any run (about -25 KB each time).
+
+Not measured here and not claimed as passed: the 30-second
+real-device p95 run against the merged P1.3 baseline,
+player+collision+camera <= 1 ms/frame in the real scene, p95
+regression, draw calls, and 60-second heap growth in the game. Those
+need page integration (forbidden in this batch before the visual
+review gate) and a real device; they stay open for the integration
+stage. See the contract document, "Acceptance and performance
+gates".
 
 ## Checksums
 

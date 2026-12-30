@@ -12,6 +12,16 @@
  * No rendering, no camera, no page integration, no I/O. Camera work is
  * deliberately absent: the camera stays static and unconnected until a
  * real player exists in the page (see the contract document).
+ *
+ * Zero allocations in the update path (contract #855, section seven):
+ * step() reuses preallocated scratch and result objects and allocates
+ * nothing per call, provided the injected resolveMove/isBlocked/
+ * groundHeightAt also reuse their results (the bridge adapter does).
+ * The step result object is reused across calls: read it immediately,
+ * and copy any values retained beyond the next call. getState(),
+ * spawn()/respawn() and normalizeInput() allocate snapshot objects and
+ * are not part of the per-frame update path. Scratch objects passed to
+ * the injected functions must not be retained or mutated by them.
  */
 
 (function (root, factory) {
@@ -61,10 +71,10 @@
     return { x: value.x, y: value.y, z: value.z };
   }
 
-  function distance(a, b) {
-    var dx = b.x - a.x;
-    var dy = b.y - a.y;
-    var dz = b.z - a.z;
+  function distanceXYZ(ax, ay, az, bx, by, bz) {
+    var dx = bx - ax;
+    var dy = by - ay;
+    var dz = bz - az;
     return Math.sqrt(dx * dx + dy * dy + dz * dz);
   }
 
@@ -76,8 +86,10 @@
     );
   }
 
+  // grounded: true = known ground contact, false = known airborne,
+  // null = ground unknown (explicit unknown state, never invented).
   function deriveAnimationState(grounded, horizontalSpeed) {
-    if (!grounded) return 'jump';
+    if (grounded === false) return 'jump';
     if (!isFiniteNumber(horizontalSpeed) || horizontalSpeed <= IDLE_MAX_SPEED) {
       return 'idle';
     }
@@ -109,6 +121,17 @@
       input[key] = value[key] === true;
     });
     return input;
+  }
+
+  // Allocation-free input validation for the update path.
+  function isValidInput(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+    for (var key in value) {
+      if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
+      if (INPUT_KEYS.indexOf(key) === -1) return false;
+      if (typeof value[key] !== 'boolean') return false;
+    }
+    return true;
   }
 
   function positiveOr(value, fallback) {
@@ -153,7 +176,9 @@
     // visual facing follows movement but never feeds back into the axes,
     // so strafing cannot rotate its own direction.
     var referenceYaw = facingYaw;
-    var grounded = true;
+    var grounded = false;
+    var groundKnown = false;
+    var airborne = false;
     var animation = 'idle';
     // Last degradation reported by the collision seam (for example
     // degradedReason 'missing_raycast2d'). Surfaced in step results and
@@ -161,11 +186,35 @@
     var degraded = false;
     var degradedReason = null;
 
-    function lookupGroundY(pos) {
+    // Preallocated scratch/result objects for step(): no per-call
+    // allocation in the update path (see header).
+    var prevScratch = { x: 0, y: 0, z: 0 };
+    var proposedScratch = { x: 0, y: 0, z: 0 };
+    var checkScratch = { x: 0, y: 0, z: 0 };
+    var stepResultObj = {
+      ok: false,
+      reason: null,
+      position: { x: 0, y: 0, z: 0 },
+      previousPosition: { x: 0, y: 0, z: 0 },
+      grounded: false,
+      groundKnown: false,
+      groundState: 'unknown',
+      animation: 'idle',
+      degraded: false,
+      degradedReason: null,
+      dtUsed: 0,
+      dtClamped: false,
+      moved: 0
+    };
+
+    function lookupGroundYXYZ(x, y, z) {
       if (!groundHeightFn) return null;
+      checkScratch.x = x;
+      checkScratch.y = y;
+      checkScratch.z = z;
       var result;
       try {
-        result = groundHeightFn(copyPosition(pos));
+        result = groundHeightFn(checkScratch);
       } catch (error) {
         void error;
         return null;
@@ -173,14 +222,33 @@
       return isFiniteNumber(result) ? result : null;
     }
 
-    function checkBlocked(pos) {
+    function checkBlockedXYZ(x, y, z) {
       if (!isBlockedFn) return false;
+      checkScratch.x = x;
+      checkScratch.y = y;
+      checkScratch.z = z;
       try {
-        return isBlockedFn(copyPosition(pos)) !== false;
+        return isBlockedFn(checkScratch) !== false;
       } catch (error) {
         void error;
         return true;
       }
+    }
+
+    function checkBlocked(pos) {
+      return checkBlockedXYZ(pos.x, pos.y, pos.z);
+    }
+
+    function groundState() {
+      if (!groundKnown) return 'unknown';
+      return grounded ? 'grounded' : 'airborne';
+    }
+
+    function animationFor(horizontalSpeed) {
+      return deriveAnimationState(
+        airborne ? false : groundKnown ? grounded : null,
+        horizontalSpeed
+      );
     }
 
     // Record what the collision seam reported for this move. A bare
@@ -198,21 +266,44 @@
           : null;
     }
 
+    function clearInput() {
+      input.forward = false;
+      input.back = false;
+      input.left = false;
+      input.right = false;
+      input.run = false;
+      input.jump = false;
+    }
+
     function resetMotion() {
-      velocity = { x: 0, y: 0, z: 0 };
-      input = emptyInput();
+      velocity.x = 0;
+      velocity.y = 0;
+      velocity.z = 0;
+      clearInput();
     }
 
     function refreshGroundedAfterPlacement() {
-      var groundY = lookupGroundY(position);
-      grounded = groundY === null ? true : isGrounded(position.y, groundY);
-      animation = deriveAnimationState(grounded, 0);
+      var groundY = lookupGroundYXYZ(position.x, position.y, position.z);
+      airborne = false;
+      if (groundY === null) {
+        // Unknown ground is an explicit unknown state: not grounded,
+        // not airborne, and no ground height is invented.
+        grounded = false;
+        groundKnown = false;
+      } else {
+        groundKnown = true;
+        grounded = isGrounded(position.y, groundY);
+        airborne = !grounded;
+      }
+      animation = animationFor(0);
     }
 
     // Direct placement: spawn/respawn only. Never calls resolveMove.
     function placeAt(point, updateSpawnPoint) {
       if (!isValidPosition(point) || checkBlocked(point)) {
-        position = copyPosition(safePosition);
+        position.x = safePosition.x;
+        position.y = safePosition.y;
+        position.z = safePosition.z;
         resetMotion();
         refreshGroundedAfterPlacement();
         return {
@@ -222,8 +313,14 @@
           position: copyPosition(position)
         };
       }
-      if (updateSpawnPoint) spawnPoint = copyPosition(point);
-      position = copyPosition(point);
+      if (updateSpawnPoint) {
+        spawnPoint.x = point.x;
+        spawnPoint.y = point.y;
+        spawnPoint.z = point.z;
+      }
+      position.x = point.x;
+      position.y = point.y;
+      position.z = point.z;
       resetMotion();
       refreshGroundedAfterPlacement();
       return {
@@ -243,17 +340,19 @@
     }
 
     function setInput(partial) {
-      var normalized = normalizeInput(partial);
-      if (!normalized) return { ok: false, reason: 'invalid-input' };
+      if (!isValidInput(partial)) return { ok: false, reason: 'invalid-input' };
       // setInput merges: only the keys present change.
-      Object.keys(partial).forEach(function (key) {
-        input[key] = partial[key];
-      });
+      for (var i = 0; i < INPUT_KEYS.length; i += 1) {
+        var key = INPUT_KEYS[i];
+        if (Object.prototype.hasOwnProperty.call(partial, key)) {
+          input[key] = partial[key];
+        }
+      }
       return { ok: true, reason: null };
     }
 
     function releaseAllInputs() {
-      input = emptyInput();
+      clearInput();
       return { ok: true, reason: null };
     }
 
@@ -269,6 +368,8 @@
         position: copyPosition(position),
         velocity: { x: velocity.x, y: velocity.y, z: velocity.z },
         grounded: grounded,
+        groundKnown: groundKnown,
+        groundState: groundState(),
         facingYaw: facingYaw,
         referenceYaw: referenceYaw,
         input: {
@@ -287,29 +388,47 @@
       };
     }
 
-    function stepResult(ok, reason, prevPos, dtUsed, dtClamped, moved) {
-      return {
-        ok: ok,
-        reason: reason,
-        position: copyPosition(position),
-        previousPosition: copyPosition(prevPos),
-        grounded: grounded,
-        animation: animation,
-        degraded: degraded,
-        degradedReason: degradedReason,
-        dtUsed: dtUsed,
-        dtClamped: dtClamped,
-        moved: moved
-      };
+    function stepResult(ok, reason, prevX, prevY, prevZ, dtUsed, dtClamped, moved) {
+      var out = stepResultObj;
+      out.ok = ok;
+      out.reason = reason;
+      out.position.x = position.x;
+      out.position.y = position.y;
+      out.position.z = position.z;
+      out.previousPosition.x = prevX;
+      out.previousPosition.y = prevY;
+      out.previousPosition.z = prevZ;
+      out.grounded = grounded;
+      out.groundKnown = groundKnown;
+      out.groundState = groundState();
+      out.animation = animation;
+      out.degraded = degraded;
+      out.degradedReason = degradedReason;
+      out.dtUsed = dtUsed;
+      out.dtClamped = dtClamped;
+      out.moved = moved;
+      return out;
     }
 
-    function rejectMove(reason, prevPos, dtUsed, dtClamped) {
-      position = copyPosition(prevPos);
-      velocity = { x: 0, y: 0, z: 0 };
-      var groundY = lookupGroundY(position);
-      if (groundY !== null) grounded = isGrounded(position.y, groundY);
-      animation = deriveAnimationState(grounded, 0);
-      return stepResult(false, reason, prevPos, dtUsed, dtClamped, 0);
+    function rejectMove(reason, prevX, prevY, prevZ, dtUsed, dtClamped) {
+      position.x = prevX;
+      position.y = prevY;
+      position.z = prevZ;
+      velocity.x = 0;
+      velocity.y = 0;
+      velocity.z = 0;
+      var groundY = lookupGroundYXYZ(prevX, prevY, prevZ);
+      airborne = false;
+      if (groundY === null) {
+        grounded = false;
+        groundKnown = false;
+      } else {
+        groundKnown = true;
+        grounded = isGrounded(position.y, groundY);
+        airborne = !grounded;
+      }
+      animation = animationFor(0);
+      return stepResult(false, reason, prevX, prevY, prevZ, dtUsed, dtClamped, 0);
     }
 
     /*
@@ -318,21 +437,28 @@
      * (missing keys are released) and replaces the stored input.
      */
     function step(dt, inputSnapshot) {
-      var prevPos = copyPosition(position);
+      var prevX = position.x;
+      var prevY = position.y;
+      var prevZ = position.z;
 
       if (!isFiniteNumber(dt) || dt <= 0) {
-        return stepResult(false, 'invalid-dt', prevPos, 0, false, 0);
+        return stepResult(false, 'invalid-dt', prevX, prevY, prevZ, 0, false, 0);
       }
       var dtUsed = Math.min(dt, MAX_DT_SECONDS);
       var dtClamped = dt > MAX_DT_SECONDS;
 
       if (inputSnapshot !== undefined) {
-        var normalized = normalizeInput(inputSnapshot);
-        if (!normalized) {
-          input = emptyInput(); // fail safe: nothing stays stuck down
-          return stepResult(false, 'invalid-input', prevPos, dtUsed, dtClamped, 0);
+        if (!isValidInput(inputSnapshot)) {
+          clearInput(); // fail safe: nothing stays stuck down
+          return stepResult(false, 'invalid-input', prevX, prevY, prevZ, dtUsed, dtClamped, 0);
         }
-        input = normalized;
+        // Snapshot is complete: missing keys are released.
+        input.forward = inputSnapshot.forward === true;
+        input.back = inputSnapshot.back === true;
+        input.left = inputSnapshot.left === true;
+        input.right = inputSnapshot.right === true;
+        input.run = inputSnapshot.run === true;
+        input.jump = inputSnapshot.jump === true;
       }
 
       var forwardAxis = (input.forward ? 1 : 0) - (input.back ? 1 : 0);
@@ -354,100 +480,147 @@
 
       var vy = velocity.y;
       if (input.jump && grounded) {
+        // Jump only from known ground contact; unknown ground fails
+        // closed instead of inventing a floor to jump from.
         vy = jumpVelocity;
         grounded = false;
+        airborne = true;
       }
-      if (!grounded) {
+      if (airborne || vy !== 0) {
         vy = Math.max(vy - gravity * dtUsed, -MAX_FALL_SPEED);
       } else {
         vy = 0;
       }
 
-      var proposed = {
-        x: prevPos.x + horizontalVx * dtUsed,
-        y: prevPos.y + vy * dtUsed,
-        z: prevPos.z + horizontalVz * dtUsed
-      };
+      var proposedX = prevX + horizontalVx * dtUsed;
+      var proposedY = prevY + vy * dtUsed;
+      var proposedZ = prevZ + horizontalVz * dtUsed;
 
-      if (distance(prevPos, proposed) <= EPSILON) {
-        velocity = { x: 0, y: 0, z: 0 };
-        animation = deriveAnimationState(grounded, 0);
-        return stepResult(true, null, prevPos, dtUsed, dtClamped, 0);
+      if (
+        distanceXYZ(prevX, prevY, prevZ, proposedX, proposedY, proposedZ) <=
+        EPSILON
+      ) {
+        velocity.x = 0;
+        velocity.y = 0;
+        velocity.z = 0;
+        animation = animationFor(0);
+        return stepResult(true, null, prevX, prevY, prevZ, dtUsed, dtClamped, 0);
       }
 
       if (!resolveMove) {
-        return rejectMove('collision-unavailable', prevPos, dtUsed, dtClamped);
+        return rejectMove('collision-unavailable', prevX, prevY, prevZ, dtUsed, dtClamped);
       }
 
+      prevScratch.x = prevX;
+      prevScratch.y = prevY;
+      prevScratch.z = prevZ;
+      proposedScratch.x = proposedX;
+      proposedScratch.y = proposedY;
+      proposedScratch.z = proposedZ;
       var raw;
       try {
-        raw = resolveMove(copyPosition(prevPos), copyPosition(proposed));
+        raw = resolveMove(prevScratch, proposedScratch);
       } catch (error) {
         void error;
-        return rejectMove('collision-error', prevPos, dtUsed, dtClamped);
+        return rejectMove('collision-error', prevX, prevY, prevZ, dtUsed, dtClamped);
       }
 
       recordDegradation(raw);
-      var nextPos = null;
+      var nextX;
+      var nextY;
+      var nextZ;
       var resultGroundY = null;
       if (isValidPosition(raw)) {
-        nextPos = copyPosition(raw);
+        nextX = raw.x;
+        nextY = raw.y;
+        nextZ = raw.z;
       } else if (raw && typeof raw === 'object') {
         if (raw.ok === false || raw.blocked === true) {
           return rejectMove(
             typeof raw.reason === 'string' && raw.reason ? raw.reason : 'blocked',
-            prevPos,
-            dtUsed,
-            dtClamped
+            prevX, prevY, prevZ, dtUsed, dtClamped
           );
         }
         if (!isValidPosition(raw.position)) {
-          return rejectMove('invalid-collision-result', prevPos, dtUsed, dtClamped);
+          return rejectMove('invalid-collision-result', prevX, prevY, prevZ, dtUsed, dtClamped);
         }
-        nextPos = copyPosition(raw.position);
+        nextX = raw.position.x;
+        nextY = raw.position.y;
+        nextZ = raw.position.z;
         if (isFiniteNumber(raw.groundY)) resultGroundY = raw.groundY;
       } else {
-        return rejectMove('invalid-collision-result', prevPos, dtUsed, dtClamped);
+        return rejectMove('invalid-collision-result', prevX, prevY, prevZ, dtUsed, dtClamped);
       }
 
-      if (distance(prevPos, nextPos) > MAX_MOVE_PER_FRAME + EPSILON) {
-        return rejectMove('move-cap-exceeded', prevPos, dtUsed, dtClamped);
+      if (
+        distanceXYZ(prevX, prevY, prevZ, nextX, nextY, nextZ) >
+        MAX_MOVE_PER_FRAME + EPSILON
+      ) {
+        return rejectMove('move-cap-exceeded', prevX, prevY, prevZ, dtUsed, dtClamped);
       }
-      if (checkBlocked(nextPos)) {
-        return rejectMove('blocked', prevPos, dtUsed, dtClamped);
+      if (checkBlockedXYZ(nextX, nextY, nextZ)) {
+        return rejectMove('blocked', prevX, prevY, prevZ, dtUsed, dtClamped);
       }
 
-      var groundY = resultGroundY !== null ? resultGroundY : lookupGroundY(nextPos);
+      var groundY =
+        resultGroundY !== null
+          ? resultGroundY
+          : lookupGroundYXYZ(nextX, nextY, nextZ);
       if (groundY !== null) {
-        if (nextPos.y < groundY) nextPos.y = groundY; // landing clamp
-        if (vy <= 0 && isGrounded(nextPos.y, groundY)) {
-          nextPos.y = groundY;
+        groundKnown = true;
+        if (nextY < groundY) nextY = groundY; // landing clamp
+        if (vy <= 0 && isGrounded(nextY, groundY)) {
+          nextY = groundY;
           vy = 0;
           grounded = true;
+          airborne = false;
         } else {
           grounded = false;
+          airborne = true;
         }
-      } else if (vy !== 0) {
+      } else {
+        // Ground unknown after this move: explicit unknown state.
+        // Airborne physics continues only if already airborne.
+        groundKnown = false;
         grounded = false;
+        if (vy === 0) airborne = false;
       }
-      if (distance(prevPos, nextPos) > MAX_MOVE_PER_FRAME + EPSILON) {
-        return rejectMove('move-cap-exceeded', prevPos, dtUsed, dtClamped);
+      if (
+        distanceXYZ(prevX, prevY, prevZ, nextX, nextY, nextZ) >
+        MAX_MOVE_PER_FRAME + EPSILON
+      ) {
+        return rejectMove('move-cap-exceeded', prevX, prevY, prevZ, dtUsed, dtClamped);
       }
 
-      var moved = distance(prevPos, nextPos);
-      position = nextPos;
-      velocity = { x: horizontalVx, y: vy, z: horizontalVz };
+      var moved = distanceXYZ(prevX, prevY, prevZ, nextX, nextY, nextZ);
+      position.x = nextX;
+      position.y = nextY;
+      position.z = nextZ;
+      velocity.x = horizontalVx;
+      velocity.y = vy;
+      velocity.z = horizontalVz;
       if (dirLength > 0 && moved > EPSILON) {
         facingYaw = Math.atan2(dirX, -dirZ);
       }
       var horizontalMoved = Math.sqrt(
-        (nextPos.x - prevPos.x) * (nextPos.x - prevPos.x) +
-          (nextPos.z - prevPos.z) * (nextPos.z - prevPos.z)
+        (nextX - prevX) * (nextX - prevX) +
+          (nextZ - prevZ) * (nextZ - prevZ)
       );
-      animation = deriveAnimationState(grounded, horizontalMoved / dtUsed);
-      return stepResult(true, null, prevPos, dtUsed, dtClamped, moved);
+      animation = animationFor(horizontalMoved / dtUsed);
+      return stepResult(true, null, prevX, prevY, prevZ, dtUsed, dtClamped, moved);
     }
 
+    // Constructor spawn goes through the same validation as spawn():
+    // a blocked start point fails closed to the safe position instead
+    // of settling inside an obstacle.
+    if (checkBlocked(spawnPoint)) {
+      spawnPoint.x = safePosition.x;
+      spawnPoint.y = safePosition.y;
+      spawnPoint.z = safePosition.z;
+      position.x = safePosition.x;
+      position.y = safePosition.y;
+      position.z = safePosition.z;
+    }
     refreshGroundedAfterPlacement();
 
     return Object.freeze({

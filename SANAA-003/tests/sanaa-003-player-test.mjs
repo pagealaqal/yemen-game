@@ -482,7 +482,8 @@ test('determinism: identical input scripts give identical positions', () => {
     const trail = [];
     for (let round = 0; round < 30; round += 1) {
       for (const input of script) {
-        trail.push(player.step(1 / 60, input).position);
+        // Step results are reused objects: copy to retain.
+        trail.push({ ...player.step(1 / 60, input).position });
       }
     }
     return trail;
@@ -569,6 +570,54 @@ test('blocked spawn point fails closed to the safe position', () => {
   assert.deepEqual(player.getState().position, { x: 10, y: 0, z: 10 });
 });
 
+test('constructor blocked spawn fails closed to the safe position', () => {
+  const collision = makeFakeCollision();
+  const player = createPlayerController({
+    resolveMove: collision.resolveMove,
+    isBlocked: collision.isBlocked,
+    groundHeightAt: collision.groundHeightAt,
+    spawn: { x: 0, y: 0, z: -5 }, // blocked by the wall guard
+    safePosition: { x: 10, y: 0, z: 10 }
+  });
+  assert.deepEqual(player.getState().position, { x: 10, y: 0, z: 10 });
+  assert.deepEqual(player.getState().spawnPoint, { x: 10, y: 0, z: 10 });
+  assert.equal(player.respawn().ok, true);
+  assert.deepEqual(player.getState().position, { x: 10, y: 0, z: 10 });
+});
+
+test('unknown ground is explicit unknown, never grounded or airborne', () => {
+  const player = createPlayerController({
+    resolveMove: (prev, proposed) => ({
+      ok: true,
+      position: proposed,
+      blocked: false
+      // no groundY: ground height unknown
+    }),
+    groundHeightAt: () => null,
+    spawn: { x: 0, y: 0, z: 0 },
+    safePosition: { x: 10, y: 0, z: 10 }
+  });
+  const initial = player.getState();
+  assert.equal(initial.grounded, false);
+  assert.equal(initial.groundKnown, false);
+  assert.equal(initial.groundState, 'unknown');
+  assert.equal(initial.animation, 'idle');
+
+  const walk = player.step(1 / 60, { forward: true });
+  assert.equal(walk.ok, true);
+  assert.equal(walk.grounded, false);
+  assert.equal(walk.groundKnown, false);
+  assert.equal(walk.groundState, 'unknown');
+  assert.equal(walk.animation, 'walk'); // not jump: not known airborne
+  assert.equal(player.getState().position.y, 0); // no invented fall
+
+  // Jump fails closed without known ground contact.
+  const jump = player.step(1 / 60, { jump: true });
+  assert.equal(jump.animation, 'idle');
+  assert.equal(player.getState().position.y, 0);
+  assert.equal(player.getState().groundState, 'unknown');
+});
+
 // --- input handling ----------------------------------------------------------
 
 test('input release stops movement; snapshots release missing keys', () => {
@@ -595,6 +644,20 @@ test('setInput merges and rejects invalid partials', () => {
   assert.equal(player.getState().input.run, true);
   assert.equal(player.setInput({ forward: 1 }).ok, false);
   assert.equal(player.getState().input.forward, true);
+});
+
+test('update path reuses result objects (zero-allocation design)', () => {
+  const { player, adapter } = makePlayer({ spawn: { x: 0, y: 0, z: 5 } });
+  const first = player.step(1 / 60, { forward: true });
+  const firstPosition = first.position;
+  const second = player.step(1 / 60, { forward: true });
+  assert.equal(second, first); // same reused step result object
+  assert.equal(second.position, firstPosition);
+  const a = adapter.resolveMove({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: -1 });
+  const aPosition = a.position;
+  const b = adapter.resolveMove({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: -1 });
+  assert.equal(b, a); // same reused adapter result object
+  assert.equal(b.position, aPosition);
 });
 
 // --- module isolation --------------------------------------------------------

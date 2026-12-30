@@ -11,6 +11,14 @@
  * is rejected and the previous position is returned exactly.
  *
  * Isolated and deterministic: no rendering, no page integration, no I/O.
+ *
+ * Zero allocations in the update path (contract #855, section seven):
+ * resolveMove/isBlocked/groundHeightAt reuse preallocated scratch and
+ * result objects and allocate nothing per call. The result object is
+ * therefore reused across calls: read it immediately, and copy any
+ * values that must be retained beyond the next call. Scratch objects
+ * passed to the underlying collision must not be retained or mutated
+ * by it beyond the call.
  */
 
 (function (root, factory) {
@@ -39,14 +47,10 @@
     );
   }
 
-  function copyPosition(value) {
-    return { x: value.x, y: value.y, z: value.z };
-  }
-
-  function distance(a, b) {
-    var dx = b.x - a.x;
-    var dy = b.y - a.y;
-    var dz = b.z - a.z;
+  function distanceXYZ(ax, ay, az, bx, by, bz) {
+    var dx = bx - ax;
+    var dy = by - ay;
+    var dz = bz - az;
     return Math.sqrt(dx * dx + dy * dy + dz * dz);
   }
 
@@ -79,142 +83,197 @@
       'getGroundHeight'
     ]);
 
-    /*
-     * Degradation reported by the collision layer (for example
-     * { degraded: true, degradedReason: 'missing_raycast2d' } from
-     * collision v1.4.2) must never be swallowed at this seam: losing it
-     * would hide, silently, that penetration protection is reduced.
-     * Only a strict boolean true counts, and the reason is passed
-     * through verbatim when it is a non-empty string.
-     */
-    function degradedFields(raw) {
-      var degraded = Boolean(
-        raw && typeof raw === 'object' && raw.degraded === true
-      );
-      return {
-        degraded: degraded,
-        degradedReason:
-          degraded &&
-          typeof raw.degradedReason === 'string' &&
-          raw.degradedReason
-            ? raw.degradedReason
-            : null
-      };
+    // Preallocated scratch/result objects: the update path allocates
+    // nothing per call (see header). resultPosition is the position
+    // object inside result whenever result.position is not null.
+    var callPrev = { x: 0, y: 0, z: 0 };
+    var callProposed = { x: 0, y: 0, z: 0 };
+    var checkPos = { x: 0, y: 0, z: 0 };
+    var resultPosition = { x: 0, y: 0, z: 0 };
+    var result = {
+      ok: false,
+      reason: null,
+      blocked: true,
+      position: null,
+      groundY: null,
+      degraded: false,
+      degradedReason: null
+    };
+
+    function fillResult(ok, reason, blocked, hasPosition, x, y, z, groundY, degraded, degradedReason) {
+      result.ok = ok;
+      result.reason = reason;
+      result.blocked = blocked;
+      if (hasPosition) {
+        resultPosition.x = x;
+        resultPosition.y = y;
+        resultPosition.z = z;
+        result.position = resultPosition;
+      } else {
+        result.position = null;
+      }
+      result.groundY = groundY;
+      result.degraded = degraded;
+      result.degradedReason = degradedReason;
+      return result;
     }
 
-    function rejected(reason, prevPos, degradation) {
-      var fields = degradation || { degraded: false, degradedReason: null };
-      return {
-        ok: false,
-        reason: reason,
-        blocked: true,
-        position: isValidPosition(prevPos) ? copyPosition(prevPos) : null,
-        degraded: fields.degraded,
-        degradedReason: fields.degradedReason
-      };
+    function rejected(reason, hasPrev, prevX, prevY, prevZ, degraded, degradedReason) {
+      return fillResult(
+        false, reason, true, hasPrev, prevX, prevY, prevZ, null,
+        degraded === true, degradedReason || null
+      );
     }
 
     // Fail closed: an unknown or invalid answer counts as blocked.
     function isBlocked(position) {
       if (!isValidPosition(position)) return true;
       if (!underlyingIsBlocked) return true;
-      var result;
+      checkPos.x = position.x;
+      checkPos.y = position.y;
+      checkPos.z = position.z;
+      var answer;
       try {
-        result = underlyingIsBlocked(copyPosition(position));
+        answer = underlyingIsBlocked(checkPos);
       } catch (error) {
         void error;
         return true;
       }
-      return result !== false;
+      return answer !== false;
+    }
+
+    function isBlockedXYZ(x, y, z) {
+      checkPos.x = x;
+      checkPos.y = y;
+      checkPos.z = z;
+      return isBlocked(checkPos);
     }
 
     // Null means "unknown"; callers must not invent a ground height.
     function groundHeightAt(position) {
       if (!isValidPosition(position)) return null;
       if (!underlyingGroundHeight) return null;
-      var result;
+      checkPos.x = position.x;
+      checkPos.y = position.y;
+      checkPos.z = position.z;
+      var answer;
       try {
-        result = underlyingGroundHeight(copyPosition(position));
+        answer = underlyingGroundHeight(checkPos);
       } catch (error) {
         void error;
         return null;
       }
-      return isFiniteNumber(result) ? result : null;
+      return isFiniteNumber(answer) ? answer : null;
     }
 
     /*
-     * resolveMove(prevPos, proposedPos) ->
-     *   { ok: true, position, blocked: false, groundY,
+     * resolveMove(prevPos, proposedPos) -> reused result object:
+     *   { ok: true, reason: null, position, blocked: false, groundY,
      *     degraded, degradedReason }
-     *   { ok: false, reason, blocked: true, position: exact prevPos copy,
-     *     degraded, degradedReason }
+     *   { ok: false, reason, blocked: true, position: exact prevPos
+     *     values, groundY: null, degraded, degradedReason }
      * The underlying collision may return a bare position or an object
      * { ok, position, blocked, groundY, degraded, degradedReason }; both
-     * shapes are validated, and degradation fields are always present
-     * in the result (false/null when none was reported).
+     * shapes are validated. Degradation reported by the collision layer
+     * (for example degradedReason 'missing_raycast2d' from collision
+     * v1.4.2) is never swallowed at this seam: losing it would hide,
+     * silently, that penetration protection is reduced. Only a strict
+     * boolean true counts, the reason passes through verbatim when it
+     * is a non-empty string, and both fields are always present
+     * (false/null when none was reported).
      */
     function resolveMove(prevPos, proposedPos) {
       if (!isValidPosition(prevPos)) {
-        return rejected('invalid-previous-position', null);
+        return rejected('invalid-previous-position', false, 0, 0, 0, false, null);
       }
+      var prevX = prevPos.x;
+      var prevY = prevPos.y;
+      var prevZ = prevPos.z;
       if (!isValidPosition(proposedPos)) {
-        return rejected('invalid-proposed-position', prevPos);
+        return rejected('invalid-proposed-position', true, prevX, prevY, prevZ, false, null);
       }
-      if (distance(prevPos, proposedPos) > MAX_MOVE_PER_FRAME + EPSILON) {
-        return rejected('move-cap-exceeded', prevPos);
+      if (
+        distanceXYZ(prevX, prevY, prevZ, proposedPos.x, proposedPos.y, proposedPos.z) >
+        MAX_MOVE_PER_FRAME + EPSILON
+      ) {
+        return rejected('move-cap-exceeded', true, prevX, prevY, prevZ, false, null);
       }
       if (!underlyingResolveMove) {
-        return rejected('collision-unavailable', prevPos);
+        return rejected('collision-unavailable', true, prevX, prevY, prevZ, false, null);
       }
 
+      callPrev.x = prevX;
+      callPrev.y = prevY;
+      callPrev.z = prevZ;
+      callProposed.x = proposedPos.x;
+      callProposed.y = proposedPos.y;
+      callProposed.z = proposedPos.z;
       var raw;
       try {
-        raw = underlyingResolveMove(copyPosition(prevPos), copyPosition(proposedPos));
+        raw = underlyingResolveMove(callPrev, callProposed);
       } catch (error) {
         void error;
-        return rejected('collision-error', prevPos);
+        return rejected('collision-error', true, prevX, prevY, prevZ, false, null);
       }
 
-      var position = null;
+      var degraded = Boolean(
+        raw && typeof raw === 'object' && raw.degraded === true
+      );
+      var degradedReason =
+        degraded &&
+        typeof raw.degradedReason === 'string' &&
+        raw.degradedReason
+          ? raw.degradedReason
+          : null;
+
+      var nextX;
+      var nextY;
+      var nextZ;
       var groundY = null;
-      var degradation = degradedFields(raw);
       if (isValidPosition(raw)) {
-        position = copyPosition(raw);
+        nextX = raw.x;
+        nextY = raw.y;
+        nextZ = raw.z;
       } else if (raw && typeof raw === 'object') {
         if (raw.ok === false || raw.blocked === true) {
           return rejected(
             typeof raw.reason === 'string' && raw.reason
               ? raw.reason
               : 'blocked',
-            prevPos,
-            degradation
+            true, prevX, prevY, prevZ, degraded, degradedReason
           );
         }
         if (!isValidPosition(raw.position)) {
-          return rejected('invalid-collision-result', prevPos, degradation);
+          return rejected('invalid-collision-result', true, prevX, prevY, prevZ, degraded, degradedReason);
         }
-        position = copyPosition(raw.position);
+        nextX = raw.position.x;
+        nextY = raw.position.y;
+        nextZ = raw.position.z;
         if (isFiniteNumber(raw.groundY)) groundY = raw.groundY;
       } else {
-        return rejected('invalid-collision-result', prevPos, degradation);
+        return rejected('invalid-collision-result', true, prevX, prevY, prevZ, degraded, degradedReason);
       }
 
-      if (distance(prevPos, position) > MAX_MOVE_PER_FRAME + EPSILON) {
-        return rejected('move-cap-exceeded', prevPos, degradation);
+      if (
+        distanceXYZ(prevX, prevY, prevZ, nextX, nextY, nextZ) >
+        MAX_MOVE_PER_FRAME + EPSILON
+      ) {
+        return rejected('move-cap-exceeded', true, prevX, prevY, prevZ, degraded, degradedReason);
       }
-      if (underlyingIsBlocked && isBlocked(position)) {
-        return rejected('blocked', prevPos, degradation);
+      if (underlyingIsBlocked && isBlockedXYZ(nextX, nextY, nextZ)) {
+        return rejected('blocked', true, prevX, prevY, prevZ, degraded, degradedReason);
       }
-      if (groundY === null) groundY = groundHeightAt(position);
+      if (groundY === null) {
+        checkPos.x = nextX;
+        checkPos.y = nextY;
+        checkPos.z = nextZ;
+        groundY = groundHeightAt(checkPos);
+      }
 
-      return {
-        ok: true,
-        position: position,
-        blocked: false,
-        groundY: groundY,
-        degraded: degradation.degraded,
-        degradedReason: degradation.degradedReason
-      };
+      return fillResult(
+        true, null, false, true, nextX, nextY, nextZ, groundY,
+        degraded, degradedReason
+      );
     }
 
     return Object.freeze({
