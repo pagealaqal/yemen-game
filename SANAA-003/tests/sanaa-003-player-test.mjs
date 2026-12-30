@@ -180,6 +180,114 @@ test('adapter enforces the isBlocked guard on the result position', () => {
   assert.deepEqual(result.position, { x: 0, y: 0, z: 0 });
 });
 
+test('adapter passes degraded/degradedReason through, never silently', () => {
+  // Shape reported by collision v1.4.2 when its raycast is missing.
+  const degradedCollision = {
+    resolveMove: (prev, proposed) => ({
+      ok: true,
+      position: proposed,
+      blocked: false,
+      groundY: 0,
+      degraded: true,
+      degradedReason: 'missing_raycast2d'
+    }),
+    groundHeightAt: () => 0
+  };
+  const adapter = createBridgeAdapter({ collision: degradedCollision });
+  const result = adapter.resolveMove({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: -1 });
+  assert.equal(result.ok, true);
+  assert.equal(result.degraded, true);
+  assert.equal(result.degradedReason, 'missing_raycast2d');
+
+  // Degradation survives rejection shapes too: blocked and over-cap.
+  const blockedAdapter = createBridgeAdapter({
+    collision: {
+      resolveMove: (prev) => ({
+        ok: false,
+        reason: 'blocked',
+        blocked: true,
+        position: prev,
+        degraded: true,
+        degradedReason: 'missing_raycast2d'
+      })
+    }
+  });
+  const blocked = blockedAdapter.resolveMove(
+    { x: 0, y: 0, z: 0 },
+    { x: 0, y: 0, z: -1 }
+  );
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.degraded, true);
+  assert.equal(blocked.degradedReason, 'missing_raycast2d');
+  assert.deepEqual(blocked.position, { x: 0, y: 0, z: 0 });
+
+  const overCapAdapter = createBridgeAdapter({
+    collision: {
+      resolveMove: () => ({
+        ok: true,
+        position: { x: 50, y: 0, z: 0 },
+        degraded: true,
+        degradedReason: 'missing_raycast2d'
+      })
+    }
+  });
+  const overCap = overCapAdapter.resolveMove(
+    { x: 0, y: 0, z: 0 },
+    { x: 0, y: 0, z: -1 }
+  );
+  assert.equal(overCap.ok, false);
+  assert.equal(overCap.reason, 'move-cap-exceeded');
+  assert.equal(overCap.degraded, true);
+  assert.equal(overCap.degradedReason, 'missing_raycast2d');
+
+  // No degradation reported: fields are present and explicitly clear.
+  const clean = createBridgeAdapter({ collision: makeFakeCollision() });
+  const cleanResult = clean.resolveMove(
+    { x: 0, y: 0, z: 0 },
+    { x: 0, y: 0, z: -1 }
+  );
+  assert.equal(cleanResult.degraded, false);
+  assert.equal(cleanResult.degradedReason, null);
+});
+
+test('controller surfaces collision degradation in step and getState', () => {
+  let degraded = true;
+  const adapter = createBridgeAdapter({
+    collision: {
+      resolveMove: (prev, proposed) => ({
+        ok: true,
+        position: proposed,
+        blocked: false,
+        groundY: 0,
+        degraded,
+        degradedReason: degraded ? 'missing_raycast2d' : null
+      }),
+      groundHeightAt: () => 0
+    }
+  });
+  const player = createPlayerController({
+    resolveMove: adapter.resolveMove,
+    groundHeightAt: adapter.groundHeightAt,
+    spawn: { x: 0, y: 0, z: 0 },
+    safePosition: { x: 10, y: 0, z: 10 }
+  });
+  assert.equal(player.getState().degraded, false);
+  const step = player.step(1 / 60, { forward: true });
+  assert.equal(step.ok, true);
+  assert.equal(step.degraded, true);
+  assert.equal(step.degradedReason, 'missing_raycast2d');
+  assert.equal(player.getState().degraded, true);
+  assert.equal(player.getState().degradedReason, 'missing_raycast2d');
+
+  // A later healthy move clears the last-known degradation.
+  degraded = false;
+  const healthy = player.step(1 / 60, { forward: true });
+  assert.equal(healthy.degraded, false);
+  assert.equal(healthy.degradedReason, null);
+  assert.equal(player.getState().degraded, false);
+  assert.equal(player.getState().degradedReason, null);
+});
+
 // --- controller movement invariants -----------------------------------------
 
 test('walking moves forward, stays finite and grounded, animates walk', () => {

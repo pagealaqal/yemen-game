@@ -116,7 +116,16 @@ on both sides of the seam:
   or over-cap results all return `{ ok: false, position: <exact
   prevPos> }`.
 - The underlying collision may return a bare position or
-  `{ ok, position, blocked, groundY }`; both shapes are validated.
+  `{ ok, position, blocked, groundY, degraded, degradedReason }`; both
+  shapes are validated.
+- Degradation is never swallowed at the seam: when the collision layer
+  reports `degraded: true` (for example
+  `degradedReason: 'missing_raycast2d'` from collision v1.4.2), the
+  adapter passes both fields through on success and on every rejection
+  shape, and the controller surfaces the last-known values in its
+  `step` result and `getState()`. When none is reported the fields are
+  present as `degraded: false, degradedReason: null`, and a later
+  healthy move clears them.
 - `isBlocked` fails closed: an invalid position, a missing check, a
   throwing check or a non-boolean answer all count as blocked.
   `resolveMove` applies the blocked check internally when the collision
@@ -150,7 +159,9 @@ node SANAA-003/tests/sanaa-003-player-test.mjs
 ```
 
 Covers: descriptor and state transitions; adapter fail-closed behavior;
-finite position; no penetration against a fake wall; exact `prevPos` on
+collision degradation (`degraded`/`degradedReason`) passing through the
+adapter and controller without being dropped; finite position; no
+penetration against a fake wall; exact `prevPos` on
 every failure shape; the 11.2 cap (boundary inclusive); the grounded
 condition; determinism; dt independence at 30/60/120 Hz; spawn/respawn
 exactness and invalid-data fail-closed; input release with no stuck

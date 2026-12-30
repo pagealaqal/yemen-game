@@ -79,12 +79,38 @@
       'getGroundHeight'
     ]);
 
-    function rejected(reason, prevPos) {
+    /*
+     * Degradation reported by the collision layer (for example
+     * { degraded: true, degradedReason: 'missing_raycast2d' } from
+     * collision v1.4.2) must never be swallowed at this seam: losing it
+     * would hide, silently, that penetration protection is reduced.
+     * Only a strict boolean true counts, and the reason is passed
+     * through verbatim when it is a non-empty string.
+     */
+    function degradedFields(raw) {
+      var degraded = Boolean(
+        raw && typeof raw === 'object' && raw.degraded === true
+      );
+      return {
+        degraded: degraded,
+        degradedReason:
+          degraded &&
+          typeof raw.degradedReason === 'string' &&
+          raw.degradedReason
+            ? raw.degradedReason
+            : null
+      };
+    }
+
+    function rejected(reason, prevPos, degradation) {
+      var fields = degradation || { degraded: false, degradedReason: null };
       return {
         ok: false,
         reason: reason,
         blocked: true,
-        position: isValidPosition(prevPos) ? copyPosition(prevPos) : null
+        position: isValidPosition(prevPos) ? copyPosition(prevPos) : null,
+        degraded: fields.degraded,
+        degradedReason: fields.degradedReason
       };
     }
 
@@ -118,10 +144,14 @@
 
     /*
      * resolveMove(prevPos, proposedPos) ->
-     *   { ok: true, position, blocked: false, groundY }
-     *   { ok: false, reason, blocked: true, position: exact prevPos copy }
+     *   { ok: true, position, blocked: false, groundY,
+     *     degraded, degradedReason }
+     *   { ok: false, reason, blocked: true, position: exact prevPos copy,
+     *     degraded, degradedReason }
      * The underlying collision may return a bare position or an object
-     * { ok, position, blocked, groundY }; both shapes are validated.
+     * { ok, position, blocked, groundY, degraded, degradedReason }; both
+     * shapes are validated, and degradation fields are always present
+     * in the result (false/null when none was reported).
      */
     function resolveMove(prevPos, proposedPos) {
       if (!isValidPosition(prevPos)) {
@@ -147,6 +177,7 @@
 
       var position = null;
       var groundY = null;
+      var degradation = degradedFields(raw);
       if (isValidPosition(raw)) {
         position = copyPosition(raw);
       } else if (raw && typeof raw === 'object') {
@@ -155,27 +186,35 @@
             typeof raw.reason === 'string' && raw.reason
               ? raw.reason
               : 'blocked',
-            prevPos
+            prevPos,
+            degradation
           );
         }
         if (!isValidPosition(raw.position)) {
-          return rejected('invalid-collision-result', prevPos);
+          return rejected('invalid-collision-result', prevPos, degradation);
         }
         position = copyPosition(raw.position);
         if (isFiniteNumber(raw.groundY)) groundY = raw.groundY;
       } else {
-        return rejected('invalid-collision-result', prevPos);
+        return rejected('invalid-collision-result', prevPos, degradation);
       }
 
       if (distance(prevPos, position) > MAX_MOVE_PER_FRAME + EPSILON) {
-        return rejected('move-cap-exceeded', prevPos);
+        return rejected('move-cap-exceeded', prevPos, degradation);
       }
       if (underlyingIsBlocked && isBlocked(position)) {
-        return rejected('blocked', prevPos);
+        return rejected('blocked', prevPos, degradation);
       }
       if (groundY === null) groundY = groundHeightAt(position);
 
-      return { ok: true, position: position, blocked: false, groundY: groundY };
+      return {
+        ok: true,
+        position: position,
+        blocked: false,
+        groundY: groundY,
+        degraded: degradation.degraded,
+        degradedReason: degradation.degradedReason
+      };
     }
 
     return Object.freeze({

@@ -155,6 +155,11 @@
     var referenceYaw = facingYaw;
     var grounded = true;
     var animation = 'idle';
+    // Last degradation reported by the collision seam (for example
+    // degradedReason 'missing_raycast2d'). Surfaced in step results and
+    // getState so reduced penetration protection is never silent.
+    var degraded = false;
+    var degradedReason = null;
 
     function lookupGroundY(pos) {
       if (!groundHeightFn) return null;
@@ -176,6 +181,21 @@
         void error;
         return true;
       }
+    }
+
+    // Record what the collision seam reported for this move. A bare
+    // position or a malformed result reports no degradation, so the
+    // last-known state clears rather than going stale.
+    function recordDegradation(raw) {
+      degraded = Boolean(
+        raw && typeof raw === 'object' && raw.degraded === true
+      );
+      degradedReason =
+        degraded &&
+        typeof raw.degradedReason === 'string' &&
+        raw.degradedReason
+          ? raw.degradedReason
+          : null;
     }
 
     function resetMotion() {
@@ -260,6 +280,8 @@
           jump: input.jump
         },
         animation: animation,
+        degraded: degraded,
+        degradedReason: degradedReason,
         spawnPoint: copyPosition(spawnPoint),
         safePosition: copyPosition(safePosition)
       };
@@ -273,6 +295,8 @@
         previousPosition: copyPosition(prevPos),
         grounded: grounded,
         animation: animation,
+        degraded: degraded,
+        degradedReason: degradedReason,
         dtUsed: dtUsed,
         dtClamped: dtClamped,
         moved: moved
@@ -363,6 +387,7 @@
         return rejectMove('collision-error', prevPos, dtUsed, dtClamped);
       }
 
+      recordDegradation(raw);
       var nextPos = null;
       var resultGroundY = null;
       if (isValidPosition(raw)) {

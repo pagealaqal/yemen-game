@@ -24,11 +24,11 @@ muse2 as deputy.
 | File | Lines |
 | --- | --- |
 | `dev/js/sanaa-character.js` | 193 |
-| `dev/js/sanaa-player-controller.js` | 452 |
-| `dev/js/sanaa-bridge-adapter.js` | 196 |
-| `tests/sanaa-003-player-test.mjs` | 520 |
-| `docs/SANAA-003-CHARACTER-CONTRACT.md` | 158 |
-| `DELIVERY-METADATA.md` | 78 |
+| `dev/js/sanaa-player-controller.js` | 477 |
+| `dev/js/sanaa-bridge-adapter.js` | 235 |
+| `tests/sanaa-003-player-test.mjs` | 628 |
+| `docs/SANAA-003-CHARACTER-CONTRACT.md` | 169 |
+| `DELIVERY-METADATA.md` | 81 |
 | `SANAA-003-SHA256.txt` | 6 |
 
 No existing file is modified: `index.html`, `grok.html`, `muse.html`,
@@ -43,10 +43,13 @@ Command (from the repository root, Node built-ins only):
 node SANAA-003/tests/sanaa-003-player-test.mjs
 ```
 
-Result: **29 passed, 0 failed, 29 total.**
+Result: **31 passed, 0 failed, 31 total.**
 
 Covered: character descriptor and idle/walk/run/jump transitions;
-bridge adapter fail-closed behavior; finite position; no penetration
+bridge adapter fail-closed behavior; collision degradation
+(`degraded`/`degradedReason`, e.g. `missing_raycast2d`) passing
+through adapter and controller (review fix for Pachat #868);
+finite position; no penetration
 against a fake wall; exact previous position on every failure shape;
 the 11.2 units/frame normal-move cap (boundary inclusive); grounded
 condition `|y - groundY| <= 0.05`; dt clamp to 0.05; determinism;
