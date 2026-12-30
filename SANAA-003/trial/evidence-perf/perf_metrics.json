@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-30T23:27:19+00:00",
+  "generated_at_utc": "2026-12-30T23:33:41+00:00",
   "branch": "sanaa-003-trial-perf-opencode",
-  "baseHead": "cd121f152284d97d9349d49eb4bcc22f508a03c6",
+  "baseHead": "c46fe7731770f10c798dedb3fa5d45e3031e768b",
   "viewport": [
     640,
     360
@@ -15,7 +15,7 @@
   "lazy": {
     "query": "",
     "console": [],
-    "readySeconds": 2.64,
+    "readySeconds": 2.41,
     "spawn": {
       "files": [
         "assets/npc/01-casual-man-lod0.glb",
@@ -235,7 +235,7 @@
       }
     },
     "far": {
-      "seconds": 1.33,
+      "seconds": 1.38,
       "stats": {
         "ready": true,
         "error": null,
@@ -330,11 +330,11 @@
         },
         "render": {
           "calls": 13,
-          "triangles": 293931,
+          "triangles": 302903,
           "points": 0,
           "lines": 0,
-          "geometries": 30,
-          "textures": 91
+          "geometries": 28,
+          "textures": 83
         }
       },
       "filesFetched": 20,
@@ -465,7 +465,7 @@
   "eager": {
     "query": "&npclazy=0",
     "console": [],
-    "readySeconds": 3.4,
+    "readySeconds": 3.2,
     "spawn": {
       "files": [
         "assets/npc/01-casual-man-lod0.glb",
@@ -716,8 +716,8 @@
       "eager": 48218648
     },
     "readySeconds": {
-      "lazy": 2.64,
-      "eager": 3.4
+      "lazy": 2.41,
+      "eager": 3.2
     },
     "textures": {
       "lazy": 51,
@@ -764,5 +764,5 @@
   },
   "failures": [],
   "passed": true,
-  "durationSeconds": 16.5
+  "durationSeconds": 17.2
 }

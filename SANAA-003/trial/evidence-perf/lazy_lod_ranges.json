@@ -1,0 +1,107 @@
+{
+  "shots": [
+    {
+      "tag": "under8",
+      "distance": 7.2,
+      "npc01": {
+        "name": "01 Casual Man",
+        "distance": 7.2,
+        "lod": 0,
+        "triangles": 85488,
+        "file": "assets/npc/01-casual-man-lod0.glb"
+      },
+      "loadedLevels": 10,
+      "render": {
+        "calls": 13,
+        "triangles": 376355,
+        "points": 0,
+        "lines": 0,
+        "geometries": 20,
+        "textures": 51
+      },
+      "image": "lazy_under8_7.2m_full.png"
+    },
+    {
+      "tag": "mid",
+      "distance": 16.0,
+      "npc01": {
+        "name": "01 Casual Man",
+        "distance": 16,
+        "lod": 1,
+        "triangles": 61063,
+        "file": "assets/npc/01-casual-man-lod1.glb"
+      },
+      "loadedLevels": 13,
+      "render": {
+        "calls": 13,
+        "triangles": 312331,
+        "points": 0,
+        "lines": 0,
+        "geometries": 23,
+        "textures": 63
+      },
+      "image": "lazy_mid_16.0m_full.png"
+    },
+    {
+      "tag": "over25",
+      "distance": 26.0,
+      "npc01": {
+        "name": "01 Casual Man",
+        "distance": 26,
+        "lod": 2,
+        "triangles": 61063,
+        "file": "assets/npc/01-casual-man-lod2.glb"
+      },
+      "loadedLevels": 23,
+      "render": {
+        "calls": 13,
+        "triangles": 293931,
+        "points": 0,
+        "lines": 0,
+        "geometries": 33,
+        "textures": 103
+      },
+      "image": "lazy_over25_26.0m_full.png"
+    }
+  ],
+  "canvas": [
+    2560,
+    1440
+  ],
+  "viewport": {
+    "css": [
+      1280,
+      720
+    ],
+    "dpr": 2
+  },
+  "consoleErrors": [],
+  "perfProbe": {
+    "hasPerfLine": true,
+    "readyMs": 2422,
+    "npc": {
+      "count": 10,
+      "transferBytes": 16745828,
+      "decodedBytes": 16742828
+    },
+    "player": {
+      "count": 1,
+      "transferBytes": 9966140,
+      "decodedBytes": 9965840
+    },
+    "sim": {
+      "msPerStep": 0.754,
+      "npcsOn": true
+    },
+    "simNpcsOff": 0.134,
+    "fpsIdle": 0,
+    "statsRender": {
+      "calls": 14,
+      "triangles": 376367,
+      "points": 0,
+      "lines": 0,
+      "geometries": 20,
+      "textures": 51
+    }
+  }
+}

@@ -189,5 +189,12 @@
 <script src="../dev/js/sanaa-bridge-adapter.js"></script>
 <script src="../dev/js/sanaa-player-controller.js"></script>
 <script type="module" src="./sanaa-trial-app.js"></script>
+<script type="module">
+  // Perf-trial branch: on-device measurement (Instinct's perf-probe.js).
+  // Loaded only with ?perf=1 so the deterministic ?sim=1 test stays clean.
+  if (new URLSearchParams(location.search).get('perf') === '1') {
+    import('./perf-probe.js');
+  }
+</script>
 </body>
 </html>

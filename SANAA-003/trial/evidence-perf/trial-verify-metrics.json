@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T23:17:42+00:00",
+  "generated_at_utc": "2026-12-30T23:34:02+00:00",
   "branch": "sanaa-003-trial-perf-opencode",
   "base_commit": "2da53965815946fea4b4432ee81a026b8a3cd3c9",
   "glb_path": "SANAA-003/trial/assets/sanaa-003-player-rigged-v8.glb",
@@ -12,7 +12,7 @@
     "glbBytesMatch": true
   },
   "scope_check": {
-    "changedFiles": 7,
+    "changedFiles": 11,
     "outsideTrial": [],
     "ok": true,
     "trackedDiffOutsideTrial": []
@@ -2786,11 +2786,11 @@
     "screenshot": "SANAA-003/trial/evidence/page_phone_viewport.png"
   },
   "scope_check_final": {
-    "changedFiles": 74,
+    "changedFiles": 78,
     "outsideTrial": [],
     "ok": true
   },
   "failures": [],
   "passed": true,
-  "durationSeconds": 442.5
+  "durationSeconds": 434.2
 }
