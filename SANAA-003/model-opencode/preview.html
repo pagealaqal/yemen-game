@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>SANAA-003 — نموذج اللاعب (OpenCode) — معاينة داخل شارع صنعاني</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0e1622;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+  #app{position:fixed;inset:0}
+  canvas{display:block;touch-action:none}
+  .panel{position:fixed;z-index:10;color:#fff;background:rgba(12,18,28,.72);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  #title{top:12px;right:12px;max-width:min(80vw,400px)}
+  #title h1{font-size:17px;margin:0 0 4px;font-weight:800}
+  #title p{font-size:12px;line-height:1.7;margin:0;color:#dbe7f5}
+  #stats{top:12px;left:12px;font-size:12px;line-height:1.75;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+  #bar{bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+    width:max-content;max-width:96vw;padding:8px}
+  button{appearance:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.10);color:#fff;
+    border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;cursor:pointer}
+  button:active,button.on{background:#c9973f;border-color:#e8c37a;color:#1c1408}
+  #hint{bottom:76px;left:50%;transform:translateX(-50%);font-size:12px;color:#e8f0fa;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  #loading{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;color:#fff;
+    background:linear-gradient(160deg,#16263c,#0e1622);font-size:17px;font-weight:700;text-align:center;padding:20px}
+  @media(max-width:640px){#title h1{font-size:14px}#title p{display:none}#stats{font-size:11px}#hint{display:none}}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"../../three.module.js",
+  "three/addons/controls/OrbitControls.js":"../../OrbitControls.js"
+}}
+</script>
+<script>
+/* حارس التحميل: رسالة مفهومة بدل الشاشة الفارغة */
+(function(){
+  var shown = false;
+  function fail(msg){
+    if (shown) return; shown = true;
+    var el = document.getElementById('loading');
+    if (!el) { el = document.createElement('div'); el.id = 'loading'; document.body.appendChild(el); }
+    el.style.display = 'flex';
+    el.style.flexDirection = 'column';
+    el.style.gap = '10px';
+    el.innerHTML = '<div>تعذّر تشغيل المعاينة</div><div style="font-size:13px;font-weight:400;max-width:32em;line-height:1.7">' + msg + '</div>';
+  }
+  window.addEventListener('error', function(e){
+    var t = e && e.target;
+    if (t && t.tagName === 'SCRIPT') { fail('ملف محرّك العرض لم يُحمّل. تأكد من وجود three.module.js في جذر المستودع.'); return; }
+    if (e && e.message) fail('خطأ في التنفيذ: ' + e.message);
+  }, true);
+  window.addEventListener('unhandledrejection', function(e){
+    var r = e && e.reason;
+    fail('تعذّر تحميل وحدة. ' + (r && r.message ? r.message : ''));
+  });
+  setTimeout(function(){
+    if (document.getElementById('loading') && !window.__firstFrame) {
+      fail('لم يبدأ العرض خلال 12 ثانية. إما أن المتصفح لا يدعم WebGL2، أو أن الملفات لم تُرفع بجانب هذا الملف.');
+    }
+  }, 12000);
+})();
+</script>
+</head>
+<body>
+<div id="loading">جارٍ تجهيز نموذج اللاعب SANAA-003…</div>
+<div id="app"></div>
+<div class="panel" id="title">
+  <h1>SANAA-003 — نموذج اللاعب (OpenCode)</h1>
+  <p>نموذج مستقل للمقارنة: شخصية يمنية بزي واقعي (ثوب، حزام وجنبية، غطاء رأس ملفوف، صنادل)
+     داخل شارع صنعاني. الباب المرجعي ارتفاعه 2.10 وحدة، والمسطرة تبيّن 1.75 أمام المباني.
+     اسحب للتدوير، وقرّب بعجلة الفأرة أو بإصبعين.</p>
+</div>
+<div class="panel" id="stats">Height: —<br>Parts: —<br>Draw calls: —<br>Triangles: —<br>FPS: —</div>
+<div class="panel" id="hint">اسحب للتدوير • قرّب للتفاصيل • بدّل الحركة من الأزرار</div>
+<div class="panel" id="bar">
+  <button id="btnIdle" class="on">وقوف</button>
+  <button id="btnWalk">مشي</button>
+  <button id="btnRun">جري</button>
+  <button id="btnJump">قفز</button>
+  <button id="btnSpin">دوران تلقائي</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createSanaaCharacterModel } from './sanaa-character-model.js';
+import { buildPreviewScene, DOOR_HEIGHT } from './preview-scene.js';
+
+/* ---------- renderer / scene / camera ---------- */
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fc7e8);
+scene.fog = new THREE.Fog(0x9fc7e8, 26, 80);
+
+const camera = new THREE.PerspectiveCamera(44, innerWidth / innerHeight, 0.05, 200);
+const portrait = innerWidth < innerHeight;
+camera.position.set(...(portrait ? [2.4, 2.0, 5.6] : [1.9, 1.62, 4.6]));
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.95, -0.25);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.minDistance = 0.8;
+controls.maxDistance = 16;
+controls.maxPolarAngle = Math.PI * 0.52;
+controls.autoRotate = false;
+controls.autoRotateSpeed = 0.8;
+
+buildPreviewScene(scene);
+
+const model = createSanaaCharacterModel();
+scene.add(model.group);
+window.__preview = { model, scene, camera, controls, renderer };
+
+/* ---------- UI ---------- */
+const btns = {
+  idle: document.getElementById('btnIdle'),
+  walk: document.getElementById('btnWalk'),
+  run: document.getElementById('btnRun'),
+  jump: document.getElementById('btnJump')
+};
+function selectAnimation(name) {
+  if (!model.setAnimation(name)) return;
+  for (const key of Object.keys(btns)) btns[key].classList.toggle('on', key === name);
+}
+for (const key of Object.keys(btns)) btns[key].addEventListener('click', () => selectAnimation(key));
+document.getElementById('btnSpin').addEventListener('click', (e) => {
+  controls.autoRotate = !controls.autoRotate;
+  e.currentTarget.classList.toggle('on', controls.autoRotate);
+});
+model.setAnimation('idle');
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+/* ---------- loop + stats ---------- */
+const statsEl = document.getElementById('stats');
+const s = model.stats;
+let frames = 0;
+let lastStat = performance.now();
+let fps = 0;
+let firstFrame = true;
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  model.update(dt);
+  controls.update();
+  renderer.render(scene, camera);
+  if (firstFrame) {
+    firstFrame = false;
+    window.__firstFrame = true;
+    const loading = document.getElementById('loading');
+    if (loading) loading.remove();
+  }
+  frames += 1;
+  const now = performance.now();
+  if (now - lastStat >= 500) {
+    fps = Math.round((frames * 1000) / (now - lastStat));
+    frames = 0;
+    lastStat = now;
+    const info = renderer.info.render;
+    statsEl.innerHTML =
+      `Height: ${s.heightUnits.toFixed(2)} u (target ${s.targetHeightUnits})<br>` +
+      `Door: ${DOOR_HEIGHT.toFixed(2)} u<br>` +
+      `Parts: ${s.partCount} · Meshes: ${s.meshCount}<br>` +
+      `Draw calls (model): ${s.drawCalls} · scene: ${info.calls}<br>` +
+      `Triangles: ${s.triangleCount.toLocaleString('en')}<br>` +
+      `FPS: ${fps}`;
+  }
+}
+animate();
+</script>
+</body>
+</html>
