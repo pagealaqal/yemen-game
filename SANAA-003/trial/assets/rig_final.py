@@ -12,7 +12,7 @@ from lib3d import islands as mesh_islands
 
 WD = '/home/user/agent-state/workspace/sanaa-side-edit/rig-work/'
 SRC = WD + 'approved.glb'
-DST = WD + 'player-rigged-v3.glb'
+DST = WD + 'player-rigged-v4.glb'
 
 # ------------------------------------------------------------------ IO helpers
 
@@ -532,16 +532,69 @@ def main():
         t, T_walk, duty=0.62, A=0.112, lift=0.052, p_hs=8.0, p_to=-16.0,
         hip_fn=hip_w, twist=3.0, lean=-3.5, arm_amp=15.0, elbow0=10.0, elbow_amp=5.0, head_pitch=2.5))
 
-    # ---------------- run: 0.7 s loop with a flight phase
+    # ---------------- run v4: 0.7 s loop — running cycle (heel recovery, knee drive, arm pump)
     T_run = 0.7; times_r = np.linspace(0, T_run, 29)
-    _rk = [(0.0, -0.021), (0.09, -0.037), (0.18, -0.044), (0.27, -0.033), (0.36, -0.010),
-           (0.43, 0.014), (0.50, -0.021), (0.59, -0.037), (0.68, -0.044), (0.77, -0.033),
-           (0.86, -0.010), (0.93, 0.014), (1.00, -0.021)]
-    hip_r = PchipInterpolator([k[0] for k in _rk], [k[1] for k in _rk])
-    hip_rfn = lambda t: HIPS_Y + float(hip_r((t / T_run) % 1.0))
-    run = build_clip('run', times_r, lambda t: gait_pose(
-        t, T_run, duty=0.36, A=0.150, lift=0.085, p_hs=5.0, p_to=-22.0,
-        hip_fn=hip_rfn, twist=6.5, lean=-15.0, arm_amp=30.0, elbow0=62.0, elbow_amp=12.0, head_pitch=11.0))
+    R_DUTY = 0.30
+    R_AF, R_AB = 0.105, 0.165                 # ankle x at contact / toe-off
+    R_PHS, R_PTO = 4.0, -28.0                 # heel-strike / toe-off foot pitch
+    _rsw = [(0.00, -R_AB, ankle_y_for(R_PTO), R_PTO),
+            (0.22, -0.172, -0.360, -24.0),
+            (0.48, -0.010, -0.290, -8.0),
+            (0.72,  0.080, -0.330,  2.0),
+            (0.88,  0.100, -0.395,  4.0),
+            (1.00,  R_AF, ankle_y_for(R_PHS), R_PHS)]
+    _rsw_x = PchipInterpolator([k[0] for k in _rsw], [k[1] for k in _rsw])
+    _rsw_y = PchipInterpolator([k[0] for k in _rsw], [k[2] for k in _rsw])
+    _rsw_p = PchipInterpolator([k[0] for k in _rsw], [k[3] for k in _rsw])
+
+    def run_leg(p):
+        if p < R_DUTY:
+            u = p / R_DUTY
+            x = R_AF + (-R_AB - R_AF) * u
+            if u < 0.18: pitch = R_PHS * (1.0 - u / 0.18)
+            elif u < 0.70: pitch = 0.0
+            else: pitch = R_PTO * ((u - 0.70) / 0.30)
+            y = ankle_y_for(pitch)
+        else:
+            s = (p - R_DUTY) / (1.0 - R_DUTY)
+            x = float(_rsw_x(s)); y = float(_rsw_y(s)); pitch = float(_rsw_p(s))
+        return x, y, pitch
+
+    # hip height over the half cycle q in [0,1]: contact, mid-stance, toe-off, flight apex, contact
+    _rhq = PchipInterpolator([0.0, 0.30, 0.60, 0.80, 1.0], [-0.014, -0.040, 0.004, 0.020, -0.014])
+
+    def run_hips(t):
+        p = (t / T_run) % 1.0
+        q = (p * 2.0) % 1.0
+        return HIPS_Y + float(_rhq(q))
+
+    def run_pose(t):
+        p = (t / T_run) % 1.0
+        feet = {'L': run_leg(p), 'R': run_leg((p + 0.5) % 1.0)}
+        hy = clamp_hip_y(run_hips(t), [feet['L'], feet['R']])
+        ph = 2 * math.pi * t / T_run; c = math.cos(ph)
+        r = {}
+        for side in ('L', 'R'):
+            ax, ay, pitch = feet[side]
+            t1, t2 = leg_ik(hy, ax, ay)
+            r[f'thigh.{side}'] = qof((Z, t1))
+            r[f'shin.{side}'] = qof((Z, t2))
+            r[f'foot.{side}'] = qof((Z, pitch - (t1 + t2)))
+        # torso: straight 8 deg forward lean over spine+chest; neck+head bring the head back level
+        lean, twist = -10.0, 5.0
+        r['spine'] = qof((Z, lean * 0.42), (Y, -twist * 0.45 * c))
+        r['chest'] = qof((Z, lean * 0.38), (Y, -twist * 0.55 * c))
+        r['neck'] = qof((Z, 3.0))
+        r['head'] = qof((Z, 4.0), (Y, twist * 0.7 * c))
+        # arms pump opposite to the legs, elbows held ~80 deg
+        arm_amp, elbow0, elbow_amp, abd = 30.0, 78.0, 8.0, 5.0
+        r['upperarm.L'] = qof((Z, -arm_amp * c), (X, -abd))
+        r['upperarm.R'] = qof((Z, arm_amp * c), (X, abd))
+        r['forearm.L'] = qof((Z, elbow0 - elbow_amp * c))
+        r['forearm.R'] = qof((Z, elbow0 + elbow_amp * c))
+        return r, (0.0, hy, 0.0)
+
+    run = build_clip('run', times_r, run_pose)
 
     # ---------------- jump: 0.8 s one-shot (crouch -> launch -> air -> land -> recover), ends at rest
     T_jump = 0.8; times_j = np.linspace(0, T_jump, 41)

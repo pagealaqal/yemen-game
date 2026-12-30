@@ -1,18 +1,18 @@
 {
-  "generated_at_utc": "2026-12-30T17:36:13+00:00",
+  "generated_at_utc": "2026-12-30T17:44:12+00:00",
   "branch": "sanaa-003-player-rig-trial-opencode",
   "base_commit": "2da53965815946fea4b4432ee81a026b8a3cd3c9",
-  "glb_path": "SANAA-003/trial/assets/sanaa-003-player-rigged-v3.glb",
-  "expected_glb_sha256": "cf90e549b389f6b60d39fed934e19e44224d978f79e0a53914342ec29ee419b4",
-  "expected_glb_bytes": 9281880,
+  "glb_path": "SANAA-003/trial/assets/sanaa-003-player-rigged-v4.glb",
+  "expected_glb_sha256": "65f8c9ddf0f33602d735671757ec3174d275b72b4b0edde721a9d03bb4f1f521",
+  "expected_glb_bytes": 9282564,
   "static": {
-    "glbSha256": "cf90e549b389f6b60d39fed934e19e44224d978f79e0a53914342ec29ee419b4",
-    "glbBytes": 9281880,
+    "glbSha256": "65f8c9ddf0f33602d735671757ec3174d275b72b4b0edde721a9d03bb4f1f521",
+    "glbBytes": 9282564,
     "glbHashMatches": true,
     "glbBytesMatch": true
   },
   "scope_check": {
-    "changedFiles": 5,
+    "changedFiles": 6,
     "outsideTrial": [],
     "ok": true,
     "trackedDiffOutsideTrial": []
@@ -22,8 +22,8 @@
     "error": null,
     "consoleErrors": [],
     "servedGlbHash": {
-      "bytes": 9281880,
-      "sha256": "cf90e549b389f6b60d39fed934e19e44224d978f79e0a53914342ec29ee419b4",
+      "bytes": 9282564,
+      "sha256": "65f8c9ddf0f33602d735671757ec3174d275b72b4b0edde721a9d03bb4f1f521",
       "status": 200
     },
     "servedGlbHashMatches": true,
@@ -63,7 +63,7 @@
         {
           "name": "run",
           "duration": 0.699999988079071,
-          "tracks": 14
+          "tracks": 15
         },
         {
           "name": "jump",
@@ -1542,17 +1542,17 @@
       "frameCount": 20,
       "durationSeconds": 1.0,
       "minGap": 4e-05,
-      "maxGap": 0.04369,
+      "maxGap": 0.06037,
       "minFootWorldY": 4e-05,
-      "maxFootWorldY": 0.04369,
+      "maxFootWorldY": 0.06037,
       "groundedFrameCount": 20,
-      "groundedMaxAbsGap": 0.04369,
+      "groundedMaxAbsGap": 0.06037,
       "groundedMinGap": 4e-05,
-      "groundedMaxGap": 0.04369,
+      "groundedMaxGap": 0.06037,
       "rootYMin": 0,
       "rootYMax": 0,
-      "skinnedTopMax": 1.7505,
-      "skinnedTopMin": 1.6618,
+      "skinnedTopMax": 1.7762,
+      "skinnedTopMin": 1.6766,
       "speedMax": 9.0,
       "animations": [
         "run"
@@ -1615,8 +1615,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.00012,
+          "footGap": 0.00012,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1631,8 +1631,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00039,
-          "footGap": 0.00039,
+          "footMinY": 0.00141,
+          "footGap": 0.00141,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1647,8 +1647,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00129,
-          "footGap": 0.00129,
+          "footMinY": 0.02393,
+          "footGap": 0.02393,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1663,8 +1663,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.04369,
-          "footGap": 0.04369,
+          "footMinY": 0.06037,
+          "footGap": 0.06037,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1759,8 +1759,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.02236,
+          "footGap": 0.02236,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1775,8 +1775,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.04245,
-          "footGap": 0.04245,
+          "footMinY": 0.06029,
+          "footGap": 0.06029,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1839,8 +1839,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.00012,
+          "footGap": 0.00012,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1855,8 +1855,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00039,
-          "footGap": 0.00039,
+          "footMinY": 0.00141,
+          "footGap": 0.00141,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1871,8 +1871,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00129,
-          "footGap": 0.00129,
+          "footMinY": 0.02393,
+          "footGap": 0.02393,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -2447,10 +2447,10 @@
       760
     ],
     "samplesAfter1500ms": [
-      21,
+      19,
       17,
-      21,
-      19
+      20,
+      16
     ],
     "drawCalls": 3,
     "trianglesRendered": 15606,
@@ -2466,11 +2466,11 @@
     "screenshot": "SANAA-003/trial/evidence/page_phone_viewport.png"
   },
   "scope_check_final": {
-    "changedFiles": 122,
+    "changedFiles": 42,
     "outsideTrial": [],
     "ok": true
   },
   "failures": [],
   "passed": true,
-  "durationSeconds": 53.9
+  "durationSeconds": 51.6
 }

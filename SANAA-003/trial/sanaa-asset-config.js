@@ -12,13 +12,14 @@
  */
 
 export const ASSET_CONFIG = Object.freeze({
-  // v3: v2 (7a0bcdd4…) with the walk/run/jump torso lean corrected from
-  // backward to forward (owner report, 2026-12-30). Geometry, skins, materials
-  // and images are byte-identical to v2; only 9 animation sampler views differ.
-  glbPath: 'assets/sanaa-003-player-rigged-v3.glb',
+  // v4: v3 (torso lean fixed) with the run cycle rebuilt — heel recovery, knee
+  // drive, arm pump, straight back, level head (owner report on the run pose,
+  // 2026-12-30). Geometry, skins, materials and images are byte-identical to v2;
+  // only animation data differs.
+  glbPath: 'assets/sanaa-003-player-rigged-v4.glb',
   glbSha256:
-    'cf90e549b389f6b60d39fed934e19e44224d978f79e0a53914342ec29ee419b4',
-  glbBytes: 9281880,
+    '65f8c9ddf0f33602d735671757ec3174d275b72b4b0edde721a9d03bb4f1f521',
+  glbBytes: 9282564,
   sourceHeightUnits: 0.998046875,
   targetHeightUnits: 1.75,
   scale: 896 / 511,
