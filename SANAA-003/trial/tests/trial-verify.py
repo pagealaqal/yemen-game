@@ -531,6 +531,9 @@ async def main():
         hash_info = await page.evaluate("window.__trial.hashLoadedGlb()")
         info = await page.evaluate("window.__trial.info")
         stats0 = await page.evaluate("window.__trial.getStats()")
+        npc_after_step = await page.evaluate(
+            "(() => { window.__trial.step(0.016); return window.__trial.getStats().npcs; })()"
+        )
 
         results["page"] = {
             "url": "SANAA-003/trial/index.html?sim=1",
@@ -556,6 +559,7 @@ async def main():
             },
             "render": stats0["render"],
             "npcs": info.get("npcs"),
+            "npcsAfterStep": npc_after_step,
             "materialProtection": info.get("materialProtection"),
         }
         if hash_info["sha256"] != EXPECTED_SHA or hash_info["bytes"] != EXPECTED_BYTES:
@@ -573,6 +577,14 @@ async def main():
         npc_info = info.get("npcs")
         if not npc_info or npc_info.get("count") != 10 or not npc_info.get("visible"):
             failures.append("NPC cast not loaded (expected 10 visible LOD0 files): " + str(npc_info))
+        if not npc_info or npc_info.get("lodsPerNpc") != 3:
+            failures.append("NPC cast is not carrying three LOD levels per NPC: " + str(npc_info))
+        lods_after = sorted({p["lod"] for p in (npc_after_step or {}).get("perNpc", [])})
+        if lods_after != [0, 1]:
+            failures.append(
+                "NPC distance LOD switching not active at spawn (expected LOD0 near + LOD1 far): "
+                + str(lods_after)
+            )
         if not info.get("materialProtection") or info["materialProtection"].get("clamped", 0) < 1:
             failures.append("viewer metallic protection did not clamp any player material")
 

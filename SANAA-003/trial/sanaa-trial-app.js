@@ -339,8 +339,8 @@ function stepSim(dt) {
   state.lastSpeed = Math.sqrt(dx * dx + dz * dz) / dtUsed;
 
   state.visual.sync(result, state.facingYaw, dt);
-  if (state.npcCast) state.npcCast.update(dt);
   updateCamera(dt, result.position);
+  if (state.npcCast) state.npcCast.update(dt, camera);
   state.simTime += dt;
 
   // Physical jump is a single-frame trigger; test input stays as set.
@@ -456,11 +456,12 @@ async function onLoaded(gltf) {
 
     // Trial-only NPC cast (LOD0 only, used exactly as delivered).
     if (USE_NPCS && Array.isArray(ASSET_CONFIG.npcCast) && ASSET_CONFIG.npcCast.length) {
-      showOverlay('جارٍ تحميل الشخصيات… 0/' + ASSET_CONFIG.npcCast.length);
+      showOverlay('جارٍ تحميل الشخصيات… 0/' + ASSET_CONFIG.npcCast.length * 3);
       state.npcCast = await createNpcCast({
         THREE,
         loader,
         entries: ASSET_CONFIG.npcCast,
+        lodDistances: ASSET_CONFIG.npcLodDistances,
         onProgress: (done, total) => {
           dom.overlayText.textContent = 'جارٍ تحميل الشخصيات… ' + done + '/' + total;
         }
@@ -734,6 +735,12 @@ window.__trial = {
     if (dom.btnNpc) dom.btnNpc.classList.toggle('active', v);
     if (state.ready) renderer.render(scene, camera);
     return { visible: v };
+  },
+  setNpcLodOverride(level) {
+    if (!state.npcCast) return null;
+    const v = state.npcCast.setLodOverride(level === null || level === undefined ? null : Number(level));
+    if (state.ready) renderer.render(scene, camera);
+    return { lodOverride: v };
   },
   getStats() {
     return {
