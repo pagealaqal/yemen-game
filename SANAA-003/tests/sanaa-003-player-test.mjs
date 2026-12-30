@@ -80,7 +80,7 @@ function makePlayer(extra = {}) {
 test('character descriptor carries Yemeni wardrobe as data', () => {
   const ids = character.CHARACTER_DESCRIPTOR.wardrobe.map((item) => item.id);
   assert.deepEqual(ids, ['thobe', 'jambiya-belt', 'head-covering', 'sandals']);
-  assert.equal(character.CHARACTER_DESCRIPTOR.style, 'stylized-realism');
+  assert.equal(character.CHARACTER_DESCRIPTOR.style, 'realistic');
   assert.equal(
     character.CHARACTER_DESCRIPTOR.visualStatus,
     'descriptor-only-pending-visual-review'

@@ -14,7 +14,7 @@ review gate.
 
 | File | Role |
 | --- | --- |
-| `dev/js/sanaa-character.js` | Yemeni character descriptor (Stylized Realism data) plus the idle/walk/run/jump animation state machine. Pure data and pure transitions; no rendering. |
+| `dev/js/sanaa-character.js` | Yemeni character descriptor (realistic-style data) plus the idle/walk/run/jump animation state machine. Pure data and pure transitions; no rendering. |
 | `dev/js/sanaa-player-controller.js` | Deterministic player movement: input validation, dt clamp, jump/gravity, grounded state, spawn/respawn. Every normal move goes through an injected `resolveMove`. |
 | `dev/js/sanaa-bridge-adapter.js` | Injectable seam in front of the collision implementation. `sanaa-bridge.js` does not exist in the repository yet and the P1.4a collision package is unmerged, so the controller talks to collision v1.4.2 through this adapter. |
 | `tests/sanaa-003-player-test.mjs` | Node tests (built-ins only, no dependencies). |
@@ -29,7 +29,7 @@ separately approved step.
 ## Character descriptor
 
 `CHARACTER_DESCRIPTOR` is frozen data describing a Yemeni player
-character in a Stylized Realism direction:
+character in a realistic direction (owner selected model 1, the realistic look, in Pachat #906):
 
 - thobe (long robe, shoulders to ankles),
 - jambiya belt (wide embroidered belt with the curved jambiya worn at

@@ -36,14 +36,14 @@
   }
 
   /*
-   * Stylized Realism descriptor for a Yemeni player character. This is
-   * data only: a future renderer or model builder consumes it, and the
-   * visual review gate decides the final look before anything is fixed.
+   * Realistic descriptor for a Yemeni player character (owner selected
+   * model 1, the realistic look, in Pachat #906). This is data only: a
+   * future renderer or model builder consumes it; gates stay open.
    */
   var CHARACTER_DESCRIPTOR = deepFreeze({
     id: 'sanaa-player-character',
     version: '0.1.0',
-    style: 'stylized-realism',
+    style: 'realistic',
     visualStatus: 'descriptor-only-pending-visual-review',
     proportions: {
       heightUnits: 1.75,
