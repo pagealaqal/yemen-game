@@ -1,18 +1,18 @@
 {
-  "generated_at_utc": "2026-12-30T17:44:12+00:00",
+  "generated_at_utc": "2026-12-30T19:44:09+00:00",
   "branch": "sanaa-003-player-rig-trial-opencode",
   "base_commit": "2da53965815946fea4b4432ee81a026b8a3cd3c9",
-  "glb_path": "SANAA-003/trial/assets/sanaa-003-player-rigged-v4.glb",
-  "expected_glb_sha256": "65f8c9ddf0f33602d735671757ec3174d275b72b4b0edde721a9d03bb4f1f521",
-  "expected_glb_bytes": 9282564,
+  "glb_path": "SANAA-003/trial/assets/sanaa-003-player-rigged-v5.glb",
+  "expected_glb_sha256": "1b750abc5a41a841d7701d8f6e3153807d8cad4431ff872e105ea652e171d497",
+  "expected_glb_bytes": 9967132,
   "static": {
-    "glbSha256": "65f8c9ddf0f33602d735671757ec3174d275b72b4b0edde721a9d03bb4f1f521",
-    "glbBytes": 9282564,
+    "glbSha256": "1b750abc5a41a841d7701d8f6e3153807d8cad4431ff872e105ea652e171d497",
+    "glbBytes": 9967132,
     "glbHashMatches": true,
     "glbBytesMatch": true
   },
   "scope_check": {
-    "changedFiles": 6,
+    "changedFiles": 7,
     "outsideTrial": [],
     "ok": true,
     "trackedDiffOutsideTrial": []
@@ -22,8 +22,8 @@
     "error": null,
     "consoleErrors": [],
     "servedGlbHash": {
-      "bytes": 9282564,
-      "sha256": "65f8c9ddf0f33602d735671757ec3174d275b72b4b0edde721a9d03bb4f1f521",
+      "bytes": 9967132,
+      "sha256": "1b750abc5a41a841d7701d8f6e3153807d8cad4431ff872e105ea652e171d497",
       "status": 200
     },
     "servedGlbHashMatches": true,
@@ -51,24 +51,84 @@
       "vertices": 9549,
       "clips": [
         {
+          "name": "Death",
+          "duration": 2.2916667461395264,
+          "tracks": 20
+        },
+        {
+          "name": "Defeat",
+          "duration": 2.5,
+          "tracks": 20
+        },
+        {
           "name": "idle",
-          "duration": 2,
-          "tracks": 8
-        },
-        {
-          "name": "walk",
-          "duration": 1,
-          "tracks": 14
-        },
-        {
-          "name": "run",
-          "duration": 0.699999988079071,
-          "tracks": 15
+          "duration": 4.166666507720947,
+          "tracks": 20
         },
         {
           "name": "jump",
-          "duration": 0.800000011920929,
-          "tracks": 14
+          "duration": 1.0416666269302368,
+          "tracks": 20
+        },
+        {
+          "name": "PickUp",
+          "duration": 1.25,
+          "tracks": 20
+        },
+        {
+          "name": "Punch",
+          "duration": 0.75,
+          "tracks": 20
+        },
+        {
+          "name": "RecieveHit",
+          "duration": 0.625,
+          "tracks": 20
+        },
+        {
+          "name": "Roll",
+          "duration": 0.9166666865348816,
+          "tracks": 20
+        },
+        {
+          "name": "run",
+          "duration": 0.875,
+          "tracks": 20
+        },
+        {
+          "name": "Run_Carry",
+          "duration": 0.875,
+          "tracks": 20
+        },
+        {
+          "name": "Shoot_OneHanded",
+          "duration": 0.5416666865348816,
+          "tracks": 20
+        },
+        {
+          "name": "SitDown",
+          "duration": 0.9583333134651184,
+          "tracks": 20
+        },
+        {
+          "name": "StandUp",
+          "duration": 1.2916666269302368,
+          "tracks": 20
+        },
+        {
+          "name": "SwordSlash",
+          "duration": 1.0416666269302368,
+          "tracks": 20
+        },
+        {
+          "name": "walk",
+          "duration": 1.25,
+          "tracks": 20
+        },
+        {
+          "name": "Walk_Carry",
+          "duration": 1.25,
+          "tracks": 20
         }
       ],
       "strippedTracks": [],
@@ -139,16 +199,16 @@
         "to": "jump"
       },
       {
-        "t": 3.3500009999999962,
+        "t": 3.5500009999999955,
         "from": "jump",
         "to": "idle"
       }
     ],
     "clipDurations": {
-      "idle": 2,
-      "walk": 1,
-      "run": 0.699999988079071,
-      "jump": 0.800000011920929
+      "idle": 4.166666507720947,
+      "walk": 1.25,
+      "run": 0.875,
+      "jump": 1.0416666269302368
     },
     "clipLoops": {
       "idle": 2201,
@@ -407,36 +467,36 @@
         "anim": "idle",
         "grounded": true,
         "y": 0,
-        "activeClip": "idle",
-        "jumpWeight": 0,
-        "idleWeight": 1
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
       },
       {
         "t": 3.400000999999996,
         "anim": "idle",
         "grounded": true,
         "y": 0,
-        "activeClip": "idle",
-        "jumpWeight": 0,
-        "idleWeight": 0.2499997615814209
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
       },
       {
         "t": 3.450000999999996,
         "anim": "idle",
         "grounded": true,
         "y": 0,
-        "activeClip": "idle",
-        "jumpWeight": 0,
-        "idleWeight": 0.5
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
       },
       {
         "t": 3.5000009999999957,
         "anim": "idle",
         "grounded": true,
         "y": 0,
-        "activeClip": "idle",
-        "jumpWeight": 0,
-        "idleWeight": 0.7500002384185791
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
       },
       {
         "t": 3.6000009999999953,
@@ -445,7 +505,7 @@
         "y": 0,
         "activeClip": "idle",
         "jumpWeight": 0,
-        "idleWeight": 1
+        "idleWeight": 0.2500004172325134
       },
       {
         "t": 3.700000999999995,
@@ -454,7 +514,7 @@
         "y": 0,
         "activeClip": "idle",
         "jumpWeight": 0,
-        "idleWeight": 1
+        "idleWeight": 0.7500002980232239
       }
     ],
     "jump": {
@@ -467,18 +527,18 @@
     "idle": {
       "frameCount": 40,
       "durationSeconds": 2.0,
-      "minGap": -0.00386,
-      "maxGap": 0.00386,
-      "minFootWorldY": -0.00386,
-      "maxFootWorldY": 0.00386,
+      "minGap": 0.0,
+      "maxGap": 0.0,
+      "minFootWorldY": 0.0,
+      "maxFootWorldY": 0.0,
       "groundedFrameCount": 40,
-      "groundedMaxAbsGap": 0.00386,
-      "groundedMinGap": -0.00386,
-      "groundedMaxGap": 0.00386,
+      "groundedMaxAbsGap": 0.0,
+      "groundedMinGap": 0.0,
+      "groundedMaxGap": 0.0,
       "rootYMin": 0,
       "rootYMax": 0,
-      "skinnedTopMax": 1.7544,
-      "skinnedTopMin": 1.745,
+      "skinnedTopMax": 1.7381,
+      "skinnedTopMin": 1.6753,
       "speedMax": 0,
       "animations": [
         "idle"
@@ -493,8 +553,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00174,
-          "footGap": 0.00174,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -509,8 +569,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00119,
-          "footGap": 0.00119,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -525,8 +585,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.0006,
-          "footGap": 0.0006,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -541,8 +601,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.0,
-          "footGap": -0.0,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -557,8 +617,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.0006,
-          "footGap": -0.0006,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -573,8 +633,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00119,
-          "footGap": -0.00119,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -589,8 +649,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00174,
-          "footGap": -0.00174,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -605,8 +665,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00226,
-          "footGap": -0.00226,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -621,8 +681,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00273,
-          "footGap": -0.00273,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -637,8 +697,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00311,
-          "footGap": -0.00311,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -653,8 +713,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00342,
-          "footGap": -0.00342,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -669,8 +729,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00365,
-          "footGap": -0.00365,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -685,8 +745,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.0038,
-          "footGap": -0.0038,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -701,8 +761,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00386,
-          "footGap": -0.00386,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -717,8 +777,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.0038,
-          "footGap": -0.0038,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -733,8 +793,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00365,
-          "footGap": -0.00365,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -749,8 +809,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00342,
-          "footGap": -0.00342,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -765,8 +825,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00311,
-          "footGap": -0.00311,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -781,8 +841,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00273,
-          "footGap": -0.00273,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -797,8 +857,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00226,
-          "footGap": -0.00226,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -813,8 +873,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00174,
-          "footGap": -0.00174,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -829,8 +889,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00119,
-          "footGap": -0.00119,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -845,8 +905,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.0006,
-          "footGap": -0.0006,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -877,8 +937,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.0006,
-          "footGap": 0.0006,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -893,8 +953,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00119,
-          "footGap": 0.00119,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -909,8 +969,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00174,
-          "footGap": 0.00174,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -925,8 +985,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00226,
-          "footGap": 0.00226,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -941,8 +1001,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00273,
-          "footGap": 0.00273,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -957,8 +1017,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00311,
-          "footGap": 0.00311,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -973,8 +1033,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00342,
-          "footGap": 0.00342,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -989,8 +1049,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00365,
-          "footGap": 0.00365,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -1005,8 +1065,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.0038,
-          "footGap": 0.0038,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -1021,8 +1081,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00386,
-          "footGap": 0.00386,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -1037,8 +1097,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.0038,
-          "footGap": 0.0038,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -1053,8 +1113,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00365,
-          "footGap": 0.00365,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -1069,8 +1129,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00342,
-          "footGap": 0.00342,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -1085,8 +1145,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00311,
-          "footGap": 0.00311,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -1101,8 +1161,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00273,
-          "footGap": 0.00273,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -1117,8 +1177,8 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00226,
-          "footGap": 0.00226,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 1,
@@ -1132,18 +1192,18 @@
     "walk": {
       "frameCount": 24,
       "durationSeconds": 1.2,
-      "minGap": -0.00011,
-      "maxGap": 4e-05,
-      "minFootWorldY": -0.00011,
-      "maxFootWorldY": 4e-05,
+      "minGap": -1e-05,
+      "maxGap": 1e-05,
+      "minFootWorldY": -1e-05,
+      "maxFootWorldY": 1e-05,
       "groundedFrameCount": 24,
-      "groundedMaxAbsGap": 0.00011,
-      "groundedMinGap": -0.00011,
-      "groundedMaxGap": 4e-05,
+      "groundedMaxAbsGap": 1e-05,
+      "groundedMinGap": -1e-05,
+      "groundedMaxGap": 1e-05,
       "rootYMin": 0,
       "rootYMax": 0,
-      "skinnedTopMax": 1.7391,
-      "skinnedTopMin": 1.7215,
+      "skinnedTopMax": 1.7079,
+      "skinnedTopMin": 1.5644,
       "speedMax": 4.5,
       "animations": [
         "walk"
@@ -1158,8 +1218,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -4e-05,
-          "footGap": -4e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1174,8 +1234,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -1e-05,
-          "footGap": -1e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1190,8 +1250,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -1e-05,
-          "footGap": -1e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1206,8 +1266,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00011,
-          "footGap": -0.00011,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1222,8 +1282,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 1e-05,
+          "footGap": 1e-05,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1238,8 +1298,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -6e-05,
-          "footGap": -6e-05,
+          "footMinY": 1e-05,
+          "footGap": 1e-05,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1254,8 +1314,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.0,
-          "footGap": -0.0,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1286,8 +1346,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -2e-05,
-          "footGap": -2e-05,
+          "footMinY": -1e-05,
+          "footGap": -1e-05,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1302,8 +1362,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": -1e-05,
+          "footGap": -1e-05,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1318,8 +1378,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -4e-05,
-          "footGap": -4e-05,
+          "footMinY": -0.0,
+          "footGap": -0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1334,8 +1394,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -1e-05,
-          "footGap": -1e-05,
+          "footMinY": -0.0,
+          "footGap": -0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1350,8 +1410,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -1e-05,
-          "footGap": -1e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1366,8 +1426,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -6e-05,
-          "footGap": -6e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1382,8 +1442,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1398,8 +1458,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -6e-05,
-          "footGap": -6e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1414,8 +1474,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.0,
-          "footGap": -0.0,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1446,8 +1506,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -2e-05,
-          "footGap": -2e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1462,8 +1522,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1478,8 +1538,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -4e-05,
-          "footGap": -4e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1510,8 +1570,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -1e-05,
-          "footGap": -1e-05,
+          "footMinY": -0.0,
+          "footGap": -0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1526,8 +1586,8 @@
           "activeClip": "walk",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00011,
-          "footGap": -0.00011,
+          "footMinY": -0.0,
+          "footGap": -0.0,
           "speed": 4.5,
           "weights": {
             "idle": 0,
@@ -1541,18 +1601,18 @@
     "run": {
       "frameCount": 20,
       "durationSeconds": 1.0,
-      "minGap": 4e-05,
-      "maxGap": 0.06037,
-      "minFootWorldY": 4e-05,
-      "maxFootWorldY": 0.06037,
+      "minGap": -0.00032,
+      "maxGap": 0.25909,
+      "minFootWorldY": -0.00032,
+      "maxFootWorldY": 0.25909,
       "groundedFrameCount": 20,
-      "groundedMaxAbsGap": 0.06037,
-      "groundedMinGap": 4e-05,
-      "groundedMaxGap": 0.06037,
+      "groundedMaxAbsGap": 0.25909,
+      "groundedMinGap": -0.00032,
+      "groundedMaxGap": 0.25909,
       "rootYMin": 0,
       "rootYMax": 0,
-      "skinnedTopMax": 1.7762,
-      "skinnedTopMin": 1.6766,
+      "skinnedTopMax": 1.6972,
+      "skinnedTopMin": 1.3632,
       "speedMax": 9.0,
       "animations": [
         "run"
@@ -1567,8 +1627,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.19424,
+          "footGap": 0.19424,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1583,8 +1643,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.2585,
+          "footGap": 0.2585,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1599,8 +1659,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.22993,
+          "footGap": 0.22993,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1615,8 +1675,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00012,
-          "footGap": 0.00012,
+          "footMinY": 0.1277,
+          "footGap": 0.1277,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1631,8 +1691,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00141,
-          "footGap": 0.00141,
+          "footMinY": 0.01289,
+          "footGap": 0.01289,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1647,8 +1707,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.02393,
-          "footGap": 0.02393,
+          "footMinY": -1e-05,
+          "footGap": -1e-05,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1663,8 +1723,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.06037,
-          "footGap": 0.06037,
+          "footMinY": -1e-05,
+          "footGap": -1e-05,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1679,8 +1739,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": -1e-05,
+          "footGap": -1e-05,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1695,8 +1755,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.01324,
+          "footGap": 0.01324,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1711,8 +1771,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.21289,
+          "footGap": 0.21289,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1727,8 +1787,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.22069,
+          "footGap": 0.22069,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1743,8 +1803,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.20696,
+          "footGap": 0.20696,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1759,8 +1819,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.02236,
-          "footGap": 0.02236,
+          "footMinY": 0.14775,
+          "footGap": 0.14775,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1775,8 +1835,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.06029,
-          "footGap": 0.06029,
+          "footMinY": 0.04896,
+          "footGap": 0.04896,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1791,8 +1851,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": -0.00032,
+          "footGap": -0.00032,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1807,8 +1867,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": -1e-05,
+          "footGap": -1e-05,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1823,8 +1883,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": -0.0,
+          "footGap": -0.0,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1839,8 +1899,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00012,
-          "footGap": 0.00012,
+          "footMinY": 0.05735,
+          "footGap": 0.05735,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1855,8 +1915,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00141,
-          "footGap": 0.00141,
+          "footMinY": 0.25909,
+          "footGap": 0.25909,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1871,8 +1931,8 @@
           "activeClip": "run",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.02393,
-          "footGap": 0.02393,
+          "footMinY": 0.25102,
+          "footGap": 0.25102,
           "speed": 9.0,
           "weights": {
             "idle": 0,
@@ -1886,18 +1946,18 @@
     "jump": {
       "frameCount": 24,
       "durationSeconds": 1.2,
-      "minGap": -0.00914,
-      "maxGap": 0.40597,
-      "minFootWorldY": -0.00102,
-      "maxFootWorldY": 1.64597,
+      "minGap": -0.00158,
+      "maxGap": 1.38974,
+      "minFootWorldY": -0.00021,
+      "maxFootWorldY": 2.59398,
       "groundedFrameCount": 11,
-      "groundedMaxAbsGap": 0.00342,
-      "groundedMinGap": -0.00102,
-      "groundedMaxGap": 0.00342,
+      "groundedMaxAbsGap": 0.00021,
+      "groundedMinGap": -0.00021,
+      "groundedMaxGap": 0.0,
       "rootYMin": 0,
       "rootYMax": 1.295,
-      "skinnedTopMax": 3.2515,
-      "skinnedTopMin": 1.5999,
+      "skinnedTopMax": 4.0585,
+      "skinnedTopMin": 1.5422,
       "speedMax": 0,
       "animations": [
         "idle",
@@ -1914,8 +1974,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 0.365,
-          "footMinY": 0.35586,
-          "footGap": -0.00914,
+          "footMinY": 0.36342,
+          "footGap": -0.00158,
           "speed": 0,
           "weights": {
             "idle": 0.375,
@@ -1930,8 +1990,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 0.67,
-          "footMinY": 0.67004,
-          "footGap": 4e-05,
+          "footMinY": 0.66999,
+          "footGap": -1e-05,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -1946,8 +2006,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 0.915,
-          "footMinY": 0.91504,
-          "footGap": 4e-05,
+          "footMinY": 0.91499,
+          "footGap": -1e-05,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -1962,8 +2022,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 1.1,
-          "footMinY": 1.10004,
-          "footGap": 4e-05,
+          "footMinY": 1.31206,
+          "footGap": 0.21206,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -1978,8 +2038,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 1.225,
-          "footMinY": 1.22994,
-          "footGap": 0.00494,
+          "footMinY": 1.98444,
+          "footGap": 0.75944,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -1994,8 +2054,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 1.29,
-          "footMinY": 1.4766,
-          "footGap": 0.1866,
+          "footMinY": 2.30997,
+          "footGap": 1.01997,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -2010,8 +2070,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 1.295,
-          "footMinY": 1.58056,
-          "footGap": 0.28556,
+          "footMinY": 2.53448,
+          "footGap": 1.23948,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -2026,8 +2086,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 1.24,
-          "footMinY": 1.64597,
-          "footGap": 0.40597,
+          "footMinY": 2.59398,
+          "footGap": 1.35398,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -2042,8 +2102,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 1.125,
-          "footMinY": 1.42443,
-          "footGap": 0.29943,
+          "footMinY": 2.51474,
+          "footGap": 1.38974,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -2058,8 +2118,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 0.95,
-          "footMinY": 1.05162,
-          "footGap": 0.10162,
+          "footMinY": 2.14559,
+          "footGap": 1.19559,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -2074,8 +2134,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 0.715,
-          "footMinY": 0.71496,
-          "footGap": -4e-05,
+          "footMinY": 1.29072,
+          "footGap": 0.57572,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -2090,8 +2150,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 0.42,
-          "footMinY": 0.42004,
-          "footGap": 4e-05,
+          "footMinY": 0.7365,
+          "footGap": 0.3165,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -2106,8 +2166,8 @@
           "activeClip": "jump",
           "grounded": false,
           "rootY": 0.065,
-          "footMinY": 0.06501,
-          "footGap": 1e-05,
+          "footMinY": 0.12828,
+          "footGap": 0.06328,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -2122,8 +2182,8 @@
           "activeClip": "jump",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -2138,8 +2198,8 @@
           "activeClip": "jump",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00102,
-          "footGap": -0.00102,
+          "footMinY": -0.0,
+          "footGap": -0.0,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -2154,8 +2214,8 @@
           "activeClip": "jump",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": -0.0,
+          "footGap": -0.0,
           "speed": 0,
           "weights": {
             "idle": 0,
@@ -2167,65 +2227,65 @@
         {
           "t": 10.95,
           "anim": "idle",
-          "activeClip": "idle",
+          "activeClip": "jump",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 4e-05,
-          "footGap": 4e-05,
+          "footMinY": -0.0,
+          "footGap": -0.0,
           "speed": 0,
           "weights": {
-            "idle": 1,
+            "idle": 0,
             "walk": 0,
             "run": 0,
-            "jump": 0
+            "jump": 1
           }
         },
         {
           "t": 11.0,
           "anim": "idle",
-          "activeClip": "idle",
+          "activeClip": "jump",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -0.00031,
-          "footGap": -0.00031,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
-            "idle": 0.25,
+            "idle": 0,
             "walk": 0,
             "run": 0,
-            "jump": 0
+            "jump": 1
           }
         },
         {
           "t": 11.05,
           "anim": "idle",
-          "activeClip": "idle",
+          "activeClip": "jump",
           "grounded": true,
           "rootY": 0,
-          "footMinY": -4e-05,
-          "footGap": -4e-05,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
-            "idle": 0.5,
+            "idle": 0,
             "walk": 0,
             "run": 0,
-            "jump": 0
+            "jump": 1
           }
         },
         {
           "t": 11.1,
           "anim": "idle",
-          "activeClip": "idle",
+          "activeClip": "jump",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00082,
-          "footGap": 0.00082,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
-            "idle": 0.75,
+            "idle": 0,
             "walk": 0,
             "run": 0,
-            "jump": 0
+            "jump": 1
           }
         },
         {
@@ -2234,11 +2294,11 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00226,
-          "footGap": 0.00226,
+          "footMinY": 0.0,
+          "footGap": 0.0,
           "speed": 0,
           "weights": {
-            "idle": 1.0,
+            "idle": 1,
             "walk": 0,
             "run": 0,
             "jump": 0
@@ -2250,11 +2310,11 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00273,
-          "footGap": 0.00273,
+          "footMinY": -4e-05,
+          "footGap": -4e-05,
           "speed": 0,
           "weights": {
-            "idle": 1,
+            "idle": 0.25,
             "walk": 0,
             "run": 0,
             "jump": 0
@@ -2266,11 +2326,11 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00311,
-          "footGap": 0.00311,
+          "footMinY": -0.00013,
+          "footGap": -0.00013,
           "speed": 0,
           "weights": {
-            "idle": 1,
+            "idle": 0.5,
             "walk": 0,
             "run": 0,
             "jump": 0
@@ -2282,11 +2342,11 @@
           "activeClip": "idle",
           "grounded": true,
           "rootY": 0,
-          "footMinY": 0.00342,
-          "footGap": 0.00342,
+          "footMinY": -0.00021,
+          "footGap": -0.00021,
           "speed": 0,
           "weights": {
-            "idle": 1,
+            "idle": 0.75,
             "walk": 0,
             "run": 0,
             "jump": 0
@@ -2447,10 +2507,10 @@
       760
     ],
     "samplesAfter1500ms": [
-      19,
+      18,
+      21,
       17,
-      20,
-      16
+      18
     ],
     "drawCalls": 3,
     "trianglesRendered": 15606,
@@ -2466,11 +2526,11 @@
     "screenshot": "SANAA-003/trial/evidence/page_phone_viewport.png"
   },
   "scope_check_final": {
-    "changedFiles": 42,
+    "changedFiles": 144,
     "outsideTrial": [],
     "ok": true
   },
   "failures": [],
   "passed": true,
-  "durationSeconds": 51.6
+  "durationSeconds": 51.3
 }

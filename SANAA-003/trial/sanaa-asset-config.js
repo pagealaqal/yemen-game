@@ -12,26 +12,27 @@
  */
 
 export const ASSET_CONFIG = Object.freeze({
-  // v4: v3 (torso lean fixed) with the run cycle rebuilt — heel recovery, knee
-  // drive, arm pump, straight back, level head (owner report on the run pose,
-  // 2026-12-30). Geometry, skins, materials and images are byte-identical to v2;
-  // only animation data differs.
-  glbPath: 'assets/sanaa-003-player-rigged-v4.glb',
+  // v5: all 16 animations of the owner-supplied `base-character` retargeted onto
+  // the SANAA-003 player skeleton (idle/walk/run/jump keep their lowercase names
+  // for the controller descriptor; the other 12 keep the source names).
+  // Geometry, skins, materials and images are byte-identical to v2/v4; only
+  // the animation data differs.
+  glbPath: 'assets/sanaa-003-player-rigged-v5.glb',
   glbSha256:
-    '65f8c9ddf0f33602d735671757ec3174d275b72b4b0edde721a9d03bb4f1f521',
-  glbBytes: 9282564,
+    '1b750abc5a41a841d7701d8f6e3153807d8cad4431ff872e105ea652e171d497',
+  glbBytes: 9967132,
   sourceHeightUnits: 0.998046875,
   targetHeightUnits: 1.75,
   scale: 896 / 511,
   yOffset: 0.875,
   yawOffset: Math.PI / 2,
   clipNames: Object.freeze(['idle', 'walk', 'run', 'jump']),
-  // Durations measured from the approved GLB's animation samplers.
+  // Durations measured from the approved GLB's animation samplers (v5).
   clipDurations: Object.freeze({
-    idle: 2.0,
-    walk: 1.0,
-    run: 0.7,
-    jump: 0.8
+    idle: 4.1666667,
+    walk: 1.25,
+    run: 0.875,
+    jump: 1.0416667
   }),
   // Blend times from SanaaCharacter.CHARACTER_DESCRIPTOR.animations[*].blendSeconds.
   blendSeconds: Object.freeze({
