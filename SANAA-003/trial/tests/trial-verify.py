@@ -555,6 +555,8 @@ async def main():
                 "missingClips": info["visual"]["missingClips"],
             },
             "render": stats0["render"],
+            "npcs": info.get("npcs"),
+            "materialProtection": info.get("materialProtection"),
         }
         if hash_info["sha256"] != EXPECTED_SHA or hash_info["bytes"] != EXPECTED_BYTES:
             failures.append("served GLB hash/size mismatch")
@@ -568,6 +570,11 @@ async def main():
             failures.append("missing clips: " + str(info["visual"]["missingClips"]))
         if logs:
             failures.append("console output on page: " + json.dumps(logs[:5]))
+        npc_info = info.get("npcs")
+        if not npc_info or npc_info.get("count") != 10 or not npc_info.get("visible"):
+            failures.append("NPC cast not loaded (expected 10 visible LOD0 files): " + str(npc_info))
+        if not info.get("materialProtection") or info["materialProtection"].get("clamped", 0) < 1:
+            failures.append("viewer metallic protection did not clamp any player material")
 
         # 4) bounds
         bb = info["bindBounds"]

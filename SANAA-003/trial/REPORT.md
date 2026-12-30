@@ -224,3 +224,18 @@ python3 -m http.server 8000 --bind 0.0.0.0
 - **صفحة التجربة:** `sanaa-asset-config.js` يشير إلى v8 بالبصمة والحجم ومدد `idle 2.0 / walk 1.0 / run 0.7 / jump 0.8`، و`clipAliases` كما في v7؛ `SANAA-003/dev/js/*` لم يُلمس. `tests/trial-verify.py` مُحدَّث لـv8: **passed = true، failures = []** (0 أخطاء console، 26 مقطعًا محمّلًا، idle→walk→run→jump→idle، الأزمنة 2.0/1.0/0.7/0.8ث، jump LoopOnce ويعود إلى idle، ملامسة القدم في الصفحة: idle/walk 0 مم، run 0..+60 مم (طيران)، jump عند التلامس ≤0.02 مم، البصمات على القرص وعبر HTTP = `980e7ee0…f7a1`/9,965,840، البوابة `outsideTrial = []`).
 - **أدلة المقاطع الـ26:** `evidence/anim26/overview26_a.jpg` و`overview26_b.jpg` + `evidence/anim26/sheets/` (26 شريحة) + `evidence/anim26/gifs/` (26 فيلمًا)، كلها من v8. مولّدات v8 في `assets/` (`rig8.py، authored8.py، clips.py، rig26.py، build8.py، skin8.py، verify8.py، verify8_metrics.json، gen_media8.py، gen_overview8.py`) مع تقرير كامل في `assets/REPORT-anim26-v8.md`.
 - لم يُلمس `main` ولا GitHub Pages ولا أي نشر عام، ولا `SANAA-003/dev/js/`.
+
+
+---
+
+## 11. المشهد المجمّع: شخصية v8 + نسخ NPC (LOD0 فقط) + حماية الخامات في العارض (2026-12-30)
+
+**النطاق (أمر التسريع #1157/#1161):** تسليم واحد مجمّع على فرع الاختبار: شخصية اللاعب المعتمدة v8 بحركاتها الـ26 + نسخ NPC المحسّنة (مرفق #1140) في المشهد التجريبي نفسه + حماية `metallicFactor` في العارض + حزمة تجربة S23 Ultra.
+
+- **`assets/npc/*-lod0.glb`**: ملفات LOD0 العشرة من `npc-lod0-quantized.zip` (#1140) كما نزلت بايتًا ببايت (بصماتها في `SHA256SUMS.txt`) — **LOD0 فقط** حسب #1161؛ لا LOD1/LOD2 في المشهد.
+- **`sanaa-npc-cast.js`**: يحمّل العشرة عبر GLTFLoader المحلي، يضعهم أمام نقطة بدء اللاعب (إحداثياتهم في `ASSET_CONFIG.npcCast`: x عبر، z أمامًا)، يشغّل حلقة `walk` لكل منهم بإزاحة زمنية مختلفة.
+- **`sanaa-trial-app.js`**: تحميل الـNPC بعد تحميل اللاعب وقبل رفع `ready` (شاشة التحميل تعرض «جارٍ تحميل الشخصيات… n/10»)؛ تحديث الـmixers داخل `stepSim`؛ صف HUD جديد `npcs`؛ زر لمس «نماذج» لإظهار/إخفاء NPC؛ معامل URL `npcs=0` لتعطيلهم؛ واجهة `window.__trial.setNpcs(v)` و`getStats().npcs` و`info.npcs`.
+- **حماية الخامات في العارض** (`applyMaterialProtection` + `scene.environment`): خريطة بيئة equirectارية تدرّجية + قصر metalness على ≤0.1 (تُصفَّر) مع `envMapIntensity 0.6` على خامات اللاعب وNPC — بدون تعديل أي GLB. على اللاعب قصَّت 2 خامات (ملفه metallicFactor = 1.0)؛ على NPC لم تقص شيئًا (خاماتها metallicFactor = 0 في نسخة #1140).
+- **جرد المشهد المقاس في الاختبار:** 10 NPC + اللاعب: مثلثات NPC = 499,423 (01–04: 81,583–85,809 لكل واحد؛ 05–10: 27,000 لكل واحد) و15,604 للاعب؛ 14 نداء رسم و51 نسيجًا في أول إطار (قصّ frustum مطبَّق).
+- **ملاحظات:** لا تصادم مع NPC (أرضية مسطحة فقط كما كان) فيمرّ اللاعب بينهم؛ NPC يمشون في المكان بلا مسارات؛ الطفل/الذيل لا يُدار.
+- **الاختبار:** `tests/trial-verify.py` مُحدَّث: يتحقق من `info.npcs.count == 10` وأن الحماية قصَّت خامة واحدة على الأقل، ويسجّل `npcs` و`materialProtection` في `metrics.json`؛ الأدلة أُعيد توليدها والمشهد فيها.

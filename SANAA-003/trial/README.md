@@ -23,9 +23,10 @@ GitHub Pages. المتحكم وواصفه ومحوّل الجسر تُحمَّل
 | الملف | الدور |
 | --- | --- |
 | `index.html` | صفحة التجربة (WebGL2، importmap محلي إلى `../../three.module.js`، أزرار لمس + HUD) |
-| `sanaa-asset-config.js` | ثوابت الأصل: المسار، البصمة، `scale = 896/511`، `yOffset = +0.875`، `yawOffset = +90°`، أسماء المقاطع ومددها وأزمنة الدمج |
+| `sanaa-asset-config.js` | ثوابت الأصل: المسار، البصمة، `scale = 896/511`، `yOffset = +0.875`، `yawOffset = +90°`، أسماء المقاطع ومددها وأزمنة الدمج، وقائمة `npcCast` (عشر شخصيات LOD0 ومواقعها) |
 | `sanaa-player-visual.js` | طبقة العرض بين المتحكم والـGLB: `AnimationMixer` + `crossFade` حسب `stepResult.animation`، `jump` بـ`LoopOnce`+`clampWhenFinished`، حارس ضد root motion، ودوال قياس (حدود/ملامسة القدم) |
-| `sanaa-trial-app.js` | المشهد والكاميرا المتتبعة والمدخلات والـHUD وحلقة العرض + واجهة `window.__trial` للاختبار الآلي |
+| `sanaa-trial-app.js` | المشهد والكاميرا المتتبعة والمدخلات والـHUD وحلقة العرض + واجهة `window.__trial` للاختبار الآلي (وفيه حماية الخامات: خريطة بيئة + قصر metalness) |
+| `sanaa-npc-cast.js` | عشر شخصيات NPC (ملفات LOD0 في `assets/npc/`) في المشهد: تحميل، وضعيات، حلقات `walk`، إظهار/إخفاء |
 | `loaders/GLTFLoader.js` | نسخة حرفية من `examples/jsm/loaders/GLTFLoader.js` في Three r160 |
 | `utils/BufferGeometryUtils.js` | نسخة حرفية من `examples/jsm/utils/BufferGeometryUtils.js` في Three r160 |
 | `tests/trial-verify.py` | الاختبار الآلي الفعلي (Headless Chrome عبر Playwright) وتوليد الأدلة و`evidence/metrics.json` |

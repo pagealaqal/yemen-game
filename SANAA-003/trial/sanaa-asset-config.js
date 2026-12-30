@@ -57,5 +57,22 @@ export const ASSET_CONFIG = Object.freeze({
   // Defaults for the trial scene; all optional overrides exist in the page URL.
   followDistance: 3.3,
   followHeight: 2.0,
-  followTargetHeight: 1.05
+  followTargetHeight: 1.05,
+
+  // Trial-only NPC cast: the ten optimised NPC LOD0 files (delivered in the
+  // npc-lod0-quantized bundle) placed ahead of the player spawn. LOD0 only.
+  // Positions: (x across, z forward in the player-facing -Z direction),
+  // yaw = facing (0 faces the camera), phase = animation time offset.
+  npcCast: Object.freeze([
+    { file: 'assets/npc/01-casual-man-lod0.glb', name: '01 Casual Man', x: -1.05, z: -5.6, yaw: 0.3, clip: 'walk', phase: 0.0 },
+    { file: 'assets/npc/02-businessman-lod0.glb', name: '02 Businessman', x: 1.05, z: -5.9, yaw: -0.25, clip: 'walk', phase: 0.35 },
+    { file: 'assets/npc/10-construction-worker-lod0.glb', name: '10 Construction Worker', x: -0.45, z: -7.2, yaw: 0.05, clip: 'walk', phase: 0.15 },
+    { file: 'assets/npc/03-chef-lod0.glb', name: '03 Chef', x: -1.5, z: -7.9, yaw: 0.15, clip: 'walk', phase: 0.6 },
+    { file: 'assets/npc/04-doctor-lod0.glb', name: '04 Doctor', x: 1.5, z: -8.3, yaw: -0.3, clip: 'walk', phase: 0.8 },
+    { file: 'assets/npc/05-teacher-lod0.glb', name: '05 Teacher', x: 0.15, z: -9.4, yaw: 0.1, clip: 'walk', phase: 0.45 },
+    { file: 'assets/npc/06-fisherman-lod0.glb', name: '06 Fisherman', x: -2.1, z: -10.6, yaw: 0.45, clip: 'walk', phase: 0.7 },
+    { file: 'assets/npc/07-hiker-lod0.glb', name: '07 Hiker', x: 2.2, z: -10.9, yaw: -0.45, clip: 'walk', phase: 0.25 },
+    { file: 'assets/npc/08-boxer-lod0.glb', name: '08 Boxer', x: -1.2, z: -12.4, yaw: 0.2, clip: 'walk', phase: 0.9 },
+    { file: 'assets/npc/09-beekeeper-lod0.glb', name: '09 Beekeeper', x: 1.2, z: -12.8, yaw: -0.2, clip: 'walk', phase: 0.55 }
+  ])
 });

@@ -22,9 +22,11 @@ import * as THREE from 'three';
 import { GLTFLoader } from './loaders/GLTFLoader.js';
 import { ASSET_CONFIG } from './sanaa-asset-config.js';
 import { createPlayerVisual } from './sanaa-player-visual.js';
+import { createNpcCast, applyMaterialProtection } from './sanaa-npc-cast.js';
 
 const params = new URLSearchParams(location.search);
 const SIM_MODE = params.get('sim') === '1';
+const USE_NPCS = params.get('npcs') !== '0';
 const DPR_CAP = (() => {
   const raw = Number(params.get('dpr'));
   return Number.isFinite(raw) && raw > 0 ? raw : 2;
@@ -43,7 +45,9 @@ const dom = {
   hudYaw: document.getElementById('hud-yaw'),
   hudClip: document.getElementById('hud-clip'),
   hudFps: document.getElementById('hud-fps'),
-  hudDraws: document.getElementById('hud-draws')
+  hudDraws: document.getElementById('hud-draws'),
+  hudNpc: document.getElementById('hud-npc'),
+  btnNpc: document.getElementById('btn-npc')
 };
 
 const state = {
@@ -59,6 +63,8 @@ const state = {
   lastResult: null,
   lastSpeed: 0,
   visual: null,
+  npcCast: null,
+  materialProtection: null,
   info: null,
   simMode: SIM_MODE,
   rafId: 0,
@@ -96,6 +102,31 @@ renderer.setSize(window.innerWidth, window.innerHeight, false);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x93a7ba);
 scene.fog = new THREE.Fog(0x93a7ba, 20, 55);
+
+// Viewer-side material protection (trial only): a simple equirect gradient
+// environment + a metalness clamp applied on load (applyMaterialProtection).
+// The GLB files are never modified on disk; the approved player GLB keeps
+// metallicFactor = 1.0, so every viewer that shows it needs this protection.
+function makeEnvironmentTexture() {
+  const w = 64;
+  const h = 32;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0.0, '#dce8f5');
+  g.addColorStop(0.45, '#e8eef5');
+  g.addColorStop(0.52, '#c2b494');
+  g.addColorStop(1.0, '#8a7a5c');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  const tex = new THREE.CanvasTexture(c);
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+scene.environment = makeEnvironmentTexture();
 
 const camera = new THREE.PerspectiveCamera(
   45,
@@ -308,6 +339,7 @@ function stepSim(dt) {
   state.lastSpeed = Math.sqrt(dx * dx + dz * dz) / dtUsed;
 
   state.visual.sync(result, state.facingYaw, dt);
+  if (state.npcCast) state.npcCast.update(dt);
   updateCamera(dt, result.position);
   state.simTime += dt;
 
@@ -342,6 +374,11 @@ function updateHud(result, dt) {
   dom.hudClip.textContent = stats ? String(stats.activeClip) : '-';
   dom.hudFps.textContent = String(state.fps);
   dom.hudDraws.textContent = String(renderer.info.render.calls);
+  if (dom.hudNpc) {
+    dom.hudNpc.textContent = state.npcCast
+      ? (state.npcCast.isVisible() ? String(state.npcCast.getStats().count) : 'off')
+      : '-';
+  }
 }
 
 // ---- loading ------------------------------------------------------------------
@@ -360,7 +397,7 @@ function fail(message) {
   console.error('[trial] ' + message);
 }
 
-function onLoaded(gltf) {
+async function onLoaded(gltf) {
   try {
     const visual = createPlayerVisual({
       THREE,
@@ -414,6 +451,26 @@ function onLoaded(gltf) {
         gravity: 24
       }
     };
+    // Viewer-side metallic protection for the player materials.
+    state.materialProtection = applyMaterialProtection(THREE, visual.root, 0.6);
+
+    // Trial-only NPC cast (LOD0 only, used exactly as delivered).
+    if (USE_NPCS && Array.isArray(ASSET_CONFIG.npcCast) && ASSET_CONFIG.npcCast.length) {
+      showOverlay('جارٍ تحميل الشخصيات… 0/' + ASSET_CONFIG.npcCast.length);
+      state.npcCast = await createNpcCast({
+        THREE,
+        loader,
+        entries: ASSET_CONFIG.npcCast,
+        onProgress: (done, total) => {
+          dom.overlayText.textContent = 'جارٍ تحميل الشخصيات… ' + done + '/' + total;
+        }
+      });
+      scene.add(state.npcCast.root);
+      state.info.npcs = state.npcCast.getStats();
+      state.info.materialProtection = state.materialProtection;
+      if (dom.btnNpc) dom.btnNpc.classList.add('active');
+    }
+
     state.ready = true;
     window.__trial.ready = true;
     window.__trial.info = state.info;
@@ -541,6 +598,17 @@ for (const button of document.querySelectorAll('[data-input]')) {
   button.addEventListener('contextmenu', (event) => event.preventDefault());
 }
 
+if (dom.btnNpc) {
+  dom.btnNpc.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    if (!state.npcCast) return;
+    const visible = state.npcCast.setVisible(!state.npcCast.isVisible());
+    dom.btnNpc.classList.toggle('active', visible);
+    if (state.ready) renderer.render(scene, camera);
+  });
+  dom.btnNpc.addEventListener('contextmenu', (event) => event.preventDefault());
+}
+
 // ---- main loop ------------------------------------------------------------------
 function startLoop() {
   if (state.rafId) return;
@@ -660,9 +728,17 @@ window.__trial = {
   getClipState() {
     return state.visual ? state.visual.getClipState() : null;
   },
+  setNpcs(visible) {
+    if (!state.npcCast) return null;
+    const v = state.npcCast.setVisible(visible);
+    if (dom.btnNpc) dom.btnNpc.classList.toggle('active', v);
+    if (state.ready) renderer.render(scene, camera);
+    return { visible: v };
+  },
   getStats() {
     return {
       visual: state.visual ? state.visual.getStats() : null,
+      npcs: state.npcCast ? state.npcCast.getStats() : null,
       info: state.info,
       render: {
         calls: renderer.info.render.calls,

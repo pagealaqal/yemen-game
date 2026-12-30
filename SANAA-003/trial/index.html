@@ -115,6 +115,7 @@
     height: 64px;
     font-size: 16px;
   }
+  #actions .btn.small { height: 40px; font-size: 12px; }
   #btn-run.active { background: rgba(120, 220, 150, 0.92); color: #10231a; }
   #btn-jump { background: rgba(255, 207, 92, 0.92); color: #1b1f26; }
   #hint {
@@ -160,6 +161,7 @@
   <div class="row"><span class="k">clip</span><span class="v" id="hud-clip">-</span></div>
   <div class="row"><span class="k">fps</span><span class="v" id="hud-fps">0</span></div>
   <div class="row"><span class="k">draws</span><span class="v" id="hud-draws">0</span></div>
+  <div class="row"><span class="k">npcs</span><span class="v" id="hud-npc">-</span></div>
 </div>
 
 <div id="touch">
@@ -175,6 +177,7 @@
     <span></span>
   </div>
   <div id="actions">
+    <button class="btn small" type="button" id="btn-npc" aria-label="إظهار/إخفاء الشخصيات"><small>نماذج</small></button>
     <button class="btn" type="button" id="btn-run" data-input="run" aria-label="جري"><small>جري</small></button>
     <button class="btn" type="button" id="btn-jump" data-input="jump" aria-label="قفز"><small>قفز</small></button>
   </div>
