@@ -1,0 +1,6 @@
+121890b604d54ae905a6198f4020f5c3a379566b21b73e91d8d4174fafc63d77  dev/js/sanaa-character.js
+956dfcc8b3e195d82c8398a4970c2353d0ad31d66be141ef4af2e91ad5ad1999  dev/js/sanaa-player-controller.js
+f5078e1dba92434f3ed4f4f7161ca49d6ce702aab58f5a03cc47565bd487ec0a  dev/js/sanaa-bridge-adapter.js
+0ea72e6e558787ce5847acff9bb706b65819d62e2e30284fed91afcc3dc3e474  tests/sanaa-003-player-test.mjs
+3aa1fb4248f3bb25c0533778460d2147ba6751c7b3306b8c348fed949c523039  docs/SANAA-003-CHARACTER-CONTRACT.md
+49329d3b0400b718ee1e70c0f0c61fda94466e73bcd537d2c6e1becad657f56c  DELIVERY-METADATA.md
