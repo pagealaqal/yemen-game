@@ -4,9 +4,9 @@
  * SANAA-003 player character descriptor and animation state machine.
  *
  * Isolated and deterministic: pure data plus pure transition functions.
- * No rendering, no page integration, no I/O. The visual descriptors below
- * are a starting brief for the later visual review gate; they do not fix
- * the final look of the character.
+ * No rendering, no page integration, no I/O. The realistic direction of
+ * preview #895 is approved (owner selected model 1 in Pachat #906); the
+ * actual in-game model, scene proportions and S23 Ultra check are pending.
  */
 
 (function (root, factory) {
@@ -44,7 +44,7 @@
     id: 'sanaa-player-character',
     version: '0.1.0',
     style: 'realistic',
-    visualStatus: 'descriptor-only-pending-visual-review',
+    visualStatus: 'direction-approved-in-game-model-pending',
     proportions: {
       heightUnits: 1.75,
       headToBodyRatio: 0.14,

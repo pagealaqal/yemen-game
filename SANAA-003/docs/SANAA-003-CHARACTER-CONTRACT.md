@@ -6,9 +6,10 @@ start announced in #864.
 
 This batch delivers isolated, deterministic, Node-testable modules only.
 It does **not** integrate anything into the game pages, does **not**
-touch the city model or engine libraries, and does **not** fix the final
-visual look of the character. That decision belongs to the later visual
-review gate.
+touch the city model or engine libraries. The realistic visual
+direction of preview #895 is approved (owner selected model 1 in
+Pachat #906); the actual in-game model, its proportions in the scene,
+and the S23 Ultra device check remain pending.
 
 ## Files
 
@@ -39,9 +40,11 @@ character in a realistic direction (owner selected model 1, the realistic look, 
 - proportions (height, capsule radius/height) and material hints
   (roughness/metalness) for a future model builder or renderer.
 
-`visualStatus` is `descriptor-only-pending-visual-review`: nothing here
-fixes the final look. Colors, proportions and silhouettes are a brief
-for the visual review gate, not an approved design.
+`visualStatus` is `direction-approved-in-game-model-pending`: the
+realistic direction of preview #895 is approved (Pachat #906), while
+the actual in-game model, its proportions in the scene, and the
+S23 Ultra device check remain pending. This descriptor is data for a
+future model builder, not an in-game model.
 
 Animation states are `idle`, `walk`, `run`, `jump`, each with loop,
 duration, blend time, speed range and `rootMotion: false` (the

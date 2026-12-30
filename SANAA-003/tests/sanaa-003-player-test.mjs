@@ -83,7 +83,7 @@ test('character descriptor carries Yemeni wardrobe as data', () => {
   assert.equal(character.CHARACTER_DESCRIPTOR.style, 'realistic');
   assert.equal(
     character.CHARACTER_DESCRIPTOR.visualStatus,
-    'descriptor-only-pending-visual-review'
+    'direction-approved-in-game-model-pending'
   );
   assert.ok(Object.isFrozen(character.CHARACTER_DESCRIPTOR));
 });
