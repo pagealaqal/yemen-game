@@ -85,6 +85,8 @@ STATS_JS = """
       lazyLoad: n.lazyLoad === true,
       loadedLevels: n.loadedLevels === undefined ? null : n.loadedLevels,
       pendingLoads: n.pendingLoads === undefined ? null : n.pendingLoads,
+      failedLevels: n.failedLevels === undefined ? null : n.failedLevels,
+      retryPolicy: n.retryPolicy || null,
       failures: n.failures || [],
       trianglesAll: n.trianglesAll, visibleTriangles: n.visibleTriangles,
       metalnessClamped: n.metalnessClamped,
@@ -233,6 +235,69 @@ async def measure(browser, base_url, query="", far_tests=False):
     return out
 
 
+async def retry_test(browser, base_url):
+    """Fault-injection: a failing LOD request must be bounded (<=3 attempts
+    with backoff), leave the NPC on its current LOD, and recover on the next
+    attempt when the file becomes reachable again."""
+    import math
+
+    LAT = 3.6
+
+    def pose_for(D):
+        dz = math.sqrt(D * D - LAT * LAT)
+        return (-0.95 + LAT, -4.0 + dz - 3.3)
+
+    px, pz = pose_for(8.05)
+    out = {}
+
+    async def one(abort_first_n):
+        state = {"requests": 0, "abort_remaining": abort_first_n}
+        page = await browser.new_page(viewport={"width": 480, "height": 320})
+
+        async def handler(route):
+            state["requests"] += 1
+            if state["abort_remaining"] != 0:
+                if state["abort_remaining"] > 0:
+                    state["abort_remaining"] -= 1
+                await route.abort()
+            else:
+                await route.continue_()
+
+        await page.route("**/01-casual-man-lod1.glb", handler)
+        await page.goto(base_url, wait_until="load")
+        await page.wait_for_function("window.__trial && window.__trial.ready === true", timeout=180000)
+        await page.evaluate("([px, pz]) => window.__trial.resetPose(px, pz)", [px, pz])
+        t0 = time.time()
+        snaps = []
+        for i in range(70):  # ~7 s of real time, stepped every 100 ms
+            await page.evaluate("window.__trial.step(1/60)")
+            await asyncio.sleep(0.1)
+            if i % 10 == 0:
+                st = await page.evaluate(STATS_JS)
+                p0 = st["npcs"]["perNpc"][0]
+                snaps.append({"t": round(time.time() - t0, 1), "req": state["requests"],
+                              "lod": p0["lod"], "attempts": p0.get("attempts"),
+                              "failed": p0.get("failed")})
+        st = await page.evaluate(STATS_JS)
+        out["abortFirstN=%d" % abort_first_n] = {
+            "requests": state["requests"],
+            "seconds": round(time.time() - t0, 1),
+            "npcs": {
+                "perNpc0": st["npcs"]["perNpc"][0],
+                "failures": st["npcs"]["failures"],
+                "failedLevels": st["npcs"].get("failedLevels"),
+                "retryPolicy": st["npcs"].get("retryPolicy"),
+                "loadedLevels": st["npcs"]["loadedLevels"],
+            },
+            "snaps": snaps,
+        }
+        await page.close()
+
+    await one(-1)  # fail every request
+    await one(1)   # fail the first attempt, then let it through
+    return out
+
+
 async def main():
     started = time.time()
     EVID.mkdir(parents=True, exist_ok=True)
@@ -258,11 +323,13 @@ async def main():
         browser = await p.chromium.launch(executable_path=CHROME, headless=True, args=CHROME_ARGS)
         lazy = await measure(browser, base, "", far_tests=True)
         eager = await measure(browser, base, "&npclazy=0", far_tests=False)
+        retry = await retry_test(browser, base)
         await browser.close()
     server.shutdown()
 
     results["lazy"] = lazy
     results["eager"] = eager
+    results["retry"] = retry
 
     ln = lazy["statsAfterStep"]["npcs"]
     en = eager["statsAfterStep"]["npcs"]
@@ -330,6 +397,22 @@ async def main():
             % (a.get("l0"), a.get("l1"))
         )
 
+    # 4b) bounded retry + backoff + recovery (fault injection)
+    ra = retry.get("abortFirstN=-1") or {}
+    rb = retry.get("abortFirstN=1") or {}
+    if ra.get("requests") != 3:
+        failures.append("permanent LOD failure: %r requests, expected 3 (bounded with backoff)" % ra.get("requests"))
+    if (ra.get("npcs", {}).get("perNpc0", {}) or {}).get("lod") != 0:
+        failures.append("permanent LOD failure: NPC left its current LOD: %r" % ra.get("npcs"))
+    if (ra.get("npcs", {}) or {}).get("failedLevels") != 1:
+        failures.append("permanent LOD failure: failedLevels = %r, expected 1" % ra.get("npcs", {}).get("failedLevels"))
+    if len(ra.get("npcs", {}).get("failures", [])) != 3:
+        failures.append("permanent LOD failure: failures list = %d, expected 3" % len(ra.get("npcs", {}).get("failures", [])))
+    if rb.get("requests") != 2 or (rb.get("npcs", {}).get("perNpc0", {}) or {}).get("lod") != 1:
+        failures.append("transient LOD failure did not recover: %r" % rb)
+    if (rb.get("npcs", {}) or {}).get("failedLevels") != 0:
+        failures.append("transient recovery: failedLevels = %r, expected 0" % rb.get("npcs", {}).get("failedLevels"))
+
     # 5) console
     if lazy["consoleErrors"]:
         failures.append("lazy console errors: " + json.dumps(lazy["consoleErrors"][:5]))
@@ -349,6 +432,11 @@ async def main():
         "far": {"allLod2": far.get("allLod2"), "filesFetched": far.get("filesFetched"),
                  "seconds": far.get("seconds"), "loadedLevels": (far.get("stats") or {}).get("npcs", {}).get("loadedLevels")},
         "phaseSwitch": ph,
+        "retry": {k: {"requests": v["requests"], "lod": v["npcs"]["perNpc0"]["lod"],
+                        "attempts": v["npcs"]["perNpc0"].get("attempts"),
+                        "failed": v["npcs"]["perNpc0"].get("failed"),
+                        "failures": len(v["npcs"]["failures"])}
+                  for k, v in retry.items()},
         "durationSeconds": results["durationSeconds"],
     }, ensure_ascii=False, indent=1))
 

@@ -1,0 +1,223 @@
+{
+  "shots": [
+    {
+      "tag": "first_frame_lazy",
+      "image": "first_frame_lazy_2560x1440.png",
+      "loadedLevels": 10,
+      "lazyLoad": true,
+      "textures": 51,
+      "geometries": 20,
+      "calls": 13,
+      "visibleTriangles": 360749
+    },
+    {
+      "tag": "first_frame_eager",
+      "image": "first_frame_eager_2560x1440.png",
+      "loadedLevels": null,
+      "lazyLoad": null,
+      "textures": 79,
+      "geometries": 27,
+      "calls": 13,
+      "visibleTriangles": 360749
+    },
+    {
+      "pair": "near",
+      "side": "before",
+      "distance": 7.9,
+      "image": "pair_near_before_7.9m.png",
+      "npc01": {
+        "name": "01 Casual Man",
+        "distance": 7.9,
+        "lod": 0,
+        "triangles": 85488,
+        "file": "assets/npc/01-casual-man-lod0.glb",
+        "attempts": 1,
+        "failed": false
+      },
+      "loadedLevels": 11,
+      "pendingLoads": 0,
+      "failures": 0,
+      "switchInfo": {
+        "step": 1,
+        "l0": 0.033334333333333334,
+        "l1": null,
+        "l2": null
+      }
+    },
+    {
+      "pair": "near",
+      "side": "after",
+      "distance": 8.1,
+      "image": "pair_near_after_8.1m.png",
+      "npc01": {
+        "name": "01 Casual Man",
+        "distance": 8.1,
+        "lod": 1,
+        "triangles": 61063,
+        "file": "assets/npc/01-casual-man-lod1.glb",
+        "attempts": 1,
+        "failed": false
+      },
+      "loadedLevels": 12,
+      "pendingLoads": 0,
+      "failures": 0,
+      "switchInfo": {
+        "step": 1,
+        "l0": 0.050002000000000005,
+        "l1": 0.06666866666666667,
+        "l2": null
+      }
+    },
+    {
+      "pair": "far",
+      "side": "before",
+      "distance": 24.9,
+      "image": "pair_far_before_24.9m.png",
+      "npc01": {
+        "name": "01 Casual Man",
+        "distance": 24.9,
+        "lod": 1,
+        "triangles": 61063,
+        "file": "assets/npc/01-casual-man-lod1.glb",
+        "attempts": 1,
+        "failed": false
+      },
+      "loadedLevels": 21,
+      "pendingLoads": 0,
+      "failures": 0,
+      "switchInfo": {
+        "step": 11,
+        "l0": 0.050002000000000005,
+        "l1": 0.26666966666666664,
+        "l2": null
+      }
+    },
+    {
+      "pair": "far",
+      "side": "after",
+      "distance": 25.1,
+      "image": "pair_far_after_25.1m.png",
+      "npc01": {
+        "name": "01 Casual Man",
+        "distance": 25.1,
+        "lod": 2,
+        "triangles": 61063,
+        "file": "assets/npc/01-casual-man-lod2.glb",
+        "attempts": 1,
+        "failed": false
+      },
+      "loadedLevels": 23,
+      "pendingLoads": 0,
+      "failures": 0,
+      "switchInfo": {
+        "step": 6,
+        "l0": 0.050002000000000005,
+        "l1": 0.3666706666666666,
+        "l2": 0.38333733333333325
+      }
+    }
+  ],
+  "pairs": {
+    "near": {
+      "before": {
+        "pair": "near",
+        "side": "before",
+        "distance": 7.9,
+        "image": "pair_near_before_7.9m.png",
+        "npc01": {
+          "name": "01 Casual Man",
+          "distance": 7.9,
+          "lod": 0,
+          "triangles": 85488,
+          "file": "assets/npc/01-casual-man-lod0.glb",
+          "attempts": 1,
+          "failed": false
+        },
+        "loadedLevels": 11,
+        "pendingLoads": 0,
+        "failures": 0,
+        "switchInfo": {
+          "step": 1,
+          "l0": 0.033334333333333334,
+          "l1": null,
+          "l2": null
+        }
+      },
+      "after": {
+        "pair": "near",
+        "side": "after",
+        "distance": 8.1,
+        "image": "pair_near_after_8.1m.png",
+        "npc01": {
+          "name": "01 Casual Man",
+          "distance": 8.1,
+          "lod": 1,
+          "triangles": 61063,
+          "file": "assets/npc/01-casual-man-lod1.glb",
+          "attempts": 1,
+          "failed": false
+        },
+        "loadedLevels": 12,
+        "pendingLoads": 0,
+        "failures": 0,
+        "switchInfo": {
+          "step": 1,
+          "l0": 0.050002000000000005,
+          "l1": 0.06666866666666667,
+          "l2": null
+        }
+      }
+    },
+    "far": {
+      "before": {
+        "pair": "far",
+        "side": "before",
+        "distance": 24.9,
+        "image": "pair_far_before_24.9m.png",
+        "npc01": {
+          "name": "01 Casual Man",
+          "distance": 24.9,
+          "lod": 1,
+          "triangles": 61063,
+          "file": "assets/npc/01-casual-man-lod1.glb",
+          "attempts": 1,
+          "failed": false
+        },
+        "loadedLevels": 21,
+        "pendingLoads": 0,
+        "failures": 0,
+        "switchInfo": {
+          "step": 11,
+          "l0": 0.050002000000000005,
+          "l1": 0.26666966666666664,
+          "l2": null
+        }
+      },
+      "after": {
+        "pair": "far",
+        "side": "after",
+        "distance": 25.1,
+        "image": "pair_far_after_25.1m.png",
+        "npc01": {
+          "name": "01 Casual Man",
+          "distance": 25.1,
+          "lod": 2,
+          "triangles": 61063,
+          "file": "assets/npc/01-casual-man-lod2.glb",
+          "attempts": 1,
+          "failed": false
+        },
+        "loadedLevels": 23,
+        "pendingLoads": 0,
+        "failures": 0,
+        "switchInfo": {
+          "step": 6,
+          "l0": 0.050002000000000005,
+          "l1": 0.3666706666666666,
+          "l2": 0.38333733333333325
+        }
+      }
+    }
+  },
+  "consoleErrors": []
+}

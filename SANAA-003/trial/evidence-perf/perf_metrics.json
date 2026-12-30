@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-30T23:33:41+00:00",
+  "generated_at_utc": "2026-12-30T23:47:17+00:00",
   "branch": "sanaa-003-trial-perf-opencode",
-  "baseHead": "c46fe7731770f10c798dedb3fa5d45e3031e768b",
+  "baseHead": "0b4e7fd31ee7b0e00320a455e2dac2ced72c51cc",
   "viewport": [
     640,
     360
   ],
-  "lazyModuleSha256": "996540bec95fcfc6fe5f473814a69f70b2863ad9e492b2af641e1d7a55fe18aa",
+  "lazyModuleSha256": "526d13bc86af7674334b89fe0ade7210b47ea73e98bde18f2ed341add05d161f",
   "eagerModuleSha256": "f7e4ba09c677051da9e442df9aee039f4804a05c6587833da0f6095cce701c9a",
   "filesOnDisk": {
     "allNpcFiles": 30,
@@ -15,7 +15,7 @@
   "lazy": {
     "query": "",
     "console": [],
-    "readySeconds": 2.41,
+    "readySeconds": 2.34,
     "spawn": {
       "files": [
         "assets/npc/01-casual-man-lod0.glb",
@@ -47,6 +47,12 @@
         "lazyLoad": true,
         "loadedLevels": 10,
         "pendingLoads": 0,
+        "failedLevels": 0,
+        "retryPolicy": {
+          "maxAttempts": 3,
+          "baseMs": 1000,
+          "maxMs": 4000
+        },
         "failures": [],
         "trianglesAll": 360749,
         "visibleTriangles": 360749,
@@ -57,70 +63,90 @@
             "distance": 7.36,
             "lod": 0,
             "triangles": 85488,
-            "file": "assets/npc/01-casual-man-lod0.glb"
+            "file": "assets/npc/01-casual-man-lod0.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "02 Businessman",
             "distance": 7.66,
             "lod": 0,
             "triangles": 81583,
-            "file": "assets/npc/02-businessman-lod0.glb"
+            "file": "assets/npc/02-businessman-lod0.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "10 Construction Worker",
             "distance": 7.85,
             "lod": 0,
             "triangles": 27000,
-            "file": "assets/npc/10-construction-worker-lod0.glb"
+            "file": "assets/npc/10-construction-worker-lod0.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "03 Chef",
             "distance": 9.63,
             "lod": 1,
             "triangles": 61291,
-            "file": "assets/npc/03-chef-lod1.glb"
+            "file": "assets/npc/03-chef-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "04 Doctor",
             "distance": 10.02,
             "lod": 1,
             "triangles": 60389,
-            "file": "assets/npc/04-doctor-lod1.glb"
+            "file": "assets/npc/04-doctor-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "05 Teacher",
             "distance": 10.9,
             "lod": 1,
             "triangles": 8998,
-            "file": "assets/npc/05-teacher-lod1.glb"
+            "file": "assets/npc/05-teacher-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "06 Fisherman",
             "distance": 12.28,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/06-fisherman-lod1.glb"
+            "file": "assets/npc/06-fisherman-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "07 Hiker",
             "distance": 12.59,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/07-hiker-lod1.glb"
+            "file": "assets/npc/07-hiker-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "08 Boxer",
             "distance": 13.95,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/08-boxer-lod1.glb"
+            "file": "assets/npc/08-boxer-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "09 Beekeeper",
             "distance": 14.35,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/09-beekeeper-lod1.glb"
+            "file": "assets/npc/09-beekeeper-lod1.glb",
+            "attempts": 1,
+            "failed": false
           }
         ]
       },
@@ -148,6 +174,12 @@
         "lazyLoad": true,
         "loadedLevels": 10,
         "pendingLoads": 0,
+        "failedLevels": 0,
+        "retryPolicy": {
+          "maxAttempts": 3,
+          "baseMs": 1000,
+          "maxMs": 4000
+        },
         "failures": [],
         "trianglesAll": 360749,
         "visibleTriangles": 360749,
@@ -158,70 +190,90 @@
             "distance": 7.36,
             "lod": 0,
             "triangles": 85488,
-            "file": "assets/npc/01-casual-man-lod0.glb"
+            "file": "assets/npc/01-casual-man-lod0.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "02 Businessman",
             "distance": 7.66,
             "lod": 0,
             "triangles": 81583,
-            "file": "assets/npc/02-businessman-lod0.glb"
+            "file": "assets/npc/02-businessman-lod0.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "10 Construction Worker",
             "distance": 7.85,
             "lod": 0,
             "triangles": 27000,
-            "file": "assets/npc/10-construction-worker-lod0.glb"
+            "file": "assets/npc/10-construction-worker-lod0.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "03 Chef",
             "distance": 9.63,
             "lod": 1,
             "triangles": 61291,
-            "file": "assets/npc/03-chef-lod1.glb"
+            "file": "assets/npc/03-chef-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "04 Doctor",
             "distance": 10.02,
             "lod": 1,
             "triangles": 60389,
-            "file": "assets/npc/04-doctor-lod1.glb"
+            "file": "assets/npc/04-doctor-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "05 Teacher",
             "distance": 10.9,
             "lod": 1,
             "triangles": 8998,
-            "file": "assets/npc/05-teacher-lod1.glb"
+            "file": "assets/npc/05-teacher-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "06 Fisherman",
             "distance": 12.28,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/06-fisherman-lod1.glb"
+            "file": "assets/npc/06-fisherman-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "07 Hiker",
             "distance": 12.59,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/07-hiker-lod1.glb"
+            "file": "assets/npc/07-hiker-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "08 Boxer",
             "distance": 13.95,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/08-boxer-lod1.glb"
+            "file": "assets/npc/08-boxer-lod1.glb",
+            "attempts": 1,
+            "failed": false
           },
           {
             "name": "09 Beekeeper",
             "distance": 14.35,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/09-beekeeper-lod1.glb"
+            "file": "assets/npc/09-beekeeper-lod1.glb",
+            "attempts": 1,
+            "failed": false
           }
         ]
       },
@@ -235,7 +287,7 @@
       }
     },
     "far": {
-      "seconds": 1.38,
+      "seconds": 0.3,
       "stats": {
         "ready": true,
         "error": null,
@@ -251,6 +303,12 @@
           "lazyLoad": true,
           "loadedLevels": 20,
           "pendingLoads": 0,
+          "failedLevels": 0,
+          "retryPolicy": {
+            "maxAttempts": 3,
+            "baseMs": 1000,
+            "maxMs": 4000
+          },
           "failures": [],
           "trianglesAll": 639074,
           "visibleTriangles": 278325,
@@ -261,80 +319,100 @@
               "distance": 25.32,
               "lod": 2,
               "triangles": 61063,
-              "file": "assets/npc/01-casual-man-lod2.glb"
+              "file": "assets/npc/01-casual-man-lod2.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "02 Businessman",
               "distance": 25.62,
               "lod": 2,
               "triangles": 58272,
-              "file": "assets/npc/02-businessman-lod2.glb"
+              "file": "assets/npc/02-businessman-lod2.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "10 Construction Worker",
               "distance": 25.85,
               "lod": 2,
               "triangles": 10672,
-              "file": "assets/npc/10-construction-worker-lod2.glb"
+              "file": "assets/npc/10-construction-worker-lod2.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "03 Chef",
               "distance": 27.54,
               "lod": 2,
               "triangles": 61291,
-              "file": "assets/npc/03-chef-lod2.glb"
+              "file": "assets/npc/03-chef-lod2.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "04 Doctor",
               "distance": 27.94,
               "lod": 2,
               "triangles": 60389,
-              "file": "assets/npc/04-doctor-lod2.glb"
+              "file": "assets/npc/04-doctor-lod2.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "05 Teacher",
               "distance": 28.9,
               "lod": 2,
               "triangles": 3234,
-              "file": "assets/npc/05-teacher-lod2.glb"
+              "file": "assets/npc/05-teacher-lod2.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "06 Fisherman",
               "distance": 30.17,
               "lod": 2,
               "triangles": 6874,
-              "file": "assets/npc/06-fisherman-lod2.glb"
+              "file": "assets/npc/06-fisherman-lod2.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "07 Hiker",
               "distance": 30.48,
               "lod": 2,
               "triangles": 7502,
-              "file": "assets/npc/07-hiker-lod2.glb"
+              "file": "assets/npc/07-hiker-lod2.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "08 Boxer",
               "distance": 31.92,
               "lod": 2,
               "triangles": 2404,
-              "file": "assets/npc/08-boxer-lod2.glb"
+              "file": "assets/npc/08-boxer-lod2.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "09 Beekeeper",
               "distance": 32.32,
               "lod": 2,
               "triangles": 6624,
-              "file": "assets/npc/09-beekeeper-lod2.glb"
+              "file": "assets/npc/09-beekeeper-lod2.glb",
+              "attempts": 1,
+              "failed": false
             }
           ]
         },
         "render": {
           "calls": 13,
-          "triangles": 302903,
+          "triangles": 376355,
           "points": 0,
           "lines": 0,
-          "geometries": 28,
-          "textures": 83
+          "geometries": 20,
+          "textures": 51
         }
       },
       "filesFetched": 20,
@@ -357,6 +435,12 @@
           "lazyLoad": true,
           "loadedLevels": 20,
           "pendingLoads": 0,
+          "failedLevels": 0,
+          "retryPolicy": {
+            "maxAttempts": 3,
+            "baseMs": 1000,
+            "maxMs": 4000
+          },
           "failures": [],
           "trianglesAll": 639074,
           "visibleTriangles": 360749,
@@ -367,70 +451,90 @@
               "distance": 7.36,
               "lod": 0,
               "triangles": 85488,
-              "file": "assets/npc/01-casual-man-lod0.glb"
+              "file": "assets/npc/01-casual-man-lod0.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "02 Businessman",
               "distance": 7.66,
               "lod": 0,
               "triangles": 81583,
-              "file": "assets/npc/02-businessman-lod0.glb"
+              "file": "assets/npc/02-businessman-lod0.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "10 Construction Worker",
               "distance": 7.85,
               "lod": 0,
               "triangles": 27000,
-              "file": "assets/npc/10-construction-worker-lod0.glb"
+              "file": "assets/npc/10-construction-worker-lod0.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "03 Chef",
               "distance": 9.63,
               "lod": 1,
               "triangles": 61291,
-              "file": "assets/npc/03-chef-lod1.glb"
+              "file": "assets/npc/03-chef-lod1.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "04 Doctor",
               "distance": 10.02,
               "lod": 1,
               "triangles": 60389,
-              "file": "assets/npc/04-doctor-lod1.glb"
+              "file": "assets/npc/04-doctor-lod1.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "05 Teacher",
               "distance": 10.9,
               "lod": 1,
               "triangles": 8998,
-              "file": "assets/npc/05-teacher-lod1.glb"
+              "file": "assets/npc/05-teacher-lod1.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "06 Fisherman",
               "distance": 12.28,
               "lod": 1,
               "triangles": 9000,
-              "file": "assets/npc/06-fisherman-lod1.glb"
+              "file": "assets/npc/06-fisherman-lod1.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "07 Hiker",
               "distance": 12.59,
               "lod": 1,
               "triangles": 9000,
-              "file": "assets/npc/07-hiker-lod1.glb"
+              "file": "assets/npc/07-hiker-lod1.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "08 Boxer",
               "distance": 13.95,
               "lod": 1,
               "triangles": 9000,
-              "file": "assets/npc/08-boxer-lod1.glb"
+              "file": "assets/npc/08-boxer-lod1.glb",
+              "attempts": 1,
+              "failed": false
             },
             {
               "name": "09 Beekeeper",
               "distance": 14.35,
               "lod": 1,
               "triangles": 9000,
-              "file": "assets/npc/09-beekeeper-lod1.glb"
+              "file": "assets/npc/09-beekeeper-lod1.glb",
+              "attempts": 1,
+              "failed": false
             }
           ]
         },
@@ -448,16 +552,16 @@
     "phaseSwitch": {
       "before": {
         "cur": 0,
-        "l0": 0.2333363333333333,
+        "l0": 0.21666966666666665,
         "l1": null
       },
       "after": {
         "cur": 1,
         "switchedAtStep": 1,
         "dist": 8.05,
-        "l0": 0.250004,
-        "l1": 0.26667066666666667,
-        "prevL0": 0.250004
+        "l0": 0.2333373333333333,
+        "l1": 0.250004,
+        "prevL0": 0.2333373333333333
       }
     },
     "consoleErrors": []
@@ -465,7 +569,7 @@
   "eager": {
     "query": "&npclazy=0",
     "console": [],
-    "readySeconds": 3.2,
+    "readySeconds": 3.25,
     "spawn": {
       "files": [
         "assets/npc/01-casual-man-lod0.glb",
@@ -517,6 +621,8 @@
         "lazyLoad": false,
         "loadedLevels": null,
         "pendingLoads": null,
+        "failedLevels": null,
+        "retryPolicy": null,
         "failures": [],
         "trianglesAll": 1074473,
         "visibleTriangles": 499423,
@@ -618,6 +724,8 @@
         "lazyLoad": false,
         "loadedLevels": null,
         "pendingLoads": null,
+        "failedLevels": null,
+        "retryPolicy": null,
         "failures": [],
         "trianglesAll": 1074473,
         "visibleTriangles": 360749,
@@ -706,6 +814,178 @@
     },
     "consoleErrors": []
   },
+  "retry": {
+    "abortFirstN=-1": {
+      "requests": 3,
+      "seconds": 7.4,
+      "npcs": {
+        "perNpc0": {
+          "name": "01 Casual Man",
+          "distance": 8.05,
+          "lod": 0,
+          "triangles": 85488,
+          "file": "assets/npc/01-casual-man-lod0.glb",
+          "attempts": 1,
+          "failed": false
+        },
+        "failures": [
+          {
+            "file": "assets/npc/01-casual-man-lod1.glb",
+            "attempt": 1,
+            "error": "Failed to fetch"
+          },
+          {
+            "file": "assets/npc/01-casual-man-lod1.glb",
+            "attempt": 2,
+            "error": "Failed to fetch"
+          },
+          {
+            "file": "assets/npc/01-casual-man-lod1.glb",
+            "attempt": 3,
+            "error": "Failed to fetch"
+          }
+        ],
+        "failedLevels": 1,
+        "retryPolicy": {
+          "maxAttempts": 3,
+          "baseMs": 1000,
+          "maxMs": 4000
+        },
+        "loadedLevels": 11
+      },
+      "snaps": [
+        {
+          "t": 0.1,
+          "req": 1,
+          "lod": 0,
+          "attempts": 1,
+          "failed": false
+        },
+        {
+          "t": 1.2,
+          "req": 2,
+          "lod": 0,
+          "attempts": 1,
+          "failed": false
+        },
+        {
+          "t": 2.3,
+          "req": 2,
+          "lod": 0,
+          "attempts": 1,
+          "failed": false
+        },
+        {
+          "t": 3.3,
+          "req": 3,
+          "lod": 0,
+          "attempts": 1,
+          "failed": false
+        },
+        {
+          "t": 4.4,
+          "req": 3,
+          "lod": 0,
+          "attempts": 1,
+          "failed": false
+        },
+        {
+          "t": 5.4,
+          "req": 3,
+          "lod": 0,
+          "attempts": 1,
+          "failed": false
+        },
+        {
+          "t": 6.5,
+          "req": 3,
+          "lod": 0,
+          "attempts": 1,
+          "failed": false
+        }
+      ]
+    },
+    "abortFirstN=1": {
+      "requests": 2,
+      "seconds": 7.5,
+      "npcs": {
+        "perNpc0": {
+          "name": "01 Casual Man",
+          "distance": 8.05,
+          "lod": 1,
+          "triangles": 61063,
+          "file": "assets/npc/01-casual-man-lod1.glb",
+          "attempts": 2,
+          "failed": false
+        },
+        "failures": [
+          {
+            "file": "assets/npc/01-casual-man-lod1.glb",
+            "attempt": 1,
+            "error": "Failed to fetch"
+          }
+        ],
+        "failedLevels": 0,
+        "retryPolicy": {
+          "maxAttempts": 3,
+          "baseMs": 1000,
+          "maxMs": 4000
+        },
+        "loadedLevels": 12
+      },
+      "snaps": [
+        {
+          "t": 0.1,
+          "req": 1,
+          "lod": 0,
+          "attempts": 1,
+          "failed": false
+        },
+        {
+          "t": 1.2,
+          "req": 2,
+          "lod": 1,
+          "attempts": 2,
+          "failed": false
+        },
+        {
+          "t": 2.3,
+          "req": 2,
+          "lod": 1,
+          "attempts": 2,
+          "failed": false
+        },
+        {
+          "t": 3.3,
+          "req": 2,
+          "lod": 1,
+          "attempts": 2,
+          "failed": false
+        },
+        {
+          "t": 4.4,
+          "req": 2,
+          "lod": 1,
+          "attempts": 2,
+          "failed": false
+        },
+        {
+          "t": 5.5,
+          "req": 2,
+          "lod": 1,
+          "attempts": 2,
+          "failed": false
+        },
+        {
+          "t": 6.5,
+          "req": 2,
+          "lod": 1,
+          "attempts": 2,
+          "failed": false
+        }
+      ]
+    }
+  },
   "comparison": {
     "spawnFiles": {
       "lazy": 10,
@@ -716,8 +996,8 @@
       "eager": 48218648
     },
     "readySeconds": {
-      "lazy": 2.41,
-      "eager": 3.2
+      "lazy": 2.34,
+      "eager": 3.25
     },
     "textures": {
       "lazy": 51,
@@ -764,5 +1044,5 @@
   },
   "failures": [],
   "passed": true,
-  "durationSeconds": 17.2
+  "durationSeconds": 44.0
 }

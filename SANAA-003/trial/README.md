@@ -41,7 +41,7 @@ GitHub Pages. المتحكم وواصفه ومحوّل الجسر تُحمَّل
 | `tests/trial-verify.py` | الاختبار الآلي الفعلي (Headless Chrome عبر Playwright) وتوليد الأدلة و`evidence/metrics.json` |
 | `tests/trial-perf-verify.py` | **اختبار فرع الأداء:** يقارن الوحدة الكسولة (افتراضي) مع المرجعية (`?npclazy=0`) من نفس الالتزام: الملفات المنزّلة عند البدء، الذاكرة، تبديل LOD2 عند الابتعاد، واتصال طور الحركة عند التبديل → `evidence-perf/perf_metrics.json` |
 | `evidence/` | GIFات الحركات الأربع، شرائح اللقطات، لقطات الأوضاع القصوى، إطارات متتابعة، `metrics.json`، لقطة شاشة الهاتف |
-| `evidence-perf/` | **أدلة فرع الأداء:** `perf_metrics.json`، `trial-verify-metrics.json` (الاختبار الكامل على الوحدة الكسولة)، `lazy_lod_ranges.json` ولقطات تحت 8م/8–25م/فوق 25م، `perf-probe-lazy-sample.json`، لقطات أول إطار ولقطة الابتعاد |
+| `evidence-perf/` | **أدلة فرع الأداء:** `perf_metrics.json`، `trial-verify-metrics.json` (الاختبار الكامل على الوحدة الكسولة)، `lazy_lod_ranges.json` ولقطات تحت 8م/8–25م/فوق 25م، `lod_crossing_pairs.json` + لوحة أزواج العبور 8م/25م، `first_frame_lazy_2560x1440.png`/`first_frame_eager_2560x1440.png`، `perf-probe-lazy-sample.json` |
 | `REPORT.md` | تقرير التسليم الكامل |
 | `SHA256SUMS.txt` | بصمات كل ملفات هذا المجلد |
 

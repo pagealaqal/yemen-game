@@ -39,6 +39,19 @@ export function applyMaterialProtection(THREE, root, intensity) {
 
 const LOD_COUNT = 3;
 
+// [OpenCode integration patch #2] Bounded retry with backoff for a failed
+// lazy LOD load. Without a cap, show()/update() kept requesting the failed
+// level on every frame (and on every promise settle), so one broken file
+// looped HTTP requests forever. Now: at most MAX_ATTEMPTS per level, with
+// 1 s, 2 s, 4 s backoff between them; after the last failure the level is
+// marked failed and the NPC simply stays on its current LOD (the failure is
+// recorded in getStats().npcs.failures).
+const RETRY_MAX_ATTEMPTS = 3;
+const RETRY_BASE_MS = 1000;
+const RETRY_MAX_MS = 4000;
+const nowMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+const retryBackoffMs = (attempts) => Math.min(RETRY_BASE_MS * Math.pow(2, Math.max(0, attempts - 1)), RETRY_MAX_MS);
+
 function loadOne(loader, url) {
   return new Promise((resolve, reject) => {
     loader.load(url, resolve, undefined, reject);
@@ -63,6 +76,7 @@ export async function createNpcCast({ THREE, loader, entries, onProgress, lodDis
     const lod = it.lods[level];
     if (lod.loaded || lod.loading) return lod.ready;
     lod.loading = true;
+    lod.attempts += 1;
     lod.ready = (async () => {
       try {
         const gltf = await loadOne(loader, lod.file);
@@ -106,7 +120,13 @@ export async function createNpcCast({ THREE, loader, entries, onProgress, lodDis
         lod.footLift = Number.isFinite(box.min.y) ? -box.min.y : 0;
         lod.loaded = true;
       } catch (error) {
-        failures.push({ file: lod.file, error: String((error && error.message) || error) });
+        failures.push({
+          file: lod.file,
+          attempt: lod.attempts,
+          error: String((error && error.message) || error)
+        });
+        lod.nextRetryAt = nowMs() + retryBackoffMs(lod.attempts);
+        if (lod.attempts >= RETRY_MAX_ATTEMPTS) lod.failed = true;
       } finally {
         lod.loading = false;
         pending -= 1;
@@ -138,6 +158,9 @@ export async function createNpcCast({ THREE, loader, entries, onProgress, lodDis
         footLift: 0,
         loaded: false,
         loading: false,
+        attempts: 0,
+        nextRetryAt: 0,
+        failed: false,
         ready: null
       });
     }
@@ -154,7 +177,8 @@ export async function createNpcCast({ THREE, loader, entries, onProgress, lodDis
       distance: Math.sqrt(dx * dx + dz * dz)
     });
     await loadLevel(items[items.length - 1], spawnLevel);
-    items[items.length - 1].lods[spawnLevel].object.visible = true;
+    const spawnLod = items[items.length - 1].lods[spawnLevel];
+    if (spawnLod.object) spawnLod.object.visible = true;
   }
 
   let lodOverride = null;
@@ -185,7 +209,10 @@ export async function createNpcCast({ THREE, loader, entries, onProgress, lodDis
       it.current = level;
       return true;
     }
-    if (!target.loading) loadLevel(it, level).then(() => show(it, level));
+    if (target.failed) return false;
+    if (!target.loading && nowMs() >= target.nextRetryAt) {
+      loadLevel(it, level).then(() => show(it, level));
+    }
     return false;
   }
 
@@ -224,10 +251,12 @@ export async function createNpcCast({ THREE, loader, entries, onProgress, lodDis
       let trianglesAll = 0;
       let verticesAll = 0;
       let loadedLevels = 0;
+      let failedLevels = 0;
       const perNpc = items.map((it) => {
         const lod = it.lods[it.current];
         visibleTriangles += lod.triangles;
         for (const l of it.lods) {
+          if (l.failed) failedLevels += 1;
           if (!l.loaded) continue;
           loadedLevels += 1;
           trianglesAll += l.triangles;
@@ -238,7 +267,9 @@ export async function createNpcCast({ THREE, loader, entries, onProgress, lodDis
           distance: Number(it.distance.toFixed(2)),
           lod: it.current,
           triangles: lod.triangles,
-          file: lod.file
+          file: lod.file,
+          attempts: lod.attempts,
+          failed: !!lod.failed
         };
       });
       return {
@@ -248,6 +279,12 @@ export async function createNpcCast({ THREE, loader, entries, onProgress, lodDis
         lodDistances: { near, far },
         lodOverride,
         lazyLoad: true,
+        failedLevels,
+        retryPolicy: {
+          maxAttempts: RETRY_MAX_ATTEMPTS,
+          baseMs: RETRY_BASE_MS,
+          maxMs: RETRY_MAX_MS
+        },
         loadedLevels,
         pendingLoads: pending,
         failures,
