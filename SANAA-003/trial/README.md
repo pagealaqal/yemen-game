@@ -1,5 +1,12 @@
 # SANAA-003 — ربط تجريبي للشخصية المهيكلة (فرع `sanaa-003-player-rig-trial-opencode`)
 
+> **فرع الأداء المعزول (`sanaa-003-trial-perf-opencode`):** هذه نسخة اختبارية منفصلة غرضها
+> تجربة **التحميل الكسول** لشخصيات NPC (وحدة `sanaa-npc-cast-lazy.js` من مراجعة Instinct،
+> مع تعديل اندماج واحد لمزامنة طور الحركة عند تبديل LOD). الحزمة المعتمدة للتجربة على فرع
+> `sanaa-003-player-rig-trial-opencode` عند `cd121f1` لم تُلمس. الافتراضي في هذه النسخة هو
+> الوحدة الكسولة، و`?npclazy=0` يعيد وحدة `sanaa-npc-cast.js` المرجعية للمقارنة من نفس الالتزام.
+> التفاصيل والأرقام في `REPORT-perf.md` و`evidence-perf/perf_metrics.json`.
+
 صفحة عرض وتحكم تجريبية واحدة للشخصية المعتمدة. الأصل الحالي في هذه التجربة هو
 `assets/sanaa-003-player-rigged-v8.glb`
 (SHA-256 `980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1`، 9,965,840 بايت):
@@ -27,10 +34,13 @@ GitHub Pages. المتحكم وواصفه ومحوّل الجسر تُحمَّل
 | `sanaa-player-visual.js` | طبقة العرض بين المتحكم والـGLB: `AnimationMixer` + `crossFade` حسب `stepResult.animation`، `jump` بـ`LoopOnce`+`clampWhenFinished`، حارس ضد root motion، ودوال قياس (حدود/ملامسة القدم) |
 | `sanaa-trial-app.js` | المشهد والكاميرا المتتبعة والمدخلات والـHUD وحلقة العرض + واجهة `window.__trial` للاختبار الآلي (وفيه حماية الخامات: خريطة بيئة + قصر metalness) |
 | `sanaa-npc-cast.js` | عشر شخصيات NPC بثلاث درجات لكل واحدة (ملفات pass 3 في `assets/npc/`): تحميل، وضعيات، حلقات `walk`، تبديل LOD بالمسافة (8م/25م)، إظهار/إخفاء |
+| `sanaa-npc-cast-lazy.js` | **نسخة فرع الأداء:** الوحدة نفسها بواجهة `createNpcCast` مع تحميل كسول (تحميل درجة كل NPC عند البدء فقط + mixer واحد لكل NPC)؛ أصلها من Instinct (sha `be9c9819…`) + تعديل اندماج واحد لمزامنة طور الحركة عند التبديل |
 | `loaders/GLTFLoader.js` | نسخة حرفية من `examples/jsm/loaders/GLTFLoader.js` في Three r160 |
 | `utils/BufferGeometryUtils.js` | نسخة حرفية من `examples/jsm/utils/BufferGeometryUtils.js` في Three r160 |
 | `tests/trial-verify.py` | الاختبار الآلي الفعلي (Headless Chrome عبر Playwright) وتوليد الأدلة و`evidence/metrics.json` |
+| `tests/trial-perf-verify.py` | **اختبار فرع الأداء:** يقارن الوحدة الكسولة (افتراضي) مع المرجعية (`?npclazy=0`) من نفس الالتزام: الملفات المنزّلة عند البدء، الذاكرة، تبديل LOD2 عند الابتعاد، واتصال طور الحركة عند التبديل → `evidence-perf/perf_metrics.json` |
 | `evidence/` | GIFات الحركات الأربع، شرائح اللقطات، لقطات الأوضاع القصوى، إطارات متتابعة، `metrics.json`، لقطة شاشة الهاتف |
+| `evidence-perf/` | **أدلة فرع الأداء:** `perf_metrics.json`، `trial-verify-metrics.json` (الاختبار الكامل على الوحدة الكسولة)، لقطات أول إطار ولقطة الابتعاد |
 | `REPORT.md` | تقرير التسليم الكامل |
 | `SHA256SUMS.txt` | بصمات كل ملفات هذا المجلد |
 
@@ -64,12 +74,14 @@ python3 -m http.server 8000
 
 - `?sim=1` — إيقاف حلقة `requestAnimationFrame` (للاختبار الآلي: الخطوات عبر `window.__trial.step(dt)`).
 - `?dpr=1.5` — حدّ `devicePixelRatio` (الافتراضي `min(dpr, 2)`).
+- `?npclazy=0` — (فرع الأداء فقط) استخدام وحدة NPC المرجعية `sanaa-npc-cast.js` بدل الكسولة.
 
 ## الاختبار الآلي
 
 ```bash
 python3 SANAA-003/trial/tests/trial-verify.py           # كامل مع الأدلة (~50 ثانية)
 python3 SANAA-003/trial/tests/trial-verify.py --skip-evidence
+python3 SANAA-003/trial/tests/trial-perf-verify.py      # فرع الأداء: الكسول مقابل المرجعي (~20 ثانية)
 ```
 
 يتطلب: Python 3 + `playwright` (Python) + `Pillow` + Google Chrome على `/usr/bin/google-chrome`.

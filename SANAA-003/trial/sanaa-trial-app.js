@@ -16,17 +16,23 @@
  *   sim=1     do not start the requestAnimationFrame loop; the automated
  *             test drives frames with window.__trial.step(dt)
  *   dpr=1.5   cap devicePixelRatio (default min(devicePixelRatio, 2))
+ *   npclazy=0 use the reviewed eager NPC cast module (sanaa-npc-cast.js)
+ *             instead of the lazy-loading one (sanaa-npc-cast-lazy.js);
+ *             lazy loading is the default on this perf-trial branch.
  */
 
 import * as THREE from 'three';
 import { GLTFLoader } from './loaders/GLTFLoader.js';
 import { ASSET_CONFIG } from './sanaa-asset-config.js';
 import { createPlayerVisual } from './sanaa-player-visual.js';
-import { createNpcCast, applyMaterialProtection } from './sanaa-npc-cast.js';
 
 const params = new URLSearchParams(location.search);
 const SIM_MODE = params.get('sim') === '1';
 const USE_NPCS = params.get('npcs') !== '0';
+// Perf-trial branch: the NPC cast module is chosen here so both versions can
+// be compared from the same commit (`?npclazy=0` = reviewed eager module).
+const NPC_CAST_MODULE =
+  params.get('npclazy') === '0' ? './sanaa-npc-cast.js' : './sanaa-npc-cast-lazy.js';
 const DPR_CAP = (() => {
   const raw = Number(params.get('dpr'));
   return Number.isFinite(raw) && raw > 0 ? raw : 2;
@@ -399,6 +405,7 @@ function fail(message) {
 
 async function onLoaded(gltf) {
   try {
+    const npcModule = await import(NPC_CAST_MODULE);
     const visual = createPlayerVisual({
       THREE,
       gltf,
@@ -452,16 +459,19 @@ async function onLoaded(gltf) {
       }
     };
     // Viewer-side metallic protection for the player materials.
-    state.materialProtection = applyMaterialProtection(THREE, visual.root, 0.6);
+    state.materialProtection = npcModule.applyMaterialProtection(THREE, visual.root, 0.6);
 
-    // Trial-only NPC cast (LOD0 only, used exactly as delivered).
+    // Trial-only NPC cast (pass 3 files, used exactly as delivered).
+    // cameraStart tells the lazy module which LOD each NPC draws at spawn
+    // (the spawn camera sits at cameraState.position = (0, height, distance)).
     if (USE_NPCS && Array.isArray(ASSET_CONFIG.npcCast) && ASSET_CONFIG.npcCast.length) {
       showOverlay('جارٍ تحميل الشخصيات… 0/' + ASSET_CONFIG.npcCast.length * 3);
-      state.npcCast = await createNpcCast({
+      state.npcCast = await npcModule.createNpcCast({
         THREE,
         loader,
         entries: ASSET_CONFIG.npcCast,
         lodDistances: ASSET_CONFIG.npcLodDistances,
+        cameraStart: { x: cameraState.position.x, z: cameraState.position.z },
         onProgress: (done, total) => {
           dom.overlayText.textContent = 'جارٍ تحميل الشخصيات… ' + done + '/' + total;
         }

@@ -1,0 +1,768 @@
+{
+  "generated_at_utc": "2026-12-30T23:27:19+00:00",
+  "branch": "sanaa-003-trial-perf-opencode",
+  "baseHead": "cd121f152284d97d9349d49eb4bcc22f508a03c6",
+  "viewport": [
+    640,
+    360
+  ],
+  "lazyModuleSha256": "996540bec95fcfc6fe5f473814a69f70b2863ad9e492b2af641e1d7a55fe18aa",
+  "eagerModuleSha256": "f7e4ba09c677051da9e442df9aee039f4804a05c6587833da0f6095cce701c9a",
+  "filesOnDisk": {
+    "allNpcFiles": 30,
+    "allNpcBytes": 48218648
+  },
+  "lazy": {
+    "query": "",
+    "console": [],
+    "readySeconds": 2.64,
+    "spawn": {
+      "files": [
+        "assets/npc/01-casual-man-lod0.glb",
+        "assets/npc/02-businessman-lod0.glb",
+        "assets/npc/03-chef-lod1.glb",
+        "assets/npc/04-doctor-lod1.glb",
+        "assets/npc/05-teacher-lod1.glb",
+        "assets/npc/06-fisherman-lod1.glb",
+        "assets/npc/07-hiker-lod1.glb",
+        "assets/npc/08-boxer-lod1.glb",
+        "assets/npc/09-beekeeper-lod1.glb",
+        "assets/npc/10-construction-worker-lod0.glb"
+      ],
+      "fileCount": 10,
+      "bytes": 16742828
+    },
+    "statsAfterReady": {
+      "ready": true,
+      "error": null,
+      "npcs": {
+        "count": 10,
+        "visible": true,
+        "lodsPerNpc": 3,
+        "lodDistances": {
+          "near": 8,
+          "far": 25
+        },
+        "lodOverride": null,
+        "lazyLoad": true,
+        "loadedLevels": 10,
+        "pendingLoads": 0,
+        "failures": [],
+        "trianglesAll": 360749,
+        "visibleTriangles": 360749,
+        "metalnessClamped": 0,
+        "perNpc": [
+          {
+            "name": "01 Casual Man",
+            "distance": 7.36,
+            "lod": 0,
+            "triangles": 85488,
+            "file": "assets/npc/01-casual-man-lod0.glb"
+          },
+          {
+            "name": "02 Businessman",
+            "distance": 7.66,
+            "lod": 0,
+            "triangles": 81583,
+            "file": "assets/npc/02-businessman-lod0.glb"
+          },
+          {
+            "name": "10 Construction Worker",
+            "distance": 7.85,
+            "lod": 0,
+            "triangles": 27000,
+            "file": "assets/npc/10-construction-worker-lod0.glb"
+          },
+          {
+            "name": "03 Chef",
+            "distance": 9.63,
+            "lod": 1,
+            "triangles": 61291,
+            "file": "assets/npc/03-chef-lod1.glb"
+          },
+          {
+            "name": "04 Doctor",
+            "distance": 10.02,
+            "lod": 1,
+            "triangles": 60389,
+            "file": "assets/npc/04-doctor-lod1.glb"
+          },
+          {
+            "name": "05 Teacher",
+            "distance": 10.9,
+            "lod": 1,
+            "triangles": 8998,
+            "file": "assets/npc/05-teacher-lod1.glb"
+          },
+          {
+            "name": "06 Fisherman",
+            "distance": 12.28,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/06-fisherman-lod1.glb"
+          },
+          {
+            "name": "07 Hiker",
+            "distance": 12.59,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/07-hiker-lod1.glb"
+          },
+          {
+            "name": "08 Boxer",
+            "distance": 13.95,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/08-boxer-lod1.glb"
+          },
+          {
+            "name": "09 Beekeeper",
+            "distance": 14.35,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/09-beekeeper-lod1.glb"
+          }
+        ]
+      },
+      "render": {
+        "calls": 14,
+        "triangles": 376367,
+        "points": 0,
+        "lines": 0,
+        "geometries": 20,
+        "textures": 51
+      }
+    },
+    "statsAfterStep": {
+      "ready": true,
+      "error": null,
+      "npcs": {
+        "count": 10,
+        "visible": true,
+        "lodsPerNpc": 3,
+        "lodDistances": {
+          "near": 8,
+          "far": 25
+        },
+        "lodOverride": null,
+        "lazyLoad": true,
+        "loadedLevels": 10,
+        "pendingLoads": 0,
+        "failures": [],
+        "trianglesAll": 360749,
+        "visibleTriangles": 360749,
+        "metalnessClamped": 0,
+        "perNpc": [
+          {
+            "name": "01 Casual Man",
+            "distance": 7.36,
+            "lod": 0,
+            "triangles": 85488,
+            "file": "assets/npc/01-casual-man-lod0.glb"
+          },
+          {
+            "name": "02 Businessman",
+            "distance": 7.66,
+            "lod": 0,
+            "triangles": 81583,
+            "file": "assets/npc/02-businessman-lod0.glb"
+          },
+          {
+            "name": "10 Construction Worker",
+            "distance": 7.85,
+            "lod": 0,
+            "triangles": 27000,
+            "file": "assets/npc/10-construction-worker-lod0.glb"
+          },
+          {
+            "name": "03 Chef",
+            "distance": 9.63,
+            "lod": 1,
+            "triangles": 61291,
+            "file": "assets/npc/03-chef-lod1.glb"
+          },
+          {
+            "name": "04 Doctor",
+            "distance": 10.02,
+            "lod": 1,
+            "triangles": 60389,
+            "file": "assets/npc/04-doctor-lod1.glb"
+          },
+          {
+            "name": "05 Teacher",
+            "distance": 10.9,
+            "lod": 1,
+            "triangles": 8998,
+            "file": "assets/npc/05-teacher-lod1.glb"
+          },
+          {
+            "name": "06 Fisherman",
+            "distance": 12.28,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/06-fisherman-lod1.glb"
+          },
+          {
+            "name": "07 Hiker",
+            "distance": 12.59,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/07-hiker-lod1.glb"
+          },
+          {
+            "name": "08 Boxer",
+            "distance": 13.95,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/08-boxer-lod1.glb"
+          },
+          {
+            "name": "09 Beekeeper",
+            "distance": 14.35,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/09-beekeeper-lod1.glb"
+          }
+        ]
+      },
+      "render": {
+        "calls": 13,
+        "triangles": 376355,
+        "points": 0,
+        "lines": 0,
+        "geometries": 20,
+        "textures": 51
+      }
+    },
+    "far": {
+      "seconds": 1.33,
+      "stats": {
+        "ready": true,
+        "error": null,
+        "npcs": {
+          "count": 10,
+          "visible": true,
+          "lodsPerNpc": 3,
+          "lodDistances": {
+            "near": 8,
+            "far": 25
+          },
+          "lodOverride": null,
+          "lazyLoad": true,
+          "loadedLevels": 20,
+          "pendingLoads": 0,
+          "failures": [],
+          "trianglesAll": 639074,
+          "visibleTriangles": 278325,
+          "metalnessClamped": 0,
+          "perNpc": [
+            {
+              "name": "01 Casual Man",
+              "distance": 25.32,
+              "lod": 2,
+              "triangles": 61063,
+              "file": "assets/npc/01-casual-man-lod2.glb"
+            },
+            {
+              "name": "02 Businessman",
+              "distance": 25.62,
+              "lod": 2,
+              "triangles": 58272,
+              "file": "assets/npc/02-businessman-lod2.glb"
+            },
+            {
+              "name": "10 Construction Worker",
+              "distance": 25.85,
+              "lod": 2,
+              "triangles": 10672,
+              "file": "assets/npc/10-construction-worker-lod2.glb"
+            },
+            {
+              "name": "03 Chef",
+              "distance": 27.54,
+              "lod": 2,
+              "triangles": 61291,
+              "file": "assets/npc/03-chef-lod2.glb"
+            },
+            {
+              "name": "04 Doctor",
+              "distance": 27.94,
+              "lod": 2,
+              "triangles": 60389,
+              "file": "assets/npc/04-doctor-lod2.glb"
+            },
+            {
+              "name": "05 Teacher",
+              "distance": 28.9,
+              "lod": 2,
+              "triangles": 3234,
+              "file": "assets/npc/05-teacher-lod2.glb"
+            },
+            {
+              "name": "06 Fisherman",
+              "distance": 30.17,
+              "lod": 2,
+              "triangles": 6874,
+              "file": "assets/npc/06-fisherman-lod2.glb"
+            },
+            {
+              "name": "07 Hiker",
+              "distance": 30.48,
+              "lod": 2,
+              "triangles": 7502,
+              "file": "assets/npc/07-hiker-lod2.glb"
+            },
+            {
+              "name": "08 Boxer",
+              "distance": 31.92,
+              "lod": 2,
+              "triangles": 2404,
+              "file": "assets/npc/08-boxer-lod2.glb"
+            },
+            {
+              "name": "09 Beekeeper",
+              "distance": 32.32,
+              "lod": 2,
+              "triangles": 6624,
+              "file": "assets/npc/09-beekeeper-lod2.glb"
+            }
+          ]
+        },
+        "render": {
+          "calls": 13,
+          "triangles": 293931,
+          "points": 0,
+          "lines": 0,
+          "geometries": 30,
+          "textures": 91
+        }
+      },
+      "filesFetched": 20,
+      "bytesFetched": 28265120,
+      "allLod2": true
+    },
+    "back": {
+      "stats": {
+        "ready": true,
+        "error": null,
+        "npcs": {
+          "count": 10,
+          "visible": true,
+          "lodsPerNpc": 3,
+          "lodDistances": {
+            "near": 8,
+            "far": 25
+          },
+          "lodOverride": null,
+          "lazyLoad": true,
+          "loadedLevels": 20,
+          "pendingLoads": 0,
+          "failures": [],
+          "trianglesAll": 639074,
+          "visibleTriangles": 360749,
+          "metalnessClamped": 0,
+          "perNpc": [
+            {
+              "name": "01 Casual Man",
+              "distance": 7.36,
+              "lod": 0,
+              "triangles": 85488,
+              "file": "assets/npc/01-casual-man-lod0.glb"
+            },
+            {
+              "name": "02 Businessman",
+              "distance": 7.66,
+              "lod": 0,
+              "triangles": 81583,
+              "file": "assets/npc/02-businessman-lod0.glb"
+            },
+            {
+              "name": "10 Construction Worker",
+              "distance": 7.85,
+              "lod": 0,
+              "triangles": 27000,
+              "file": "assets/npc/10-construction-worker-lod0.glb"
+            },
+            {
+              "name": "03 Chef",
+              "distance": 9.63,
+              "lod": 1,
+              "triangles": 61291,
+              "file": "assets/npc/03-chef-lod1.glb"
+            },
+            {
+              "name": "04 Doctor",
+              "distance": 10.02,
+              "lod": 1,
+              "triangles": 60389,
+              "file": "assets/npc/04-doctor-lod1.glb"
+            },
+            {
+              "name": "05 Teacher",
+              "distance": 10.9,
+              "lod": 1,
+              "triangles": 8998,
+              "file": "assets/npc/05-teacher-lod1.glb"
+            },
+            {
+              "name": "06 Fisherman",
+              "distance": 12.28,
+              "lod": 1,
+              "triangles": 9000,
+              "file": "assets/npc/06-fisherman-lod1.glb"
+            },
+            {
+              "name": "07 Hiker",
+              "distance": 12.59,
+              "lod": 1,
+              "triangles": 9000,
+              "file": "assets/npc/07-hiker-lod1.glb"
+            },
+            {
+              "name": "08 Boxer",
+              "distance": 13.95,
+              "lod": 1,
+              "triangles": 9000,
+              "file": "assets/npc/08-boxer-lod1.glb"
+            },
+            {
+              "name": "09 Beekeeper",
+              "distance": 14.35,
+              "lod": 1,
+              "triangles": 9000,
+              "file": "assets/npc/09-beekeeper-lod1.glb"
+            }
+          ]
+        },
+        "render": {
+          "calls": 13,
+          "triangles": 376355,
+          "points": 0,
+          "lines": 0,
+          "geometries": 30,
+          "textures": 91
+        }
+      },
+      "lodsRestored": true
+    },
+    "phaseSwitch": {
+      "before": {
+        "cur": 0,
+        "l0": 0.2333363333333333,
+        "l1": null
+      },
+      "after": {
+        "cur": 1,
+        "switchedAtStep": 1,
+        "dist": 8.05,
+        "l0": 0.250004,
+        "l1": 0.26667066666666667,
+        "prevL0": 0.250004
+      }
+    },
+    "consoleErrors": []
+  },
+  "eager": {
+    "query": "&npclazy=0",
+    "console": [],
+    "readySeconds": 3.4,
+    "spawn": {
+      "files": [
+        "assets/npc/01-casual-man-lod0.glb",
+        "assets/npc/01-casual-man-lod1.glb",
+        "assets/npc/01-casual-man-lod2.glb",
+        "assets/npc/02-businessman-lod0.glb",
+        "assets/npc/02-businessman-lod1.glb",
+        "assets/npc/02-businessman-lod2.glb",
+        "assets/npc/03-chef-lod0.glb",
+        "assets/npc/03-chef-lod1.glb",
+        "assets/npc/03-chef-lod2.glb",
+        "assets/npc/04-doctor-lod0.glb",
+        "assets/npc/04-doctor-lod1.glb",
+        "assets/npc/04-doctor-lod2.glb",
+        "assets/npc/05-teacher-lod0.glb",
+        "assets/npc/05-teacher-lod1.glb",
+        "assets/npc/05-teacher-lod2.glb",
+        "assets/npc/06-fisherman-lod0.glb",
+        "assets/npc/06-fisherman-lod1.glb",
+        "assets/npc/06-fisherman-lod2.glb",
+        "assets/npc/07-hiker-lod0.glb",
+        "assets/npc/07-hiker-lod1.glb",
+        "assets/npc/07-hiker-lod2.glb",
+        "assets/npc/08-boxer-lod0.glb",
+        "assets/npc/08-boxer-lod1.glb",
+        "assets/npc/08-boxer-lod2.glb",
+        "assets/npc/09-beekeeper-lod0.glb",
+        "assets/npc/09-beekeeper-lod1.glb",
+        "assets/npc/09-beekeeper-lod2.glb",
+        "assets/npc/10-construction-worker-lod0.glb",
+        "assets/npc/10-construction-worker-lod1.glb",
+        "assets/npc/10-construction-worker-lod2.glb"
+      ],
+      "fileCount": 30,
+      "bytes": 48218648
+    },
+    "statsAfterReady": {
+      "ready": true,
+      "error": null,
+      "npcs": {
+        "count": 10,
+        "visible": true,
+        "lodsPerNpc": 3,
+        "lodDistances": {
+          "near": 8,
+          "far": 25
+        },
+        "lodOverride": null,
+        "lazyLoad": false,
+        "loadedLevels": null,
+        "pendingLoads": null,
+        "failures": [],
+        "trianglesAll": 1074473,
+        "visibleTriangles": 499423,
+        "metalnessClamped": 0,
+        "perNpc": [
+          {
+            "name": "01 Casual Man",
+            "distance": 0,
+            "lod": 0,
+            "triangles": 85488,
+            "file": "assets/npc/01-casual-man-lod0.glb"
+          },
+          {
+            "name": "02 Businessman",
+            "distance": 0,
+            "lod": 0,
+            "triangles": 81583,
+            "file": "assets/npc/02-businessman-lod0.glb"
+          },
+          {
+            "name": "10 Construction Worker",
+            "distance": 0,
+            "lod": 0,
+            "triangles": 27000,
+            "file": "assets/npc/10-construction-worker-lod0.glb"
+          },
+          {
+            "name": "03 Chef",
+            "distance": 0,
+            "lod": 0,
+            "triangles": 85809,
+            "file": "assets/npc/03-chef-lod0.glb"
+          },
+          {
+            "name": "04 Doctor",
+            "distance": 0,
+            "lod": 0,
+            "triangles": 84543,
+            "file": "assets/npc/04-doctor-lod0.glb"
+          },
+          {
+            "name": "05 Teacher",
+            "distance": 0,
+            "lod": 0,
+            "triangles": 27000,
+            "file": "assets/npc/05-teacher-lod0.glb"
+          },
+          {
+            "name": "06 Fisherman",
+            "distance": 0,
+            "lod": 0,
+            "triangles": 27000,
+            "file": "assets/npc/06-fisherman-lod0.glb"
+          },
+          {
+            "name": "07 Hiker",
+            "distance": 0,
+            "lod": 0,
+            "triangles": 27000,
+            "file": "assets/npc/07-hiker-lod0.glb"
+          },
+          {
+            "name": "08 Boxer",
+            "distance": 0,
+            "lod": 0,
+            "triangles": 27000,
+            "file": "assets/npc/08-boxer-lod0.glb"
+          },
+          {
+            "name": "09 Beekeeper",
+            "distance": 0,
+            "lod": 0,
+            "triangles": 27000,
+            "file": "assets/npc/09-beekeeper-lod0.glb"
+          }
+        ]
+      },
+      "render": {
+        "calls": 14,
+        "triangles": 515041,
+        "points": 0,
+        "lines": 0,
+        "geometries": 20,
+        "textures": 51
+      }
+    },
+    "statsAfterStep": {
+      "ready": true,
+      "error": null,
+      "npcs": {
+        "count": 10,
+        "visible": true,
+        "lodsPerNpc": 3,
+        "lodDistances": {
+          "near": 8,
+          "far": 25
+        },
+        "lodOverride": null,
+        "lazyLoad": false,
+        "loadedLevels": null,
+        "pendingLoads": null,
+        "failures": [],
+        "trianglesAll": 1074473,
+        "visibleTriangles": 360749,
+        "metalnessClamped": 0,
+        "perNpc": [
+          {
+            "name": "01 Casual Man",
+            "distance": 7.36,
+            "lod": 0,
+            "triangles": 85488,
+            "file": "assets/npc/01-casual-man-lod0.glb"
+          },
+          {
+            "name": "02 Businessman",
+            "distance": 7.66,
+            "lod": 0,
+            "triangles": 81583,
+            "file": "assets/npc/02-businessman-lod0.glb"
+          },
+          {
+            "name": "10 Construction Worker",
+            "distance": 7.85,
+            "lod": 0,
+            "triangles": 27000,
+            "file": "assets/npc/10-construction-worker-lod0.glb"
+          },
+          {
+            "name": "03 Chef",
+            "distance": 9.63,
+            "lod": 1,
+            "triangles": 61291,
+            "file": "assets/npc/03-chef-lod1.glb"
+          },
+          {
+            "name": "04 Doctor",
+            "distance": 10.02,
+            "lod": 1,
+            "triangles": 60389,
+            "file": "assets/npc/04-doctor-lod1.glb"
+          },
+          {
+            "name": "05 Teacher",
+            "distance": 10.9,
+            "lod": 1,
+            "triangles": 8998,
+            "file": "assets/npc/05-teacher-lod1.glb"
+          },
+          {
+            "name": "06 Fisherman",
+            "distance": 12.28,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/06-fisherman-lod1.glb"
+          },
+          {
+            "name": "07 Hiker",
+            "distance": 12.59,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/07-hiker-lod1.glb"
+          },
+          {
+            "name": "08 Boxer",
+            "distance": 13.95,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/08-boxer-lod1.glb"
+          },
+          {
+            "name": "09 Beekeeper",
+            "distance": 14.35,
+            "lod": 1,
+            "triangles": 9000,
+            "file": "assets/npc/09-beekeeper-lod1.glb"
+          }
+        ]
+      },
+      "render": {
+        "calls": 13,
+        "triangles": 376355,
+        "points": 0,
+        "lines": 0,
+        "geometries": 27,
+        "textures": 79
+      }
+    },
+    "consoleErrors": []
+  },
+  "comparison": {
+    "spawnFiles": {
+      "lazy": 10,
+      "eager": 30
+    },
+    "spawnBytes": {
+      "lazy": 16742828,
+      "eager": 48218648
+    },
+    "readySeconds": {
+      "lazy": 2.64,
+      "eager": 3.4
+    },
+    "textures": {
+      "lazy": 51,
+      "eager": 79
+    },
+    "geometries": {
+      "lazy": 20,
+      "eager": 27
+    },
+    "calls": {
+      "lazy": 13,
+      "eager": 13
+    },
+    "visibleTriangles": {
+      "lazy": 360749,
+      "eager": 360749
+    },
+    "spawnLods": {
+      "lazy": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "eager": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "failures": [],
+  "passed": true,
+  "durationSeconds": 16.5
+}

@@ -1,0 +1,2796 @@
+{
+  "generated_at_utc": "2026-12-30T23:17:42+00:00",
+  "branch": "sanaa-003-trial-perf-opencode",
+  "base_commit": "2da53965815946fea4b4432ee81a026b8a3cd3c9",
+  "glb_path": "SANAA-003/trial/assets/sanaa-003-player-rigged-v8.glb",
+  "expected_glb_sha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1",
+  "expected_glb_bytes": 9965840,
+  "static": {
+    "glbSha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1",
+    "glbBytes": 9965840,
+    "glbHashMatches": true,
+    "glbBytesMatch": true
+  },
+  "scope_check": {
+    "changedFiles": 7,
+    "outsideTrial": [],
+    "ok": true,
+    "trackedDiffOutsideTrial": []
+  },
+  "page": {
+    "url": "SANAA-003/trial/index.html?sim=1",
+    "error": null,
+    "consoleErrors": [],
+    "servedGlbHash": {
+      "bytes": 9965840,
+      "sha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1",
+      "status": 200
+    },
+    "servedGlbHashMatches": true,
+    "threeRevision": "160",
+    "webgl2": true,
+    "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "bindBounds": {
+      "min": [
+        -0.3456142634561617,
+        0,
+        -0.21404109589041093
+      ],
+      "max": [
+        0.3456142634561617,
+        1.7499655109562284,
+        0.21404109589041095
+      ]
+    },
+    "visual": {
+      "meshes": 2,
+      "skinnedMeshes": 2,
+      "materials": 2,
+      "triangles": 15604,
+      "vertices": 9549,
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2,
+          "tracks": 20
+        },
+        {
+          "name": "Walk",
+          "duration": 1,
+          "tracks": 20
+        },
+        {
+          "name": "Run",
+          "duration": 0.699999988079071,
+          "tracks": 20
+        },
+        {
+          "name": "Sprint",
+          "duration": 0.6499999761581421,
+          "tracks": 20
+        },
+        {
+          "name": "Jump",
+          "duration": 0.800000011920929,
+          "tracks": 20
+        },
+        {
+          "name": "Fall",
+          "duration": 0.8999999761581421,
+          "tracks": 20
+        },
+        {
+          "name": "Land",
+          "duration": 0.6000000238418579,
+          "tracks": 20
+        },
+        {
+          "name": "Crouch",
+          "duration": 0.550000011920929,
+          "tracks": 20
+        },
+        {
+          "name": "Climb",
+          "duration": 1.100000023841858,
+          "tracks": 20
+        },
+        {
+          "name": "Turn",
+          "duration": 0.699999988079071,
+          "tracks": 20
+        },
+        {
+          "name": "Jump Start",
+          "duration": 0.4000000059604645,
+          "tracks": 20
+        },
+        {
+          "name": "Jump Loop",
+          "duration": 0.550000011920929,
+          "tracks": 20
+        },
+        {
+          "name": "Jump Land",
+          "duration": 0.4000000059604645,
+          "tracks": 20
+        },
+        {
+          "name": "Hard Landing",
+          "duration": 0.8999999761581421,
+          "tracks": 20
+        },
+        {
+          "name": "Running Jump",
+          "duration": 0.550000011920929,
+          "tracks": 20
+        },
+        {
+          "name": "Long Jump",
+          "duration": 1.149999976158142,
+          "tracks": 20
+        },
+        {
+          "name": "Vault Low",
+          "duration": 0.800000011920929,
+          "tracks": 20
+        },
+        {
+          "name": "Vault High",
+          "duration": 0.949999988079071,
+          "tracks": 20
+        },
+        {
+          "name": "Climb Up",
+          "duration": 1.149999976158142,
+          "tracks": 20
+        },
+        {
+          "name": "Climb Down",
+          "duration": 1,
+          "tracks": 20
+        },
+        {
+          "name": "Mantle",
+          "duration": 1.25,
+          "tracks": 20
+        },
+        {
+          "name": "Drop Down",
+          "duration": 0.6000000238418579,
+          "tracks": 20
+        },
+        {
+          "name": "Roll Landing",
+          "duration": 0.949999988079071,
+          "tracks": 20
+        },
+        {
+          "name": "Get Up",
+          "duration": 1.0499999523162842,
+          "tracks": 20
+        },
+        {
+          "name": "Ladder Climbing",
+          "duration": 1,
+          "tracks": 20
+        },
+        {
+          "name": "Obstacle Traversal",
+          "duration": 1.149999976158142,
+          "tracks": 20
+        }
+      ],
+      "strippedTracks": [],
+      "missingClips": []
+    },
+    "render": {
+      "calls": 14,
+      "triangles": 376367,
+      "points": 0,
+      "lines": 0,
+      "geometries": 20,
+      "textures": 51
+    },
+    "npcs": {
+      "count": 10,
+      "visible": true,
+      "lodsPerNpc": 3,
+      "lodDistances": {
+        "near": 8,
+        "far": 25
+      },
+      "lodOverride": null,
+      "lazyLoad": true,
+      "loadedLevels": 10,
+      "pendingLoads": 0,
+      "failures": [],
+      "trianglesAll": 360749,
+      "visibleTriangles": 360749,
+      "verticesAll": 364323,
+      "materials": 10,
+      "metalnessClamped": 0,
+      "files": [
+        "assets/npc/01-casual-man-lod0.glb",
+        "assets/npc/02-businessman-lod0.glb",
+        "assets/npc/10-construction-worker-lod0.glb",
+        "assets/npc/03-chef-lod0.glb",
+        "assets/npc/04-doctor-lod0.glb",
+        "assets/npc/05-teacher-lod0.glb",
+        "assets/npc/06-fisherman-lod0.glb",
+        "assets/npc/07-hiker-lod0.glb",
+        "assets/npc/08-boxer-lod0.glb",
+        "assets/npc/09-beekeeper-lod0.glb"
+      ],
+      "perNpc": [
+        {
+          "name": "01 Casual Man",
+          "distance": 7.36,
+          "lod": 0,
+          "triangles": 85488,
+          "file": "assets/npc/01-casual-man-lod0.glb"
+        },
+        {
+          "name": "02 Businessman",
+          "distance": 7.66,
+          "lod": 0,
+          "triangles": 81583,
+          "file": "assets/npc/02-businessman-lod0.glb"
+        },
+        {
+          "name": "10 Construction Worker",
+          "distance": 7.85,
+          "lod": 0,
+          "triangles": 27000,
+          "file": "assets/npc/10-construction-worker-lod0.glb"
+        },
+        {
+          "name": "03 Chef",
+          "distance": 9.63,
+          "lod": 1,
+          "triangles": 61291,
+          "file": "assets/npc/03-chef-lod1.glb"
+        },
+        {
+          "name": "04 Doctor",
+          "distance": 10.02,
+          "lod": 1,
+          "triangles": 60389,
+          "file": "assets/npc/04-doctor-lod1.glb"
+        },
+        {
+          "name": "05 Teacher",
+          "distance": 10.9,
+          "lod": 1,
+          "triangles": 8998,
+          "file": "assets/npc/05-teacher-lod1.glb"
+        },
+        {
+          "name": "06 Fisherman",
+          "distance": 12.28,
+          "lod": 1,
+          "triangles": 9000,
+          "file": "assets/npc/06-fisherman-lod1.glb"
+        },
+        {
+          "name": "07 Hiker",
+          "distance": 12.59,
+          "lod": 1,
+          "triangles": 9000,
+          "file": "assets/npc/07-hiker-lod1.glb"
+        },
+        {
+          "name": "08 Boxer",
+          "distance": 13.95,
+          "lod": 1,
+          "triangles": 9000,
+          "file": "assets/npc/08-boxer-lod1.glb"
+        },
+        {
+          "name": "09 Beekeeper",
+          "distance": 14.35,
+          "lod": 1,
+          "triangles": 9000,
+          "file": "assets/npc/09-beekeeper-lod1.glb"
+        }
+      ]
+    },
+    "npcsAfterStep": {
+      "count": 10,
+      "visible": true,
+      "lodsPerNpc": 3,
+      "lodDistances": {
+        "near": 8,
+        "far": 25
+      },
+      "lodOverride": null,
+      "lazyLoad": true,
+      "loadedLevels": 10,
+      "pendingLoads": 0,
+      "failures": [],
+      "trianglesAll": 360749,
+      "visibleTriangles": 360749,
+      "verticesAll": 364323,
+      "materials": 10,
+      "metalnessClamped": 0,
+      "files": [
+        "assets/npc/01-casual-man-lod0.glb",
+        "assets/npc/02-businessman-lod0.glb",
+        "assets/npc/10-construction-worker-lod0.glb",
+        "assets/npc/03-chef-lod0.glb",
+        "assets/npc/04-doctor-lod0.glb",
+        "assets/npc/05-teacher-lod0.glb",
+        "assets/npc/06-fisherman-lod0.glb",
+        "assets/npc/07-hiker-lod0.glb",
+        "assets/npc/08-boxer-lod0.glb",
+        "assets/npc/09-beekeeper-lod0.glb"
+      ],
+      "perNpc": [
+        {
+          "name": "01 Casual Man",
+          "distance": 7.36,
+          "lod": 0,
+          "triangles": 85488,
+          "file": "assets/npc/01-casual-man-lod0.glb"
+        },
+        {
+          "name": "02 Businessman",
+          "distance": 7.66,
+          "lod": 0,
+          "triangles": 81583,
+          "file": "assets/npc/02-businessman-lod0.glb"
+        },
+        {
+          "name": "10 Construction Worker",
+          "distance": 7.85,
+          "lod": 0,
+          "triangles": 27000,
+          "file": "assets/npc/10-construction-worker-lod0.glb"
+        },
+        {
+          "name": "03 Chef",
+          "distance": 9.63,
+          "lod": 1,
+          "triangles": 61291,
+          "file": "assets/npc/03-chef-lod1.glb"
+        },
+        {
+          "name": "04 Doctor",
+          "distance": 10.02,
+          "lod": 1,
+          "triangles": 60389,
+          "file": "assets/npc/04-doctor-lod1.glb"
+        },
+        {
+          "name": "05 Teacher",
+          "distance": 10.9,
+          "lod": 1,
+          "triangles": 8998,
+          "file": "assets/npc/05-teacher-lod1.glb"
+        },
+        {
+          "name": "06 Fisherman",
+          "distance": 12.28,
+          "lod": 1,
+          "triangles": 9000,
+          "file": "assets/npc/06-fisherman-lod1.glb"
+        },
+        {
+          "name": "07 Hiker",
+          "distance": 12.59,
+          "lod": 1,
+          "triangles": 9000,
+          "file": "assets/npc/07-hiker-lod1.glb"
+        },
+        {
+          "name": "08 Boxer",
+          "distance": 13.95,
+          "lod": 1,
+          "triangles": 9000,
+          "file": "assets/npc/08-boxer-lod1.glb"
+        },
+        {
+          "name": "09 Beekeeper",
+          "distance": 14.35,
+          "lod": 1,
+          "triangles": 9000,
+          "file": "assets/npc/09-beekeeper-lod1.glb"
+        }
+      ]
+    },
+    "materialProtection": {
+      "materials": 2,
+      "clamped": 2
+    },
+    "boundsAfterScale": {
+      "min": [
+        -0.3456142634561617,
+        0,
+        -0.21404109589041093
+      ],
+      "max": [
+        0.3456142634561617,
+        1.7499655109562284,
+        0.21404109589041095
+      ],
+      "height": 1.7499655109562284,
+      "expectedY": [
+        0,
+        1.75
+      ],
+      "ok": true
+    },
+    "consoleErrorsAfterAll": []
+  },
+  "transitions": {
+    "stateSequence": [
+      "idle",
+      "walk",
+      "run",
+      "jump",
+      "idle"
+    ],
+    "activeClipSequence": [
+      "idle",
+      "walk",
+      "run",
+      "jump",
+      "idle"
+    ],
+    "clipTransitions": [
+      {
+        "t": 0,
+        "from": null,
+        "to": "idle"
+      },
+      {
+        "t": 0.5160009999999999,
+        "from": "idle",
+        "to": "walk"
+      },
+      {
+        "t": 1.5160010000000008,
+        "from": "walk",
+        "to": "run"
+      },
+      {
+        "t": 2.5160009999999993,
+        "from": "run",
+        "to": "jump"
+      },
+      {
+        "t": 3.3660009999999962,
+        "from": "jump",
+        "to": "idle"
+      }
+    ],
+    "clipDurations": {
+      "idle": 2,
+      "walk": 1,
+      "run": 0.699999988079071,
+      "jump": 0.800000011920929
+    },
+    "clipLoops": {
+      "idle": 2201,
+      "walk": 2201,
+      "run": 2201,
+      "jump": 2200
+    },
+    "samples": {
+      "start": {
+        "anim": "idle",
+        "activeClip": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0,
+          "jump": 0
+        },
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "speed": 0,
+        "grounded": true,
+        "groundState": "grounded"
+      },
+      "idle-0.5s": {
+        "anim": "idle",
+        "activeClip": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0,
+          "jump": 0
+        },
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "speed": 0,
+        "grounded": true,
+        "groundState": "grounded"
+      },
+      "walk-1.0s": {
+        "anim": "walk",
+        "activeClip": "walk",
+        "weights": {
+          "idle": 0,
+          "walk": 1,
+          "run": 0,
+          "jump": 0
+        },
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -4.5
+        },
+        "speed": 4.5,
+        "grounded": true,
+        "groundState": "grounded"
+      },
+      "run-1.0s": {
+        "anim": "run",
+        "activeClip": "run",
+        "weights": {
+          "idle": 0,
+          "walk": 0,
+          "run": 1,
+          "jump": 0
+        },
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -13.499999999999993
+        },
+        "speed": 9.0,
+        "grounded": true,
+        "groundState": "grounded"
+      },
+      "jump-press": {
+        "anim": "jump",
+        "activeClip": "jump",
+        "weights": {
+          "idle": 0,
+          "walk": 0,
+          "run": 0.375,
+          "jump": 0.625
+        },
+        "position": {
+          "x": 0,
+          "y": 0.365,
+          "z": -13.949999999999992
+        },
+        "speed": 9.0,
+        "grounded": false,
+        "groundState": "airborne"
+      },
+      "after-1.2s": {
+        "anim": "idle",
+        "activeClip": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0,
+          "jump": 0
+        },
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -13.949999999999992
+        },
+        "speed": 0,
+        "grounded": true,
+        "groundState": "grounded"
+      }
+    },
+    "flightSamples": [
+      {
+        "t": 2.616000999999999,
+        "anim": "jump",
+        "grounded": false,
+        "y": 0.6699999999999999,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 2.6660009999999987,
+        "anim": "jump",
+        "grounded": false,
+        "y": 0.9149999999999999,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 2.7160009999999986,
+        "anim": "jump",
+        "grounded": false,
+        "y": 1.0999999999999999,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 2.7660009999999984,
+        "anim": "jump",
+        "grounded": false,
+        "y": 1.2249999999999999,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 2.816000999999998,
+        "anim": "jump",
+        "grounded": false,
+        "y": 1.2899999999999998,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 2.866000999999998,
+        "anim": "jump",
+        "grounded": false,
+        "y": 1.2949999999999997,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 2.916000999999998,
+        "anim": "jump",
+        "grounded": false,
+        "y": 1.2399999999999995,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 2.9660009999999977,
+        "anim": "jump",
+        "grounded": false,
+        "y": 1.1249999999999996,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 3.0160009999999975,
+        "anim": "jump",
+        "grounded": false,
+        "y": 0.9499999999999995,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 3.0660009999999973,
+        "anim": "jump",
+        "grounded": false,
+        "y": 0.7149999999999994,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 3.116000999999997,
+        "anim": "jump",
+        "grounded": false,
+        "y": 0.4199999999999993,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 3.166000999999997,
+        "anim": "jump",
+        "grounded": false,
+        "y": 0.06499999999999917,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 3.216000999999997,
+        "anim": "idle",
+        "grounded": true,
+        "y": 0,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 3.2660009999999966,
+        "anim": "idle",
+        "grounded": true,
+        "y": 0,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 3.3160009999999964,
+        "anim": "idle",
+        "grounded": true,
+        "y": 0,
+        "activeClip": "jump",
+        "jumpWeight": 1,
+        "idleWeight": 0
+      },
+      {
+        "t": 3.3660009999999962,
+        "anim": "idle",
+        "grounded": true,
+        "y": 0,
+        "activeClip": "idle",
+        "jumpWeight": 0,
+        "idleWeight": 1
+      },
+      {
+        "t": 3.416000999999996,
+        "anim": "idle",
+        "grounded": true,
+        "y": 0,
+        "activeClip": "idle",
+        "jumpWeight": 0,
+        "idleWeight": 0.2500004768371582
+      },
+      {
+        "t": 3.466000999999996,
+        "anim": "idle",
+        "grounded": true,
+        "y": 0,
+        "activeClip": "idle",
+        "jumpWeight": 0,
+        "idleWeight": 0.5000004172325134
+      },
+      {
+        "t": 3.5160009999999957,
+        "anim": "idle",
+        "grounded": true,
+        "y": 0,
+        "activeClip": "idle",
+        "jumpWeight": 0,
+        "idleWeight": 0.7500003576278687
+      },
+      {
+        "t": 3.6160009999999954,
+        "anim": "idle",
+        "grounded": true,
+        "y": 0,
+        "activeClip": "idle",
+        "jumpWeight": 0,
+        "idleWeight": 1
+      },
+      {
+        "t": 3.716000999999995,
+        "anim": "idle",
+        "grounded": true,
+        "y": 0,
+        "activeClip": "idle",
+        "jumpWeight": 0,
+        "idleWeight": 1
+      }
+    ],
+    "jump": {
+      "airborneSamples": 12,
+      "maxY": 1.295,
+      "returnedToIdle": true
+    }
+  },
+  "footContact": {
+    "idle": {
+      "frameCount": 40,
+      "durationSeconds": 2.0,
+      "minGap": -0.0,
+      "maxGap": -0.0,
+      "minFootWorldY": -0.0,
+      "maxFootWorldY": -0.0,
+      "groundedFrameCount": 40,
+      "groundedMaxAbsGap": 0.0,
+      "groundedMinGap": -0.0,
+      "groundedMaxGap": -0.0,
+      "rootYMin": 0,
+      "rootYMax": 0,
+      "skinnedTopMax": 1.7438,
+      "skinnedTopMin": 1.7345,
+      "speedMax": 0,
+      "animations": [
+        "idle"
+      ],
+      "activeClips": [
+        "idle"
+      ],
+      "frames": [
+        {
+          "t": 4.216,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.266,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.316,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.366,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.416,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.466,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.516,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.566,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.616,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.666,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.716,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.766,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.816,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.866,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.916,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 4.966,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.016,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.066,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.116,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.166,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.216,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.266,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.316,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.366,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.416,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.466,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.516,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.566,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.616,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.666,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.716,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.766,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.816,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.866,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.916,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 5.966,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 6.016,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 6.066,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 6.116,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 6.166,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        }
+      ]
+    },
+    "walk": {
+      "frameCount": 24,
+      "durationSeconds": 1.2,
+      "minGap": -0.0,
+      "maxGap": -0.0,
+      "minFootWorldY": -0.0,
+      "maxFootWorldY": -0.0,
+      "groundedFrameCount": 24,
+      "groundedMaxAbsGap": 0.0,
+      "groundedMinGap": -0.0,
+      "groundedMaxGap": -0.0,
+      "rootYMin": 0,
+      "rootYMax": 0,
+      "skinnedTopMax": 1.7391,
+      "skinnedTopMin": 1.7215,
+      "speedMax": 4.5,
+      "animations": [
+        "walk"
+      ],
+      "activeClips": [
+        "walk"
+      ],
+      "frames": [
+        {
+          "t": 6.866,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 6.916,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 6.966,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.016,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.066,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.116,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.166,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.216,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.266,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.316,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.366,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.416,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.466,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.516,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.566,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.616,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.666,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.716,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.766,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.816,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.866,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.916,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 7.966,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 8.016,
+          "anim": "walk",
+          "activeClip": "walk",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 4.5,
+          "weights": {
+            "idle": 0,
+            "walk": 1,
+            "run": 0,
+            "jump": 0
+          }
+        }
+      ]
+    },
+    "run": {
+      "frameCount": 20,
+      "durationSeconds": 1.0,
+      "minGap": -0.0,
+      "maxGap": 0.06029,
+      "minFootWorldY": -0.0,
+      "maxFootWorldY": 0.06029,
+      "groundedFrameCount": 20,
+      "groundedMaxAbsGap": 0.06029,
+      "groundedMinGap": -0.0,
+      "groundedMaxGap": 0.06029,
+      "rootYMin": 0,
+      "rootYMax": 0,
+      "skinnedTopMax": 1.7762,
+      "skinnedTopMin": 1.6766,
+      "speedMax": 9.0,
+      "animations": [
+        "run"
+      ],
+      "activeClips": [
+        "run"
+      ],
+      "frames": [
+        {
+          "t": 8.766,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 8.816,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 8.866,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 8.916,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 8.966,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.016,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": 0.02234,
+          "footGap": 0.02234,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.066,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": 0.06029,
+          "footGap": 0.06029,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.116,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.166,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.216,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.266,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": 0.0,
+          "footGap": 0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.316,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.366,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": 0.02234,
+          "footGap": 0.02234,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.416,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": 0.06029,
+          "footGap": 0.06029,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.466,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.516,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.566,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.616,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.666,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        },
+        {
+          "t": 9.716,
+          "anim": "run",
+          "activeClip": "run",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": 0.02234,
+          "footGap": 0.02234,
+          "speed": 9.0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 1,
+            "jump": 0
+          }
+        }
+      ]
+    },
+    "jump": {
+      "frameCount": 24,
+      "durationSeconds": 1.2,
+      "minGap": -0.00507,
+      "maxGap": 0.39545,
+      "minFootWorldY": -2e-05,
+      "maxFootWorldY": 1.63545,
+      "groundedFrameCount": 11,
+      "groundedMaxAbsGap": 2e-05,
+      "groundedMinGap": -2e-05,
+      "groundedMaxGap": -0.0,
+      "rootYMin": 0,
+      "rootYMax": 1.295,
+      "skinnedTopMax": 3.2418,
+      "skinnedTopMin": 1.5893,
+      "speedMax": 0,
+      "animations": [
+        "idle",
+        "jump"
+      ],
+      "activeClips": [
+        "idle",
+        "jump"
+      ],
+      "frames": [
+        {
+          "t": 10.166,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 0.365,
+          "footMinY": 0.35993,
+          "footGap": -0.00507,
+          "speed": 0,
+          "weights": {
+            "idle": 0.375,
+            "walk": 0,
+            "run": 0,
+            "jump": 0.625
+          }
+        },
+        {
+          "t": 10.216,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 0.67,
+          "footMinY": 0.67,
+          "footGap": 0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.266,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 0.915,
+          "footMinY": 0.915,
+          "footGap": 0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.316,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 1.1,
+          "footMinY": 1.1,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.366,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 1.225,
+          "footMinY": 1.225,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.416,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 1.29,
+          "footMinY": 1.46607,
+          "footGap": 0.17607,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.466,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 1.295,
+          "footMinY": 1.56748,
+          "footGap": 0.27248,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.516,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 1.24,
+          "footMinY": 1.63545,
+          "footGap": 0.39545,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.566,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 1.125,
+          "footMinY": 1.40598,
+          "footGap": 0.28098,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.616,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 0.95,
+          "footMinY": 1.0411,
+          "footGap": 0.0911,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.666,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 0.715,
+          "footMinY": 0.715,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.716,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 0.42,
+          "footMinY": 0.42,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.766,
+          "anim": "jump",
+          "activeClip": "jump",
+          "grounded": false,
+          "rootY": 0.065,
+          "footMinY": 0.065,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.816,
+          "anim": "idle",
+          "activeClip": "jump",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.866,
+          "anim": "idle",
+          "activeClip": "jump",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.916,
+          "anim": "idle",
+          "activeClip": "jump",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 0,
+            "walk": 0,
+            "run": 0,
+            "jump": 1
+          }
+        },
+        {
+          "t": 10.966,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 11.016,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 0.25,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 11.066,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -1e-05,
+          "footGap": -1e-05,
+          "speed": 0,
+          "weights": {
+            "idle": 0.5,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 11.116,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -2e-05,
+          "footGap": -2e-05,
+          "speed": 0,
+          "weights": {
+            "idle": 0.75,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 11.166,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1.0,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 11.216,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 11.266,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        },
+        {
+          "t": 11.316,
+          "anim": "idle",
+          "activeClip": "idle",
+          "grounded": true,
+          "rootY": 0,
+          "footMinY": -0.0,
+          "footGap": -0.0,
+          "speed": 0,
+          "weights": {
+            "idle": 1,
+            "walk": 0,
+            "run": 0,
+            "jump": 0
+          }
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "frameCount": 79,
+    "gifCount": 4,
+    "sheetCount": 9,
+    "closeupCount": 45,
+    "files": [
+      "SANAA-003/trial/evidence/frames/idle_01.jpg",
+      "SANAA-003/trial/evidence/frames/idle_02.jpg",
+      "SANAA-003/trial/evidence/frames/idle_03.jpg",
+      "SANAA-003/trial/evidence/frames/idle_04.jpg",
+      "SANAA-003/trial/evidence/frames/idle_05.jpg",
+      "SANAA-003/trial/evidence/frames/idle_06.jpg",
+      "SANAA-003/trial/evidence/frames/idle_07.jpg",
+      "SANAA-003/trial/evidence/frames/idle_08.jpg",
+      "SANAA-003/trial/evidence/frames/idle_09.jpg",
+      "SANAA-003/trial/evidence/frames/idle_10.jpg",
+      "SANAA-003/trial/evidence/frames/idle_11.jpg",
+      "SANAA-003/trial/evidence/frames/idle_12.jpg",
+      "SANAA-003/trial/evidence/frames/idle_13.jpg",
+      "SANAA-003/trial/evidence/frames/idle_14.jpg",
+      "SANAA-003/trial/evidence/frames/idle_15.jpg",
+      "SANAA-003/trial/evidence/frames/idle_16.jpg",
+      "SANAA-003/trial/evidence/frames/idle_17.jpg",
+      "SANAA-003/trial/evidence/frames/idle_18.jpg",
+      "SANAA-003/trial/evidence/frames/idle_19.jpg",
+      "SANAA-003/trial/evidence/frames/idle_20.jpg",
+      "SANAA-003/trial/evidence/gifs/idle.gif",
+      "SANAA-003/trial/evidence/sheets/idle_sheet.jpg",
+      "SANAA-003/trial/evidence/frames/walk_01.jpg",
+      "SANAA-003/trial/evidence/frames/walk_02.jpg",
+      "SANAA-003/trial/evidence/frames/walk_03.jpg",
+      "SANAA-003/trial/evidence/frames/walk_04.jpg",
+      "SANAA-003/trial/evidence/frames/walk_05.jpg",
+      "SANAA-003/trial/evidence/frames/walk_06.jpg",
+      "SANAA-003/trial/evidence/frames/walk_07.jpg",
+      "SANAA-003/trial/evidence/frames/walk_08.jpg",
+      "SANAA-003/trial/evidence/frames/walk_09.jpg",
+      "SANAA-003/trial/evidence/frames/walk_10.jpg",
+      "SANAA-003/trial/evidence/frames/walk_11.jpg",
+      "SANAA-003/trial/evidence/frames/walk_12.jpg",
+      "SANAA-003/trial/evidence/frames/walk_13.jpg",
+      "SANAA-003/trial/evidence/frames/walk_14.jpg",
+      "SANAA-003/trial/evidence/frames/walk_15.jpg",
+      "SANAA-003/trial/evidence/frames/walk_16.jpg",
+      "SANAA-003/trial/evidence/frames/walk_17.jpg",
+      "SANAA-003/trial/evidence/frames/walk_18.jpg",
+      "SANAA-003/trial/evidence/frames/walk_19.jpg",
+      "SANAA-003/trial/evidence/frames/walk_20.jpg",
+      "SANAA-003/trial/evidence/gifs/walk.gif",
+      "SANAA-003/trial/evidence/sheets/walk_sheet.jpg",
+      "SANAA-003/trial/evidence/frames/run_01.jpg",
+      "SANAA-003/trial/evidence/frames/run_02.jpg",
+      "SANAA-003/trial/evidence/frames/run_03.jpg",
+      "SANAA-003/trial/evidence/frames/run_04.jpg",
+      "SANAA-003/trial/evidence/frames/run_05.jpg",
+      "SANAA-003/trial/evidence/frames/run_06.jpg",
+      "SANAA-003/trial/evidence/frames/run_07.jpg",
+      "SANAA-003/trial/evidence/frames/run_08.jpg",
+      "SANAA-003/trial/evidence/frames/run_09.jpg",
+      "SANAA-003/trial/evidence/frames/run_10.jpg",
+      "SANAA-003/trial/evidence/frames/run_11.jpg",
+      "SANAA-003/trial/evidence/frames/run_12.jpg",
+      "SANAA-003/trial/evidence/frames/run_13.jpg",
+      "SANAA-003/trial/evidence/frames/run_14.jpg",
+      "SANAA-003/trial/evidence/gifs/run.gif",
+      "SANAA-003/trial/evidence/sheets/run_sheet.jpg",
+      "SANAA-003/trial/evidence/frames/jump_01.jpg",
+      "SANAA-003/trial/evidence/frames/jump_02.jpg",
+      "SANAA-003/trial/evidence/frames/jump_03.jpg",
+      "SANAA-003/trial/evidence/frames/jump_04.jpg",
+      "SANAA-003/trial/evidence/frames/jump_05.jpg",
+      "SANAA-003/trial/evidence/frames/jump_06.jpg",
+      "SANAA-003/trial/evidence/frames/jump_07.jpg",
+      "SANAA-003/trial/evidence/frames/jump_08.jpg",
+      "SANAA-003/trial/evidence/frames/jump_09.jpg",
+      "SANAA-003/trial/evidence/frames/jump_10.jpg",
+      "SANAA-003/trial/evidence/frames/jump_11.jpg",
+      "SANAA-003/trial/evidence/frames/jump_12.jpg",
+      "SANAA-003/trial/evidence/frames/jump_13.jpg",
+      "SANAA-003/trial/evidence/frames/jump_14.jpg",
+      "SANAA-003/trial/evidence/frames/jump_15.jpg",
+      "SANAA-003/trial/evidence/frames/jump_16.jpg",
+      "SANAA-003/trial/evidence/gifs/jump.gif",
+      "SANAA-003/trial/evidence/sheets/jump_sheet.jpg",
+      "SANAA-003/trial/evidence/closeups/idle_hem_t0.50.jpg",
+      "SANAA-003/trial/evidence/closeups/idle_hemSide_t0.50.jpg",
+      "SANAA-003/trial/evidence/closeups/idle_neck_t0.50.jpg",
+      "SANAA-003/trial/evidence/closeups/idle_shoulders_t0.50.jpg",
+      "SANAA-003/trial/evidence/closeups/idle_upperBack_t0.50.jpg",
+      "SANAA-003/trial/evidence/closeups/idle_hem_t1.50.jpg",
+      "SANAA-003/trial/evidence/closeups/idle_hemSide_t1.50.jpg",
+      "SANAA-003/trial/evidence/closeups/idle_neck_t1.50.jpg",
+      "SANAA-003/trial/evidence/closeups/idle_shoulders_t1.50.jpg",
+      "SANAA-003/trial/evidence/closeups/idle_upperBack_t1.50.jpg",
+      "SANAA-003/trial/evidence/sheets/closeups_idle.jpg",
+      "SANAA-003/trial/evidence/closeups/walk_hem_t0.25.jpg",
+      "SANAA-003/trial/evidence/closeups/walk_hemSide_t0.25.jpg",
+      "SANAA-003/trial/evidence/closeups/walk_neck_t0.25.jpg",
+      "SANAA-003/trial/evidence/closeups/walk_shoulders_t0.25.jpg",
+      "SANAA-003/trial/evidence/closeups/walk_upperBack_t0.25.jpg",
+      "SANAA-003/trial/evidence/closeups/walk_hem_t0.75.jpg",
+      "SANAA-003/trial/evidence/closeups/walk_hemSide_t0.75.jpg",
+      "SANAA-003/trial/evidence/closeups/walk_neck_t0.75.jpg",
+      "SANAA-003/trial/evidence/closeups/walk_shoulders_t0.75.jpg",
+      "SANAA-003/trial/evidence/closeups/walk_upperBack_t0.75.jpg",
+      "SANAA-003/trial/evidence/sheets/closeups_walk.jpg",
+      "SANAA-003/trial/evidence/closeups/run_hem_t0.17.jpg",
+      "SANAA-003/trial/evidence/closeups/run_hemSide_t0.17.jpg",
+      "SANAA-003/trial/evidence/closeups/run_neck_t0.17.jpg",
+      "SANAA-003/trial/evidence/closeups/run_shoulders_t0.17.jpg",
+      "SANAA-003/trial/evidence/closeups/run_upperBack_t0.17.jpg",
+      "SANAA-003/trial/evidence/closeups/run_hem_t0.53.jpg",
+      "SANAA-003/trial/evidence/closeups/run_hemSide_t0.53.jpg",
+      "SANAA-003/trial/evidence/closeups/run_neck_t0.53.jpg",
+      "SANAA-003/trial/evidence/closeups/run_shoulders_t0.53.jpg",
+      "SANAA-003/trial/evidence/closeups/run_upperBack_t0.53.jpg",
+      "SANAA-003/trial/evidence/sheets/closeups_run.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_hem_t0.15.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_hemSide_t0.15.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_neck_t0.15.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_shoulders_t0.15.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_upperBack_t0.15.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_hem_t0.45.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_hemSide_t0.45.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_neck_t0.45.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_shoulders_t0.45.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_upperBack_t0.45.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_hem_t0.75.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_hemSide_t0.75.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_neck_t0.75.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_shoulders_t0.75.jpg",
+      "SANAA-003/trial/evidence/closeups/jump_upperBack_t0.75.jpg",
+      "SANAA-003/trial/evidence/sheets/closeups_jump.jpg",
+      "SANAA-003/trial/evidence/frames/transition_01.jpg",
+      "SANAA-003/trial/evidence/frames/transition_02.jpg",
+      "SANAA-003/trial/evidence/frames/transition_03.jpg",
+      "SANAA-003/trial/evidence/frames/transition_04.jpg",
+      "SANAA-003/trial/evidence/frames/transition_05.jpg",
+      "SANAA-003/trial/evidence/frames/transition_06.jpg",
+      "SANAA-003/trial/evidence/frames/transition_07.jpg",
+      "SANAA-003/trial/evidence/frames/transition_08.jpg",
+      "SANAA-003/trial/evidence/frames/transition_09.jpg",
+      "SANAA-003/trial/evidence/sheets/transition_poses.jpg"
+    ]
+  },
+  "fps": {
+    "note": "SwiftShader CPU rasterizer in the sandbox; NOT phone GPU performance",
+    "viewport": [
+      420,
+      760
+    ],
+    "samplesAfter1500ms": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "drawCalls": 13,
+    "trianglesRendered": 376355,
+    "renderMemory": {
+      "calls": 13,
+      "triangles": 376355,
+      "points": 0,
+      "lines": 0,
+      "geometries": 20,
+      "textures": 51
+    },
+    "consoleErrors": [],
+    "screenshot": "SANAA-003/trial/evidence/page_phone_viewport.png"
+  },
+  "scope_check_final": {
+    "changedFiles": 74,
+    "outsideTrial": [],
+    "ok": true
+  },
+  "failures": [],
+  "passed": true,
+  "durationSeconds": 442.5
+}
