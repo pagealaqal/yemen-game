@@ -827,6 +827,29 @@ async def main():
 
     server.shutdown()
 
+    # final scope check (after evidence was written): still only SANAA-003/trial/
+    final_status = subprocess.check_output(
+        ["git", "status", "--porcelain", "--untracked-files=all"], cwd=ROOT, text=True
+    )
+    final_paths = []
+    final_outside = []
+    for line in final_status.splitlines():
+        if not line.strip():
+            continue
+        path = line[3:].strip().strip('"')
+        if " -> " in path:
+            path = path.split(" -> ", 1)[1]
+        final_paths.append(path)
+        if not path.startswith("SANAA-003/trial/"):
+            final_outside.append(path)
+    results["scope_check_final"] = {
+        "changedFiles": len(final_paths),
+        "outsideTrial": final_outside,
+        "ok": len(final_outside) == 0,
+    }
+    if final_outside:
+        failures.append("changes outside SANAA-003/trial/ at end: " + ", ".join(final_outside))
+
     results["failures"] = failures
     results["passed"] = len(failures) == 0
     results["durationSeconds"] = round(time.time() - started, 1)
