@@ -1,18 +1,18 @@
 {
-  "generated_at_utc": "2026-12-30T16:57:21+00:00",
+  "generated_at_utc": "2026-12-30T17:36:13+00:00",
   "branch": "sanaa-003-player-rig-trial-opencode",
   "base_commit": "2da53965815946fea4b4432ee81a026b8a3cd3c9",
-  "glb_path": "SANAA-003/player-rig-opencode/sanaa-003-player-rigged-v2.glb",
-  "expected_glb_sha256": "7a0bcdd486c4bbfff886ba3be950992f4540ffa94ded7ae43702b3e65b6244b8",
+  "glb_path": "SANAA-003/trial/assets/sanaa-003-player-rigged-v3.glb",
+  "expected_glb_sha256": "cf90e549b389f6b60d39fed934e19e44224d978f79e0a53914342ec29ee419b4",
   "expected_glb_bytes": 9281880,
   "static": {
-    "glbSha256": "7a0bcdd486c4bbfff886ba3be950992f4540ffa94ded7ae43702b3e65b6244b8",
+    "glbSha256": "cf90e549b389f6b60d39fed934e19e44224d978f79e0a53914342ec29ee419b4",
     "glbBytes": 9281880,
     "glbHashMatches": true,
     "glbBytesMatch": true
   },
   "scope_check": {
-    "changedFiles": 1,
+    "changedFiles": 5,
     "outsideTrial": [],
     "ok": true,
     "trackedDiffOutsideTrial": []
@@ -23,7 +23,7 @@
     "consoleErrors": [],
     "servedGlbHash": {
       "bytes": 9281880,
-      "sha256": "7a0bcdd486c4bbfff886ba3be950992f4540ffa94ded7ae43702b3e65b6244b8",
+      "sha256": "cf90e549b389f6b60d39fed934e19e44224d978f79e0a53914342ec29ee419b4",
       "status": 200
     },
     "servedGlbHashMatches": true,
@@ -1142,8 +1142,8 @@
       "groundedMaxGap": 4e-05,
       "rootYMin": 0,
       "rootYMax": 0,
-      "skinnedTopMax": 1.7414,
-      "skinnedTopMin": 1.7238,
+      "skinnedTopMax": 1.7391,
+      "skinnedTopMin": 1.7215,
       "speedMax": 4.5,
       "animations": [
         "walk"
@@ -1551,8 +1551,8 @@
       "groundedMaxGap": 0.04369,
       "rootYMin": 0,
       "rootYMax": 0,
-      "skinnedTopMax": 1.7559,
-      "skinnedTopMin": 1.6672,
+      "skinnedTopMax": 1.7505,
+      "skinnedTopMin": 1.6618,
       "speedMax": 9.0,
       "animations": [
         "run"
@@ -1896,8 +1896,8 @@
       "groundedMaxGap": 0.00342,
       "rootYMin": 0,
       "rootYMax": 1.295,
-      "skinnedTopMax": 3.2528,
-      "skinnedTopMin": 1.6165,
+      "skinnedTopMax": 3.2515,
+      "skinnedTopMin": 1.5999,
       "speedMax": 0,
       "animations": [
         "idle",
@@ -2447,10 +2447,10 @@
       760
     ],
     "samplesAfter1500ms": [
-      19,
       21,
+      17,
       21,
-      20
+      19
     ],
     "drawCalls": 3,
     "trianglesRendered": 15606,
@@ -2466,11 +2466,11 @@
     "screenshot": "SANAA-003/trial/evidence/page_phone_viewport.png"
   },
   "scope_check_final": {
-    "changedFiles": 76,
+    "changedFiles": 122,
     "outsideTrial": [],
     "ok": true
   },
   "failures": [],
   "passed": true,
-  "durationSeconds": 52.9
+  "durationSeconds": 53.9
 }

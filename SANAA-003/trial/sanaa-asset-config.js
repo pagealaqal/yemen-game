@@ -12,9 +12,12 @@
  */
 
 export const ASSET_CONFIG = Object.freeze({
-  glbPath: '../player-rig-opencode/sanaa-003-player-rigged-v2.glb',
+  // v3: v2 (7a0bcdd4…) with the walk/run/jump torso lean corrected from
+  // backward to forward (owner report, 2026-12-30). Geometry, skins, materials
+  // and images are byte-identical to v2; only 9 animation sampler views differ.
+  glbPath: 'assets/sanaa-003-player-rigged-v3.glb',
   glbSha256:
-    '7a0bcdd486c4bbfff886ba3be950992f4540ffa94ded7ae43702b3e65b6244b8',
+    'cf90e549b389f6b60d39fed934e19e44224d978f79e0a53914342ec29ee419b4',
   glbBytes: 9281880,
   sourceHeightUnits: 0.998046875,
   targetHeightUnits: 1.75,

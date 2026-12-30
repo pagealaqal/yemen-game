@@ -5,7 +5,7 @@ SANAA-003 trial — automated verification (local, headless Chrome/Playwright).
 What it checks (all measured, nothing assumed):
   1. Static: approved GLB hash/size; only SANAA-003/trial/ touched.
   2. Page opens in headless Chrome with WebGL2 and zero console/page errors.
-  3. The GLB served over HTTP hashes to 7a0bcdd4… (no rebuild, no material edits).
+  3. The GLB served over HTTP hashes to cf90e549… (v3: lean fix; geometry/skins/materials/images byte-identical to v2 7a0bcdd4…).
   4. Bind/rest bounds after wrapper scale are y in [0, 1.75] (±1e-3).
   5. Controller + visual state machine: idle → walk → run → jump → idle,
      with clip durations 2.0 / 1.0 / 0.7 / 0.8 s, jump LoopOnce, cross-fades.
@@ -40,8 +40,8 @@ from playwright.async_api import async_playwright
 TRIAL_DIR = Path(__file__).resolve().parents[1]
 ROOT = Path(__file__).resolve().parents[3]
 EVIDENCE = TRIAL_DIR / "evidence"
-GLB = ROOT / "SANAA-003" / "player-rig-opencode" / "sanaa-003-player-rigged-v2.glb"
-EXPECTED_SHA = "7a0bcdd486c4bbfff886ba3be950992f4540ffa94ded7ae43702b3e65b6244b8"
+GLB = TRIAL_DIR / "assets" / "sanaa-003-player-rigged-v3.glb"
+EXPECTED_SHA = "cf90e549b389f6b60d39fed934e19e44224d978f79e0a53914342ec29ee419b4"
 EXPECTED_BYTES = 9281880
 BASE_COMMIT = "2da53965815946fea4b4432ee81a026b8a3cd3c9"
 CHROME = "/usr/bin/google-chrome"
