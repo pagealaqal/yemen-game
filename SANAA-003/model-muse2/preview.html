@@ -36,6 +36,8 @@
     <tr><td>عرض الكتفين</td><td id="m-shoulders">—</td></tr>
     <tr><td>نصف قطر الكبسولة</td><td id="m-capsule">—</td></tr>
     <tr><td>عدد أجزاء الشخصية</td><td id="m-parts">—</td></tr>
+    <tr><td>شبكات الشخصية</td><td id="m-meshes">1 (SkinnedMesh)</td></tr>
+    <tr><td>Draw calls (الشخصية)</td><td id="m-char-draws">1 (+1 ظل)</td></tr>
     <tr><td>Draw calls (المشهد)</td><td id="m-draws">—</td></tr>
     <tr><td>الحركة الحالية</td><td id="m-mode">idle</td></tr>
   </table>
@@ -53,7 +55,19 @@
 
 <script type="module">
 import * as THREE from '../../three.module.js';
-import { SPEC, MATERIALS, JOINTS, PARTS, computeBounds, poseAt } from './player-model.js';
+import { SPEC, MATERIALS, JOINTS, PARTS, RENDER_PLAN, jointWorldPositions,
+  computeBounds, poseAt } from './player-model.js';
+
+// Optional URL params (used for review screenshots): ?view=front|side|back|
+// three-quarter, ?mode=idle|walk|run|jump, ?shot=1 hides the panel and
+// freezes the pose. Default view is FRONT (review #949): face, thobe front
+// and the upright janbiya face the camera on load.
+const params = new URLSearchParams(location.search);
+const VIEWS = { front: 0, side: Math.PI / 2, back: Math.PI, 'three-quarter': 0.55 };
+if (params.get('shot') === '1') {
+  document.getElementById('panel').style.display = 'none';
+  document.getElementById('hint').style.display = 'none';
+}
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -68,8 +82,9 @@ scene.background = new THREE.Color('#cfe0ea');
 scene.fog = new THREE.Fog('#cfe0ea', 18, 42);
 
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 100);
-let theta = 0.55, phi = 1.22, radius = 4.4;
-const target = new THREE.Vector3(0, 0.95, 0);
+let theta = VIEWS[params.get('view')] ?? 0; // 0 = straight in front (+Z)
+let phi = 1.32, radius = 3.9;
+const target = new THREE.Vector3(0, 0.90, 0);
 function placeCamera() {
   camera.position.set(
     target.x + radius * Math.sin(phi) * Math.sin(theta),
@@ -243,80 +258,108 @@ const heightLabel = label('1.75م', 0.8);
 heightLabel.position.set(-0.44, SPEC.height + 0.17, 0.15);
 scene.add(heightLabel);
 
-// ---------- build the character from the descriptor ----------
-const matCache = new Map();
-function material(name) {
-  if (!matCache.has(name)) {
-    const m = MATERIALS[name];
-    matCache.set(name, new THREE.MeshStandardMaterial({
-      color: m.color, roughness: m.roughness, metalness: m.metalness ?? 0,
-    }));
-  }
-  return matCache.get(name);
-}
+// ---------- build the character: ONE merged skinned mesh ----------
+// Review #949: instead of one mesh per part (48 draw calls), every part's
+// geometry is baked into a single BufferGeometry with per-vertex colours and
+// rigid skinning (weight 1.0 on the part's joint). The character is therefore
+// 1 draw call in the main pass (+1 shadow pass), under the contract ceiling
+// of 5, while poseAt still drives the same joint hierarchy via bones.
+// Trade-off: one material => uniform roughness/metalness; colour is kept as
+// vertex colour, and joints deform rigidly (no smooth blend), as before.
+const jointWorld = jointWorldPositions();
+const jointIndex = new Map(JOINTS.map((j, i) => [j.name, i]));
 
-function buildPart(part) {
-  const mat = material(part.material);
-  let mesh;
+function partGeometries(part) {
+  // Returns geometries already transformed into rest-pose world space.
+  const world = jointWorld[part.joint].map((v, i) => v + part.position[i]);
+  const rot = part.rotation ?? (part.kind === 'torus' ? [Math.PI / 2, 0, 0] : [0, 0, 0]);
+  const quat = new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot));
+  const scale = part.scale ?? (part.kind === 'torus'
+    ? [1, part.scaleZ ?? 1, 1] // local Y maps to world Z after the flat rotation
+    : [1, 1, part.scaleZ ?? 1]);
+  const place = (geom, offset = [0, 0, 0]) => {
+    const m = new THREE.Matrix4().compose(
+      new THREE.Vector3(world[0] + offset[0], world[1] + offset[1], world[2] + offset[2]),
+      quat, new THREE.Vector3(...scale));
+    geom.applyMatrix4(m);
+    return geom;
+  };
   switch (part.kind) {
-    case 'capsule':
-      mesh = new THREE.Mesh(new THREE.CapsuleGeometry(part.radius, part.length, 6, 16), mat);
-      break;
-    case 'sphere':
-      mesh = new THREE.Mesh(new THREE.SphereGeometry(part.radius, 24, 18), mat);
-      if (part.scale) mesh.scale.set(...part.scale);
-      break;
-    case 'box':
-      mesh = new THREE.Mesh(new THREE.BoxGeometry(...part.size), mat);
-      break;
+    case 'capsule': return [place(new THREE.CapsuleGeometry(part.radius, part.length, 6, 16))];
+    case 'sphere': return [place(new THREE.SphereGeometry(part.radius, 24, 18))];
+    case 'box': return [place(new THREE.BoxGeometry(...part.size))];
     case 'cylinder':
-      mesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(part.radiusTop, part.radiusBottom, part.height, 28), mat);
-      if (part.scaleZ) mesh.scale.z = part.scaleZ;
-      break;
+      return [place(new THREE.CylinderGeometry(part.radiusTop, part.radiusBottom, part.height, 28))];
     case 'lathe': {
       const pts = part.profile.map(([r, y]) => new THREE.Vector2(r, y));
-      mesh = new THREE.Mesh(new THREE.LatheGeometry(pts, 36), mat);
-      if (part.scaleZ) mesh.scale.z = part.scaleZ;
-      break;
+      return [place(new THREE.LatheGeometry(pts, 36))];
     }
     case 'torus':
-      mesh = new THREE.Mesh(
-        new THREE.TorusGeometry(part.radius, part.tube, 12, 36, part.arc ?? Math.PI * 2), mat);
-      mesh.rotation.x = Math.PI / 2; // lie flat unless the part overrides rotation
-      if (part.scaleZ) mesh.scale.y = part.scaleZ; // local Y maps to world Z after the flat rotation
-      break;
+      return [place(new THREE.TorusGeometry(
+        part.radius, part.tube, 12, 36, part.arc ?? Math.PI * 2))];
     case 'ringStuds': {
-      mesh = new THREE.InstancedMesh(
-        new THREE.SphereGeometry(part.studRadius, 10, 8), mat, part.count);
-      const m4 = new THREE.Matrix4();
+      const geoms = [];
       for (let i = 0; i < part.count; i++) {
         const a = (i / part.count) * Math.PI * 2;
-        m4.makeTranslation(Math.cos(a) * part.radius, 0, Math.sin(a) * part.radius * (part.scaleZ ?? 1));
-        mesh.setMatrixAt(i, m4);
+        geoms.push(place(new THREE.SphereGeometry(part.studRadius, 10, 8),
+          [Math.cos(a) * part.radius, 0, Math.sin(a) * part.radius * (part.scaleZ ?? 1)]));
       }
-      break;
+      return geoms;
     }
     default: throw new Error(`unknown part kind: ${part.kind}`);
   }
-  mesh.position.set(...part.position);
-  if (part.rotation) mesh.rotation.set(...part.rotation);
-  mesh.castShadow = true;
-  mesh.name = part.name;
-  return mesh;
 }
 
-const jointObjects = new Map();
-for (const joint of JOINTS) {
-  const obj = new THREE.Group();
-  obj.name = joint.name;
-  obj.position.set(...joint.position);
-  jointObjects.set(joint.name, obj);
-  if (joint.parent) jointObjects.get(joint.parent).add(obj);
+function buildCharacterGeometry() {
+  const pos = [], norm = [], col = [], skinIdx = [], skinWgt = [], idx = [];
+  let vertBase = 0;
+  for (const part of PARTS) {
+    const color = new THREE.Color(MATERIALS[part.material].color);
+    const bone = jointIndex.get(part.joint);
+    for (const geom of partGeometries(part)) {
+      const p = geom.attributes.position, n = geom.attributes.normal;
+      for (let i = 0; i < p.count; i++) {
+        pos.push(p.getX(i), p.getY(i), p.getZ(i));
+        norm.push(n.getX(i), n.getY(i), n.getZ(i));
+        col.push(color.r, color.g, color.b);
+        skinIdx.push(bone, 0, 0, 0);
+        skinWgt.push(1, 0, 0, 0);
+      }
+      const index = geom.index.array;
+      for (let i = 0; i < index.length; i++) idx.push(index[i] + vertBase);
+      vertBase += p.count;
+      geom.dispose();
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(norm, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  geometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(skinIdx, 4));
+  geometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute(skinWgt, 4));
+  geometry.setIndex(idx);
+  return geometry;
 }
-for (const part of PARTS) jointObjects.get(part.joint).add(buildPart(part));
-const character = jointObjects.get('root');
+
+const bones = JOINTS.map((joint) => {
+  const bone = new THREE.Bone();
+  bone.name = joint.name;
+  bone.position.set(...joint.position);
+  return bone;
+});
+JOINTS.forEach((joint, i) => {
+  if (joint.parent) bones[jointIndex.get(joint.parent)].add(bones[i]);
+});
+const character = new THREE.SkinnedMesh(
+  buildCharacterGeometry(),
+  new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.08 }));
+character.name = 'sanaa003-muse2-character';
+character.castShadow = true;
+character.frustumCulled = false; // skinned bounds move with the pose
+character.add(bones[0]);
+character.bind(new THREE.Skeleton(bones));
 scene.add(character);
+const jointObjects = new Map(JOINTS.map((j, i) => [j.name, bones[i]]));
 
 // Faint collision-capsule ghost (radius 0.35) so fit can be judged visually.
 const capsuleGhost = new THREE.Mesh(
@@ -331,10 +374,18 @@ document.getElementById('m-height').textContent = `${bounds.height.toFixed(2)} m
 document.getElementById('m-shoulders').textContent = `${SPEC.shoulderWidth.toFixed(2)} m`;
 document.getElementById('m-capsule').textContent = `${SPEC.capsuleRadius.toFixed(2)} m`;
 document.getElementById('m-parts').textContent = String(PARTS.length);
+document.getElementById('m-meshes').textContent =
+  `${RENDER_PLAN.characterMeshes} (SkinnedMesh)`;
+document.getElementById('m-char-draws').textContent =
+  `${RENDER_PLAN.mainPassDrawCalls} (+${RENDER_PLAN.shadowPassDrawCalls} ظل) / سقف ${RENDER_PLAN.budget}`;
 
 // ---------- animation + controls ----------
-let mode = 'idle';
+let mode = ['idle', 'walk', 'run', 'jump'].includes(params.get('mode'))
+  ? params.get('mode') : 'idle';
 let modeStart = performance.now() / 1000;
+document.querySelectorAll('#modes button').forEach((b) =>
+  b.classList.toggle('active', b.dataset.mode === mode));
+document.getElementById('m-mode').textContent = mode;
 document.getElementById('modes').addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-mode]');
   if (!btn) return;
@@ -372,7 +423,7 @@ addEventListener('resize', () => {
 let lastDrawUpdate = 0;
 renderer.setAnimationLoop(() => {
   const now = performance.now() / 1000;
-  const pose = poseAt(mode, now - modeStart);
+  const pose = poseAt(mode, params.get('shot') === '1' ? 0.6 : now - modeStart);
   for (const [name, obj] of jointObjects) {
     const rot = pose.joints[name];
     if (rot) obj.rotation.set(rot[0], rot[1], rot[2]);
@@ -382,6 +433,15 @@ renderer.setAnimationLoop(() => {
   character.position.set(0, pose.rootY, 0);
   capsuleGhost.position.y = SPEC.height / 2 + pose.rootY;
   renderer.render(scene, camera);
+  if (!window.__previewReady) {
+    window.__previewReady = {
+      characterMeshes: RENDER_PLAN.characterMeshes,
+      characterDrawCalls: RENDER_PLAN.totalDrawCalls,
+      sceneDrawCalls: renderer.info.render.calls,
+      parts: PARTS.length, mode,
+    };
+    document.body.dataset.previewReady = '1';
+  }
   if (now - lastDrawUpdate > 0.5) {
     lastDrawUpdate = now;
     document.getElementById('m-draws').textContent = String(renderer.info.render.calls);

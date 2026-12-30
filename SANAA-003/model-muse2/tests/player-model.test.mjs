@@ -2,9 +2,10 @@
 // Run from the repository root:  node --test SANAA-003/model-muse2/tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
-  SPEC, MATERIALS, JOINTS, PARTS, ANIMATIONS,
-  jointWorldPositions, computeBounds, poseAt,
+  SPEC, MATERIALS, JOINTS, PARTS, ANIMATIONS, RENDER_PLAN, JUMP_DURATION_SECONDS,
+  jointWorldPositions, computeBounds, partRadialBound, poseAt,
 } from '../player-model.js';
 
 const EPS = 1e-9;
@@ -33,7 +34,8 @@ test('model fits inside the 0.35 collision capsule radius', () => {
 test('shoulder width is 0.46 (joint offset + upper-arm radius)', () => {
   const joints = jointWorldPositions();
   const upperArm = PARTS.find((p) => p.name === 'upperArmL');
-  const width = 2 * (Math.abs(joints.shoulderL[0]) + upperArm.radius);
+  const width = 2 * (Math.abs(joints.shoulderL[0])
+    + Math.abs(upperArm.position[0]) + upperArm.radius);
   assert.ok(near(width, 0.46), `shoulderWidth=${width}`);
   assert.ok(near(joints.shoulderL[1], joints.shoulderR[1], EPS));
 });
@@ -62,7 +64,7 @@ test('required dress elements are present', () => {
   for (const required of [
     'thobeSkirt', 'thobeChest', 'upperArmL', 'forearmR', // long thobe, long sleeves
     'belt', 'beltStuds', 'janbiyaSheath', 'janbiyaHandle', // wide belt + curved janbiya
-    'headWrapCap', 'headWrapBand', 'headWrapTail', // wrapped head cloth
+    'headWrapCap', 'headWrapBand', 'headWrapFold1', 'headWrapFold2', // wrapped cloth
     'sandalSoleL', 'sandalSoleR', 'sandalStrapL', 'sandalStrapR', // leather sandals
   ]) assert.ok(names.has(required), `missing part ${required}`);
 });
@@ -118,4 +120,95 @@ test('walk and run actually swing the legs in opposition; jump leaves the ground
 
 test('unknown animation is rejected', () => {
   assert.throws(() => poseAt('dance', 0), /unknown animation/);
+});
+
+test('character draw calls are within the contract ceiling of 5 (review #949)', () => {
+  assert.equal(SPEC.maxCharacterDrawCalls, 5);
+  assert.equal(RENDER_PLAN.strategy, 'single-skinned-mesh-vertex-colors');
+  assert.equal(RENDER_PLAN.characterMeshes, 1);
+  assert.ok(RENDER_PLAN.totalDrawCalls <= SPEC.maxCharacterDrawCalls,
+    `totalDrawCalls=${RENDER_PLAN.totalDrawCalls}`);
+  // Every part must be assignable to exactly one bone for the merged mesh:
+  // a real joint (checked above) is that assignment, so parts never add meshes.
+  const jointNames = new Set(JOINTS.map((j) => j.name));
+  for (const part of PARTS) assert.ok(jointNames.has(part.joint), part.name);
+  assert.ok(JOINTS.length <= 32, `bones=${JOINTS.length}`);
+});
+
+test('preview builds one SkinnedMesh and defaults to a front camera', () => {
+  const html = readFileSync(new URL('../preview.html', import.meta.url), 'utf8');
+  assert.match(html, /new THREE\.SkinnedMesh\(/);
+  assert.match(html, /vertexColors: true/);
+  assert.match(html, /skinWeight/);
+  assert.doesNotMatch(html, /jointObjects\.get\(part\.joint\)\.add\(buildPart/);
+  assert.match(html, /let theta = VIEWS\[params\.get\('view'\)\] \?\? 0;/);
+  assert.match(html, /front: 0/);
+});
+
+test('janbiya stands upright at the centre front of the belt', () => {
+  const sheath = PARTS.find((p) => p.name === 'janbiyaSheath');
+  const handle = PARTS.find((p) => p.name === 'janbiyaHandle');
+  const pommel = PARTS.find((p) => p.name === 'janbiyaPommel');
+  assert.ok(Math.abs(sheath.position[0]) <= 0.03, `sheath x=${sheath.position[0]}`);
+  assert.ok(Math.abs(handle.position[0]) <= 0.03, `handle x=${handle.position[0]}`);
+  assert.ok(sheath.position[2] > 0.14 && handle.position[2] > 0.14, 'at the front');
+  assert.ok(handle.position[1] > sheath.position[1], 'handle above sheath');
+  assert.ok(pommel.position[1] > handle.position[1], 'pommel on top');
+  assert.ok(Math.abs(handle.rotation[2]) <= 0.1,
+    `handle must be near-vertical, tilt=${handle.rotation[2]}`);
+});
+
+test('head wrap reads as folded cloth: crown folds, no hanging tail', () => {
+  const names = new Set(PARTS.map((p) => p.name));
+  assert.ok(!names.has('headWrapTail'), 'tail removed');
+  assert.ok(!names.has('headWrapKnot'), 'cap knot removed');
+  for (const fold of ['headWrapFold1', 'headWrapFold2', 'headWrapBand2']) {
+    assert.ok(names.has(fold), `missing ${fold}`);
+  }
+});
+
+test('arms read apart from the thobe (shaded sleeves, seam, outward idle)', () => {
+  for (const name of ['upperArmL', 'upperArmR', 'forearmL', 'forearmR']) {
+    const part = PARTS.find((p) => p.name === name);
+    assert.equal(part.material, 'sleeveShade', name);
+    assert.notEqual(MATERIALS.sleeveShade.color, MATERIALS.thobeMain.color);
+    assert.ok(part.position[2] > 0, `${name} sits forward of the torso axis`);
+  }
+  const names = new Set(PARTS.map((p) => p.name));
+  assert.ok(names.has('elbowCapL') && names.has('elbowCapR'));
+  const idle = poseAt('idle', 0.6);
+  assert.ok(idle.joints.shoulderL[2] <= -0.1, `idle arm angle=${idle.joints.shoulderL[2]}`);
+  assert.ok(idle.joints.shoulderR[2] >= 0.1);
+});
+
+test('capsule containment is proven with rotation, not axis-by-axis (#953)', () => {
+  const joints = jointWorldPositions();
+  // Every part, rotated ones included, has a radial upper bound inside 0.35.
+  for (const part of PARTS) {
+    const bound = partRadialBound(part, joints);
+    assert.ok(bound <= SPEC.capsuleRadius, `${part.name} radial bound=${bound}`);
+  }
+  const b = computeBounds();
+  assert.ok(b.maxRadial <= SPEC.capsuleRadius, `maxRadial=${b.maxRadial}`);
+  // The bound is a real proof figure, not a trivial zero: it must at least
+  // cover the widest axis extent (thobe skirt radius 0.255).
+  assert.ok(b.maxRadial >= 0.255, `maxRadial=${b.maxRadial}`);
+  // Rotated parts are actually exercised by the corner check.
+  assert.ok(PARTS.some((p) => p.rotation), 'expected rotated parts');
+  const sheath = PARTS.find((p) => p.name === 'janbiyaSheath');
+  assert.ok(partRadialBound(sheath, joints) > Math.hypot(...sheath.position.slice(0, 1), sheath.position[2]),
+    'sheath bound must include its extent, not just its centre');
+});
+
+test('jump is a non-repeating 0.8 s clip holding the airborne pose (#953)', () => {
+  assert.equal(JUMP_DURATION_SECONDS, 0.8);
+  const atEnd = poseAt('jump', 0.8);
+  assert.ok(atEnd.rootY > 0.35, `airborne rootY=${atEnd.rootY}`);
+  // Held, not looped: later times give the identical airborne pose.
+  assert.deepEqual(poseAt('jump', 1.6), atEnd);
+  assert.deepEqual(poseAt('jump', 5.0), atEnd);
+  assert.notDeepEqual(poseAt('jump', 0.9), poseAt('jump', 0));
+  // Crouch precedes the airborne pose inside the clip.
+  assert.ok(poseAt('jump', 0.08).rootY < 0, 'crouch dips before take-off');
+  assert.ok(poseAt('jump', 0.4).rootY > 0.2, 'airborne by mid-clip');
 });
