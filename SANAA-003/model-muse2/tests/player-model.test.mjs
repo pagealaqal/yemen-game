@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   SPEC, MATERIALS, JOINTS, PARTS, ANIMATIONS, RENDER_PLAN, JUMP_DURATION_SECONDS,
-  jointWorldPositions, computeBounds, partRadialBound, poseAt,
+  jointWorldPositions, computeBounds, partRadialBound, poseAt, poseRadialBound,
 } from '../player-model.js';
 
 const EPS = 1e-9;
@@ -211,4 +211,31 @@ test('jump is a non-repeating 0.8 s clip holding the airborne pose (#953)', () =
   // Crouch precedes the airborne pose inside the clip.
   assert.ok(poseAt('jump', 0.08).rootY < 0, 'crouch dips before take-off');
   assert.ok(poseAt('jump', 0.4).rootY > 0.2, 'airborne by mid-clip');
+});
+
+test('animated radial excursion is measured; capsule claim is rest-pose only (#955)', () => {
+  // Dense sampling of the conservative per-pose bound. This is a sampled
+  // measurement, not a continuous proof; the proven claim stays rest-pose.
+  const sampledMax = (mode, duration, step) => {
+    let best = { bound: 0, part: null };
+    for (let t = 0; t <= duration; t += step) {
+      const r = poseRadialBound(mode, t);
+      if (r.bound > best.bound) best = r;
+    }
+    return best;
+  };
+  // Idle stays inside the capsule across its sampled cycle.
+  const idle = sampledMax('idle', 30, 0.005);
+  assert.ok(idle.bound <= SPEC.capsuleRadius, `idle bound=${idle.bound} (${idle.part})`);
+  // Walk/run feet stride outside the collision capsule, jump hands rise
+  // out of it: documented excursion with ceilings, not containment.
+  const walk = sampledMax('walk', 2, 0.002);
+  assert.ok(walk.bound > SPEC.capsuleRadius && walk.bound <= 0.70,
+    `walk bound=${walk.bound} (${walk.part})`);
+  const run = sampledMax('run', 2, 0.002);
+  assert.ok(run.bound > walk.bound && run.bound <= 0.90,
+    `run bound=${run.bound} (${run.part})`);
+  const jump = sampledMax('jump', JUMP_DURATION_SECONDS, 0.001);
+  assert.ok(jump.bound > SPEC.capsuleRadius && jump.bound <= 0.75,
+    `jump bound=${jump.bound} (${jump.part})`);
 });

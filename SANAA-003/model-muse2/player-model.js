@@ -7,7 +7,7 @@
 export const SPEC = Object.freeze({
   height: 1.75, // world units == metres
   shoulderWidth: 0.46,
-  capsuleRadius: 0.35, // gameplay collision capsule the model must fit inside
+  capsuleRadius: 0.35, // gameplay collision capsule; rest pose fits inside (animated limbs stride out, see poseRadialBound)
   maxCharacterDrawCalls: 5, // contract ceiling for the whole player character
   direction: 'Model 1 (realistic)',
 });
@@ -403,4 +403,58 @@ export function poseAt(mode, t) {
     set('head', -0.15 * crouch);
   }
   return { mode, rootX: 0, rootY, rootZ: 0, joints: j };
+}
+
+// --- Animated radial bound (review #955) -----------------------------------
+// computeBounds().maxRadial proves capsule containment in the REST pose
+// only. During walk/run the feet stride forward/back and during jump the
+// hands rise overhead, so animated parts legitimately leave the 0.35
+// collision capsule (the capsule is gameplay collision, not a visual cage).
+// poseRadialBound gives the same conservative extent-box corner bound for
+// one animated pose, via forward kinematics over the joint hierarchy, so
+// the animated excursion is measured and documented instead of implied.
+function eulerMatrix(euler) {
+  const cols = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((e) => rotateOffset(e, euler));
+  return [0, 1, 2].map((i) => cols.map((c) => c[i]));
+}
+const matMul = (A, B) => A.map((row) => B[0].map((_, j) =>
+  row.reduce((sum, v, k) => sum + v * B[k][j], 0)));
+const matVec = (A, v) => A.map((row) => row.reduce((sum, x, k) => sum + x * v[k], 0));
+const vecAdd = (a, b) => a.map((v, i) => v + b[i]);
+
+export function poseRadialBound(mode, t) {
+  const pose = poseAt(mode, t);
+  const byName = new Map(JOINTS.map((j) => [j.name, j]));
+  const cache = new Map();
+  const resolve = (name) => {
+    if (cache.has(name)) return cache.get(name);
+    const joint = byName.get(name);
+    const parent = joint.parent
+      ? resolve(joint.parent)
+      : { R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], t: [0, 0, 0] };
+    const world = {
+      R: matMul(parent.R, eulerMatrix(pose.joints[name] ?? [0, 0, 0])),
+      t: vecAdd(parent.t, matVec(parent.R, joint.position)),
+    };
+    cache.set(name, world);
+    return world;
+  };
+  let bound = 0;
+  let boundPart = null;
+  for (const part of PARTS) {
+    const { R, t: jointT } = resolve(part.joint);
+    const ext = partExtent(part);
+    const centreLocal = Array.isArray(ext)
+      ? part.position
+      : [part.position[0], (ext.yMin + ext.yMax) / 2, part.position[2]];
+    const half = Array.isArray(ext) ? ext : [ext.x, (ext.yMax - ext.yMin) / 2, ext.z];
+    const centre = vecAdd(jointT, matVec(R, centreLocal));
+    const partR = part.rotation ? matMul(R, eulerMatrix(part.rotation)) : R;
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+      const corner = vecAdd(centre, matVec(partR, [sx * half[0], sy * half[1], sz * half[2]]));
+      const radial = Math.hypot(corner[0], corner[2]);
+      if (radial > bound) { bound = radial; boundPart = part.name; }
+    }
+  }
+  return { bound, part: boundPart };
 }
