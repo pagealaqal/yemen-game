@@ -1,18 +1,18 @@
 {
-  "generated_at_utc": "2026-12-30T20:58:53+00:00",
+  "generated_at_utc": "2026-12-30T21:16:05+00:00",
   "branch": "sanaa-003-player-rig-trial-opencode",
   "base_commit": "2da53965815946fea4b4432ee81a026b8a3cd3c9",
-  "glb_path": "SANAA-003/trial/assets/sanaa-003-player-rigged-v6.glb",
-  "expected_glb_sha256": "f8b2a368ea7ec31883c3dc52b161d4e17b9c410acfe099faf6f58500bd6950b3",
-  "expected_glb_bytes": 9439492,
+  "glb_path": "SANAA-003/trial/assets/sanaa-003-player-rigged-v7.glb",
+  "expected_glb_sha256": "eb08ddf69d828baecd65f8655bc65712e15758cd82902e32175e41b93ae7493e",
+  "expected_glb_bytes": 9902640,
   "static": {
-    "glbSha256": "f8b2a368ea7ec31883c3dc52b161d4e17b9c410acfe099faf6f58500bd6950b3",
-    "glbBytes": 9439492,
+    "glbSha256": "eb08ddf69d828baecd65f8655bc65712e15758cd82902e32175e41b93ae7493e",
+    "glbBytes": 9902640,
     "glbHashMatches": true,
     "glbBytesMatch": true
   },
   "scope_check": {
-    "changedFiles": 8,
+    "changedFiles": 140,
     "outsideTrial": [],
     "ok": true,
     "trackedDiffOutsideTrial": []
@@ -22,8 +22,8 @@
     "error": null,
     "consoleErrors": [],
     "servedGlbHash": {
-      "bytes": 9439492,
-      "sha256": "f8b2a368ea7ec31883c3dc52b161d4e17b9c410acfe099faf6f58500bd6950b3",
+      "bytes": 9902640,
+      "sha256": "eb08ddf69d828baecd65f8655bc65712e15758cd82902e32175e41b93ae7493e",
       "status": 200
     },
     "servedGlbHashMatches": true,
@@ -51,23 +51,133 @@
       "vertices": 9549,
       "clips": [
         {
-          "name": "idle",
+          "name": "Idle",
           "duration": 4.166666507720947,
           "tracks": 20
         },
         {
-          "name": "jump",
-          "duration": 1.0416666269302368,
+          "name": "Walk",
+          "duration": 1.25,
           "tracks": 20
         },
         {
-          "name": "run",
+          "name": "Run",
           "duration": 0.875,
           "tracks": 20
         },
         {
-          "name": "walk",
+          "name": "Sprint",
+          "duration": 0.6499999761581421,
+          "tracks": 20
+        },
+        {
+          "name": "Jump",
+          "duration": 1.0416666269302368,
+          "tracks": 20
+        },
+        {
+          "name": "Fall",
+          "duration": 0.8999999761581421,
+          "tracks": 20
+        },
+        {
+          "name": "Land",
+          "duration": 0.6000000238418579,
+          "tracks": 20
+        },
+        {
+          "name": "Crouch",
+          "duration": 0.550000011920929,
+          "tracks": 20
+        },
+        {
+          "name": "Climb",
+          "duration": 1.100000023841858,
+          "tracks": 20
+        },
+        {
+          "name": "Turn",
+          "duration": 0.699999988079071,
+          "tracks": 20
+        },
+        {
+          "name": "Jump Start",
+          "duration": 0.17800000309944153,
+          "tracks": 20
+        },
+        {
+          "name": "Jump Loop",
+          "duration": 0.550000011920929,
+          "tracks": 20
+        },
+        {
+          "name": "Jump Land",
+          "duration": 0.39166662096977234,
+          "tracks": 20
+        },
+        {
+          "name": "Hard Landing",
+          "duration": 0.8999999761581421,
+          "tracks": 20
+        },
+        {
+          "name": "Running Jump",
+          "duration": 0.550000011920929,
+          "tracks": 20
+        },
+        {
+          "name": "Long Jump",
+          "duration": 1.149999976158142,
+          "tracks": 20
+        },
+        {
+          "name": "Vault Low",
+          "duration": 0.800000011920929,
+          "tracks": 20
+        },
+        {
+          "name": "Vault High",
+          "duration": 0.949999988079071,
+          "tracks": 20
+        },
+        {
+          "name": "Climb Up",
+          "duration": 1.149999976158142,
+          "tracks": 20
+        },
+        {
+          "name": "Climb Down",
+          "duration": 1,
+          "tracks": 20
+        },
+        {
+          "name": "Mantle",
           "duration": 1.25,
+          "tracks": 20
+        },
+        {
+          "name": "Drop Down",
+          "duration": 0.6000000238418579,
+          "tracks": 20
+        },
+        {
+          "name": "Roll Landing",
+          "duration": 0.9166666865348816,
+          "tracks": 20
+        },
+        {
+          "name": "Get Up",
+          "duration": 1.0499999523162842,
+          "tracks": 20
+        },
+        {
+          "name": "Ladder Climbing",
+          "duration": 1,
+          "tracks": 20
+        },
+        {
+          "name": "Obstacle Traversal",
+          "duration": 1.149999976158142,
           "tracks": 20
         }
       ],
@@ -2447,10 +2557,10 @@
       760
     ],
     "samplesAfter1500ms": [
+      31,
       32,
-      31,
-      31,
-      29
+      26,
+      30
     ],
     "drawCalls": 3,
     "trianglesRendered": 15606,
@@ -2466,11 +2576,11 @@
     "screenshot": "SANAA-003/trial/evidence/page_phone_viewport.png"
   },
   "scope_check_final": {
-    "changedFiles": 77,
+    "changedFiles": 72,
     "outsideTrial": [],
     "ok": true
   },
   "failures": [],
   "passed": true,
-  "durationSeconds": 35.7
+  "durationSeconds": 37.9
 }

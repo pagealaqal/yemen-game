@@ -12,20 +12,28 @@
  */
 
 export const ASSET_CONFIG = Object.freeze({
-  // v6: the four clips of v5 retargeted from the owner-supplied `base-character`
-  // (idle/walk/run/jump), with the 12 extra clips removed at the owner's request.
-  // Geometry, skins, materials and images are byte-identical to v2/v4; only
-  // the animation data differs.
-  glbPath: 'assets/sanaa-003-player-rigged-v6.glb',
+  // v7: 26 clips with the owner's exact names (Idle, Walk, Run, Sprint, Jump,
+  // Fall, Land, Crouch, Climb, Turn, Jump Start, Jump Loop, Jump Land,
+  // Hard Landing, Running Jump, Long Jump, Vault Low, Vault High, Climb Up,
+  // Climb Down, Mantle, Drop Down, Roll Landing, Get Up, Ladder Climbing,
+  // Obstacle Traversal). Idle/Walk/Run/Jump are the retargeted clips from
+  // base-character, Roll Landing is the retargeted Roll; the rest are authored
+  // procedurally on the same 20-joint skeleton. Geometry, skins, materials and
+  // images are byte-identical to v2/v6; only the animation data differs.
+  glbPath: 'assets/sanaa-003-player-rigged-v7.glb',
   glbSha256:
-    'f8b2a368ea7ec31883c3dc52b161d4e17b9c410acfe099faf6f58500bd6950b3',
-  glbBytes: 9439492,
+    'eb08ddf69d828baecd65f8655bc65712e15758cd82902e32175e41b93ae7493e',
+  glbBytes: 9902640,
   sourceHeightUnits: 0.998046875,
   targetHeightUnits: 1.75,
   scale: 896 / 511,
   yOffset: 0.875,
   yawOffset: Math.PI / 2,
   clipNames: Object.freeze(['idle', 'walk', 'run', 'jump']),
+  // Trial-only name map: the controller/descriptor states are lowercase
+  // (idle/walk/run/jump) while the v7 GLB carries the owner's capitalised
+  // clip names. dev/js is untouched; the visual layer resolves these aliases.
+  clipAliases: Object.freeze({ idle: 'Idle', walk: 'Walk', run: 'Run', jump: 'Jump' }),
   // Durations measured from the approved GLB's animation samplers (v6).
   clipDurations: Object.freeze({
     idle: 4.1666667,

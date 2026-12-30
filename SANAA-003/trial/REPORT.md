@@ -182,3 +182,18 @@ python3 -m http.server 8000 --bind 0.0.0.0
 - **طلب المالك:** «الاضافات في الحركات الجديده للشخصيه الغيها خلاص» — أُزيلت المقاطع الـ12 المضافة (`Death`، `Defeat`، `PickUp`، `Punch`، `RecieveHit`، `Roll`، `Run_Carry`، `Shoot_OneHanded`، `SitDown`، `StandUp`، `SwordSlash`، `Walk_Carry`) وأُبقيت الأربعة فقط: `idle` 4.167 ث، `walk` 1.25 ث، `run` 0.875 ث، `jump` 1.042 ث (بياناتها مطابقة لـv5 بايتًا ببايت).
 - **الملف:** `assets/sanaa-003-player-rigged-v6.glb`، SHA-256 `f8b2a368ea7ec31883c3dc52b161d4e17b9c410acfe099faf6f58500bd6950b3`، 9,439,492 بايت؛ المولّد `assets/prune_clips.py` (يحذف المقاطع الاثني عشر مع accessors/bufferViews الخاصة بها فقط، ويعيد بناء المخزن؛ كل ما عدا ذلك — الهندسة والجلد والخامات والصور والعقد والمقاطع الأربعة — بلا تغيير).
 - **التحقق:** Khronos 0 أخطاء/0 تحذيرات/0 معلومات (10 تلميحات موروثة)؛ بيانات الهندسة والصور مطابقة لـv5/v4؛ المقاطع الأربعة مطابقة لـv5 (قناة بقناة)؛ اختبار `tests/trial-verify.py` كامل: `passed = true`، 0 أخطاء console، الأدلة في `evidence/` أُعيد توليدها بـv6.
+
+---
+
+## 9. تحديث v7 — الحركات الـ26 بأسماء المالك (2026-12-30، GenTeam task #3)
+
+**الأصل الجديد:** `assets/sanaa-003-player-rigged-v7.glb`
+- SHA-256: `eb08ddf69d828baecd65f8655bc65712e15758cd82902e32175e41b93ae7493e`، 9,902,640 بايت.
+- 26 مقطعًا بأسماء المالك الحرفية (حروف كبيرة ومسافات) وبالترتيب المطلوب:
+  `Idle، Walk، Run، Sprint، Jump، Fall، Land، Crouch، Climb، Turn، Jump Start، Jump Loop، Jump Land، Hard Landing، Running Jump، Long Jump، Vault Low، Vault High، Climb Up، Climb Down، Mantle، Drop Down، Roll Landing، Get Up، Ladder Climbing، Obstacle Traversal` (`Fall` مرة واحدة).
+- `Idle/Walk/Run/Jump` = المقاطع المنقولة من `base-character` في v6 (نفس البيانات)، `Roll Landing` = مقطع `Roll` المنقول في v5، `Jump Start`/`Jump Land` = شريحتا زمن من `Jump` نفسه (0→0.178ث و0.650→1.042ث)، والباقي (21 مقطعًا) مؤلَّف إجرائيًا على الهيكل نفسه بأسلوب rig_final: IK ثنائي العظام لكل ساق، أهداف قدم في العالم، وجدول نعل يحسب ارتفاع الكاحل كي تلامس القدم الأرض بدقة أو تعلو فوقها، ومفاتيح 60 Hz LINEAR.
+- **الهندسة والجلد والخامات والصور بايتًا ببايت كما في v6/v2**: JSON العقد/الجلد/المشاهد/المواد/الصور متطابق حرفيًا، وبادئة المخزن (9,415,272 بايت = كل v6) متطابقة بايتًا ببايت. الهيكل 20 مفصلًا كما هو.
+- **التحقق:** Khronos 0 أخطاء/0 تحذيرات (10 hints أصلية)؛ أقصى غوص قدم تحت الأرض 0.83 مم (في Run وJump المنقولين — الباقي ≤ 0.69 مم)؛ الحلقات (Idle, Walk, Run, Sprint, Fall, Jump Loop, Climb, Ladder Climbing, Obstacle Traversal, Roll Landing) مغلقة تمامًا 0.00°/0.00 مم وin-place (انحراف الحوض 0.00 مم)؛ المقاطع الانتقالية تبدأ/تنتهي على وضعية STAND (Idle t=0) أو على وضعية مشتركة مع المقطع المجاور (Drop Down → Land = 0.00° فرق، Jump Start/Land من Jump، Get Up يبدأ من نهاية Roll Landing بدقة).
+- **صفحة التجربة:** `sanaa-asset-config.js` يشير الآن إلى v7 ويضيف `clipAliases: { idle: 'Idle', walk: 'Walk', run: 'Run', jump: 'Jump' }`، و`sanaa-player-visual.js` يحلّ الأسماء عبر `resolveClip()`؛ `SANAA-003/dev/js/*` لم يُلمس. `trial-verify.py` مُحدَّث لـv7: **passed = true، failures = []** (0 أخطاء console، 26 مقطعًا محمّلًا، idle→walk→run→jump→idle، الأزمنة 4.167/1.25/0.875/1.042ث، jump LoopOnce).
+- **أدلة المقاطع الـ26:** `evidence/anim26/overview26_a.jpg` و`overview26_b.jpg` (لوحتا معاينة لكل المقاطع) + `evidence/anim26/sheets/` (26 شريحة) + `evidence/anim26/gifs/` (26 فيلمًا). مولّدات v7 في `assets/` (`rig26.py، clips.py، build26.py، verify26.py، gen_media26.py، gen_overview26.py، verify26_metrics.json`) مع تقرير كامل في `assets/REPORT-anim26-v7.md`.
+- لم يُلمس `main` ولا GitHub Pages ولا أي نشر عام.

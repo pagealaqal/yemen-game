@@ -1,10 +1,16 @@
 # SANAA-003 — ربط تجريبي للشخصية المهيكلة (فرع `sanaa-003-player-rig-trial-opencode`)
 
 صفحة عرض وتحكم تجريبية واحدة للشخصية المعتمدة. الأصل الحالي في هذه التجربة هو
-`assets/sanaa-003-player-rigged-v6.glb`
-(SHA-256 `f8b2a368ea7ec31883c3dc52b161d4e17b9c410acfe099faf6f58500bd6950b3`، 9,439,492 بايت):
-هندسة/جلد/خامات/صور الأصل المعتمد v2 كما هي، مع مقاطع `idle/walk/run/jump` المنقولة من `base-character`
-(أُزيلت المقاطع الـ12 الإضافية التي كانت في v5) — التفاصيل في `REPORT.md` §7–§8.
+`assets/sanaa-003-player-rigged-v7.glb`
+(SHA-256 `eb08ddf69d828baecd65f8655bc65712e15758cd82902e32175e41b93ae7493e`، 9,902,640 بايت):
+هندسة/جلد/خامات/صور الأصل المعتمد v2/v6 كما هي، مع **26 مقطعًا** بأسماء المالك الحرفية
+(`Idle, Walk, Run, Sprint, Jump, Fall, Land, Crouch, Climb, Turn, Jump Start, Jump Loop,
+Jump Land, Hard Landing, Running Jump, Long Jump, Vault Low, Vault High, Climb Up, Climb Down,
+Mantle, Drop Down, Roll Landing, Get Up, Ladder Climbing, Obstacle Traversal`):
+`Idle/Walk/Run/Jump` منقولة من `base-character`، `Roll Landing` = `Roll` المنقول، والباقي
+مؤلَّف إجرائيًا على نفس الهيكل (20 مفصلًا). صفحة التجربة تستعمل حالات `idle/walk/run/jump`
+بالحروف الصغيرة، فتوجد خريطة أسماء في `sanaa-asset-config.js` فقط (`clipAliases`) —
+`SANAA-003/dev/js` لم يُلمس. التفاصيل في `REPORT.md` §9.
 
 كل شيء في هذا المجلد مضافة تجريبية فقط: لا تعديل على الـGLB المعتمد، ولا على
 `SANAA-003/dev/js/` القائمة، ولا على `three.module.js`، ولا على `main` أو

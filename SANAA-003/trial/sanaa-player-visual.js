@@ -48,6 +48,7 @@ export function createPlayerVisual({ THREE, gltf, config, descriptor }) {
   const requiredClips = Array.isArray(cfg.clipNames)
     ? cfg.clipNames.slice()
     : ['idle', 'walk', 'run', 'jump'];
+  // (cfg.clipAliases maps a state name to the GLB's own clip name, see below)
   const blurbs = cfg.blendSeconds || {};
   const blendFor = (name) => {
     const d = descriptor && descriptor.animations && descriptor.animations[name];
@@ -111,9 +112,17 @@ export function createPlayerVisual({ THREE, gltf, config, descriptor }) {
     );
   }
 
+  const clipAliases =
+    cfg.clipAliases && typeof cfg.clipAliases === 'object' ? cfg.clipAliases : {};
   const clipsByName = new Map();
   for (const clip of cleanClips) clipsByName.set(clip.name, clip);
-  const missingClips = requiredClips.filter((name) => !clipsByName.has(name));
+  const resolveClip = (name) => {
+    const direct = clipsByName.get(name);
+    if (direct) return direct;
+    const mapped = clipAliases[name];
+    return typeof mapped === 'string' ? clipsByName.get(mapped) : undefined;
+  };
+  const missingClips = requiredClips.filter((name) => !resolveClip(name));
   if (missingClips.length > 0) {
     const error = new Error('missingClip: ' + missingClips.join(', '));
     error.code = 'missingClip';
@@ -126,7 +135,7 @@ export function createPlayerVisual({ THREE, gltf, config, descriptor }) {
   const actions = {};
   const clipDurations = {};
   for (const name of requiredClips) {
-    const clip = clipsByName.get(name);
+    const clip = resolveClip(name);
     clipDurations[name] = clip.duration;
     const action = mixer.clipAction(clip);
     if (name === (cfg.jumpClip || 'jump')) {
