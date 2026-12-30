@@ -199,9 +199,10 @@ Status for this isolated batch (no page, camera or rendering yet):
   passed**: the 30-second real-device p95 run against the P1.3
   baseline, player+collision+camera <= 1 ms/frame in the real scene,
   p95 regression, draw calls, and 60-second heap growth in the game.
-  These require page integration (forbidden in this batch before the
-  visual review gate) and a real device; they remain open acceptance
-  gates for the integration stage.
+  These require page integration (forbidden in this batch; the
+  realistic direction of #895 is approved, Pachat #906, but the actual
+  in-game model and scene proportions are pending) and a real device;
+  they remain open acceptance gates for the integration stage.
 
 ## Camera
 
@@ -215,7 +216,10 @@ Camera follow is a later stage, after page integration is approved.
 - No changes to the city model, engine libraries, or the P1.1–P1.4a
   packages.
 - No page integration, no rendering of the character, no camera work.
-- No final visual look: the descriptor awaits the visual review gate.
+- No in-game character model: the realistic concept direction of
+  preview #895 is approved (owner selected model 1 in Pachat #906),
+  while the actual in-game model, its proportions in the scene, and
+  the S23 Ultra device check remain pending.
 
 ## Tests
 

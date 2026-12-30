@@ -6,7 +6,8 @@ muse2 as deputy.
 ## Authorization and contract references
 
 - Pachat #855 — SANAA-003 contract (movement invariants, spawn rules,
-  camera stays static/unconnected, visual review gate).
+  camera stays static/unconnected, visual review gate; the realistic
+  direction of preview #895 was later approved in Pachat #906).
 - Pachat #860 — contract approval.
 - Pachat #862 — owner appoints muse2 as deputy, replacing Manus.
 - Pachat #864 — muse2 announces start of execution.
@@ -98,8 +99,10 @@ sha256sum -c SANAA-003-SHA256.txt
   `muse.html` unchanged); the modules are not loaded by the game yet.
 - No camera work: the camera stays static and unconnected until a real
   player exists in the page.
-- No rendering and no final visual look: the character descriptor is
-  data only and awaits the visual review gate.
+- No rendering and no in-game character model: the realistic concept
+  direction of preview #895 is approved (Pachat #906); the descriptor
+  is data only, and the actual in-game model, scene proportions and
+  S23 Ultra device check remain pending.
 - No real collision wiring: `sanaa-bridge.js` does not exist in the
   repository and P1.4a is unmerged, so collision is reached through
   the injectable bridge adapter and tested with a fake collision.
