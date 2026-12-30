@@ -1,18 +1,18 @@
 {
-  "generated_at_utc": "2026-12-30T19:44:09+00:00",
+  "generated_at_utc": "2026-12-30T20:58:53+00:00",
   "branch": "sanaa-003-player-rig-trial-opencode",
   "base_commit": "2da53965815946fea4b4432ee81a026b8a3cd3c9",
-  "glb_path": "SANAA-003/trial/assets/sanaa-003-player-rigged-v5.glb",
-  "expected_glb_sha256": "1b750abc5a41a841d7701d8f6e3153807d8cad4431ff872e105ea652e171d497",
-  "expected_glb_bytes": 9967132,
+  "glb_path": "SANAA-003/trial/assets/sanaa-003-player-rigged-v6.glb",
+  "expected_glb_sha256": "f8b2a368ea7ec31883c3dc52b161d4e17b9c410acfe099faf6f58500bd6950b3",
+  "expected_glb_bytes": 9439492,
   "static": {
-    "glbSha256": "1b750abc5a41a841d7701d8f6e3153807d8cad4431ff872e105ea652e171d497",
-    "glbBytes": 9967132,
+    "glbSha256": "f8b2a368ea7ec31883c3dc52b161d4e17b9c410acfe099faf6f58500bd6950b3",
+    "glbBytes": 9439492,
     "glbHashMatches": true,
     "glbBytesMatch": true
   },
   "scope_check": {
-    "changedFiles": 7,
+    "changedFiles": 8,
     "outsideTrial": [],
     "ok": true,
     "trackedDiffOutsideTrial": []
@@ -22,8 +22,8 @@
     "error": null,
     "consoleErrors": [],
     "servedGlbHash": {
-      "bytes": 9967132,
-      "sha256": "1b750abc5a41a841d7701d8f6e3153807d8cad4431ff872e105ea652e171d497",
+      "bytes": 9439492,
+      "sha256": "f8b2a368ea7ec31883c3dc52b161d4e17b9c410acfe099faf6f58500bd6950b3",
       "status": 200
     },
     "servedGlbHashMatches": true,
@@ -51,16 +51,6 @@
       "vertices": 9549,
       "clips": [
         {
-          "name": "Death",
-          "duration": 2.2916667461395264,
-          "tracks": 20
-        },
-        {
-          "name": "Defeat",
-          "duration": 2.5,
-          "tracks": 20
-        },
-        {
           "name": "idle",
           "duration": 4.166666507720947,
           "tracks": 20
@@ -71,62 +61,12 @@
           "tracks": 20
         },
         {
-          "name": "PickUp",
-          "duration": 1.25,
-          "tracks": 20
-        },
-        {
-          "name": "Punch",
-          "duration": 0.75,
-          "tracks": 20
-        },
-        {
-          "name": "RecieveHit",
-          "duration": 0.625,
-          "tracks": 20
-        },
-        {
-          "name": "Roll",
-          "duration": 0.9166666865348816,
-          "tracks": 20
-        },
-        {
           "name": "run",
           "duration": 0.875,
           "tracks": 20
         },
         {
-          "name": "Run_Carry",
-          "duration": 0.875,
-          "tracks": 20
-        },
-        {
-          "name": "Shoot_OneHanded",
-          "duration": 0.5416666865348816,
-          "tracks": 20
-        },
-        {
-          "name": "SitDown",
-          "duration": 0.9583333134651184,
-          "tracks": 20
-        },
-        {
-          "name": "StandUp",
-          "duration": 1.2916666269302368,
-          "tracks": 20
-        },
-        {
-          "name": "SwordSlash",
-          "duration": 1.0416666269302368,
-          "tracks": 20
-        },
-        {
           "name": "walk",
-          "duration": 1.25,
-          "tracks": 20
-        },
-        {
-          "name": "Walk_Carry",
           "duration": 1.25,
           "tracks": 20
         }
@@ -2507,10 +2447,10 @@
       760
     ],
     "samplesAfter1500ms": [
-      18,
-      21,
-      17,
-      18
+      32,
+      31,
+      31,
+      29
     ],
     "drawCalls": 3,
     "trianglesRendered": 15606,
@@ -2526,11 +2466,11 @@
     "screenshot": "SANAA-003/trial/evidence/page_phone_viewport.png"
   },
   "scope_check_final": {
-    "changedFiles": 144,
+    "changedFiles": 77,
     "outsideTrial": [],
     "ok": true
   },
   "failures": [],
   "passed": true,
-  "durationSeconds": 51.3
+  "durationSeconds": 35.7
 }

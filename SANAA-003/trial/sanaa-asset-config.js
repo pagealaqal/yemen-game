@@ -12,22 +12,21 @@
  */
 
 export const ASSET_CONFIG = Object.freeze({
-  // v5: all 16 animations of the owner-supplied `base-character` retargeted onto
-  // the SANAA-003 player skeleton (idle/walk/run/jump keep their lowercase names
-  // for the controller descriptor; the other 12 keep the source names).
+  // v6: the four clips of v5 retargeted from the owner-supplied `base-character`
+  // (idle/walk/run/jump), with the 12 extra clips removed at the owner's request.
   // Geometry, skins, materials and images are byte-identical to v2/v4; only
   // the animation data differs.
-  glbPath: 'assets/sanaa-003-player-rigged-v5.glb',
+  glbPath: 'assets/sanaa-003-player-rigged-v6.glb',
   glbSha256:
-    '1b750abc5a41a841d7701d8f6e3153807d8cad4431ff872e105ea652e171d497',
-  glbBytes: 9967132,
+    'f8b2a368ea7ec31883c3dc52b161d4e17b9c410acfe099faf6f58500bd6950b3',
+  glbBytes: 9439492,
   sourceHeightUnits: 0.998046875,
   targetHeightUnits: 1.75,
   scale: 896 / 511,
   yOffset: 0.875,
   yawOffset: Math.PI / 2,
   clipNames: Object.freeze(['idle', 'walk', 'run', 'jump']),
-  // Durations measured from the approved GLB's animation samplers (v5).
+  // Durations measured from the approved GLB's animation samplers (v6).
   clipDurations: Object.freeze({
     idle: 4.1666667,
     walk: 1.25,
