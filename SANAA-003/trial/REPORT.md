@@ -8,6 +8,14 @@
 - `0554a906b2162365f61eddb03d2bc43a3dd3b994` — إضافة فحص النطاق الختامي للاختبار وتحديث الأدلة (لا تعديل على أي كود عرض).
 - يليه على الفرع التزام توثيق واحد يضيف `REPORT.md` و`SHA256SUMS.txt` فقط (بلا أي تغيير في الكود أو الأدلة) — رأس الفرع النهائي مذكور في رسالة التسليم.
 
+> **تحديث v8 — 2026-12-30 (كل الحركات الـ26 مؤلَّفة لهذه الشخصية):** بعد تصحيح المالك «خطا لاتقم بتطبيق الحركات من ملف الشخصيات السابقه انشى حركات له بنفسك تناسب الشخصيه وليس هكذا» أُعيد إنتاج الـ26 مقطعًا كلها إنتاجًا إجرائيًا على هيكل SANAA-003 نفسه (بلا أي مقطع أو بايت من `base-character` أو حزمة الشخصيات العشر):
+> - **الملف الجديد:** `assets/sanaa-003-player-rigged-v8.glb` — SHA-256 `980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1`، 9,965,840 بايت، 26 مقطعًا بنفس أسماء v7 وترتيبها.
+> - **الوضعية المرجعية (STAND) صارت وضعية `Idle` المؤلَّف عند t=0** (وقفة طبيعية بقدمين 19.2 سم وحوض 6 مم تحت السكون، لا وقفة base-character العريضة).
+> - **Idle 2.0ث، Walk 1.0ث، Run 0.7ث، Jump 0.8ث مؤلَّفة** بأسلوب `rig_final.py` الذي اعتمده المالك سابقًا (نفس دورة الركض v4: ميل 10°، رأس مستوى، ذراع ±30°/مرفق 78°، كعب يرتدّ، طور طيران؛ والقفزة التي قال عنها «تمام»).
+> - **Roll Landing مؤلَّف** (هبوط ← تدحرج أمامي 360° ← قرفصاء خروج = بداية `Get Up` بالضبط)، و**Get Up** IK خالص، و**Jump Start/Loop/Land** كلها على وضعية قمة `Jump` نفسها (تواصل 0.00°/0.00 مم).
+> - **السلاسل:** Fall→Land، Fall→Hard Landing، Drop Down→Land، Running Jump→Jump Loop، Jump Start→Jump Loop→Jump Land، Roll Landing→Get Up، نهاية Jump/Get Up→Idle — كلها 0.00°/0.00 مم.
+> - **التحقق:** Khronos 0/0 (10 تلميحات أصلية)؛ النفاذ عند المفاتيح 0.00 مم في الـ26، وبين المفاتيح (240 Hz) أقصى غوص 2.17 مم؛ الحلقات التسع مغلقة 0.00°/0.00 مم وin-place؛ الهندسة والجلد والخامات والصور بايتًا ببايت كما في v6/v2 وبادئة المخزن 9,237,032 بايت متطابقة؛ 0 بايت من مقاطع v5/v6 المنقولة في الملف؛ `trial-verify.py`: **passed = true، failures = []** (الأزمنة 2.0/1.0/0.7/0.8ث). التفاصيل في §10.
+
 **الأصل المستخدم (v6، تحديث 2026-12-30):** `SANAA-003/trial/assets/sanaa-003-player-rigged-v6.glb`
 - SHA-256: `f8b2a368ea7ec31883c3dc52b161d4e17b9c410acfe099faf6f58500bd6950b3`
 - الحجم: 9,439,492 بايت.
@@ -197,3 +205,22 @@ python3 -m http.server 8000 --bind 0.0.0.0
 - **صفحة التجربة:** `sanaa-asset-config.js` يشير الآن إلى v7 ويضيف `clipAliases: { idle: 'Idle', walk: 'Walk', run: 'Run', jump: 'Jump' }`، و`sanaa-player-visual.js` يحلّ الأسماء عبر `resolveClip()`؛ `SANAA-003/dev/js/*` لم يُلمس. `trial-verify.py` مُحدَّث لـv7: **passed = true، failures = []** (0 أخطاء console، 26 مقطعًا محمّلًا، idle→walk→run→jump→idle، الأزمنة 4.167/1.25/0.875/1.042ث، jump LoopOnce).
 - **أدلة المقاطع الـ26:** `evidence/anim26/overview26_a.jpg` و`overview26_b.jpg` (لوحتا معاينة لكل المقاطع) + `evidence/anim26/sheets/` (26 شريحة) + `evidence/anim26/gifs/` (26 فيلمًا). مولّدات v7 في `assets/` (`rig26.py، clips.py، build26.py، verify26.py، gen_media26.py، gen_overview26.py، verify26_metrics.json`) مع تقرير كامل في `assets/REPORT-anim26-v7.md`.
 - لم يُلمس `main` ولا GitHub Pages ولا أي نشر عام.
+
+
+---
+
+## 10. تحديث v8 — إعادة تأليف الحركات الـ26 كلها لهذه الشخصية (2026-12-30، GenTeam task #4)
+
+**سبب التحديث (رسالة المالك الخاصة 1000014211728):** «خطا لاتقم بتطبيق الحركات من ملف الشخصيات السابقه انشى حركات له بنفسك تناسب الشخصيه وليس هكذا» — أي أن مقاطع v7 المأخوذة/المشتقة من `base-character` (`Idle`، `Walk`، `Run`، `Jump` المنقولة، `Roll Landing` = `Roll` المنقول، و`Jump Start`/`Jump Land` المقتطعان من `Jump` المنقول) مرفوضة.
+
+**الأصل الجديد:** `assets/sanaa-003-player-rigged-v8.glb`
+- SHA-256: `980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1`، 9,965,840 بايت.
+- **26 مقطعًا بنفس أسماء v7 وترتيبها حرفيًا** — والبيانات الوحيدة المتغيرة هي الحركة.
+- **كل الـ26 مؤلَّفة إجرائيًا على هيكل SANAA-003 نفسه (20 مفصلًا)**: `Idle` 2.0ث (تنفّس/تمايل)، `Walk` 1.0ث، `Run` 0.7ث (نفس دورة الركض المعتمدة v4: ميل 10°، رأس مستوى، ذراع ±30°/مرفق 78°، كعب يرتدّ خلفًا، طور طيران)، `Jump` 0.8ث (استعداد ← إقلاع ← طيران ← هبوط ← نهوض، التي قال عنها المالك «تمام»)، `Jump Start`/`Jump Land` = شريحتا `Jump` المؤلَّف نفسه [0→0.400]/[0.400→0.800]، `Jump Loop` = حلقة هواء على وضعية قمة `Jump`، `Roll Landing` 0.95ث (تدحرج أمامي 360° مؤلَّف + خروج إلى وضعية بداية `Get Up`)، `Get Up` 1.05ث (IK خالص من نهاية Roll إلى الوقوف)، و21 مقطعًا مؤلَّفًا آخر (Sprint، Fall، Land، Crouch، Climb، Turn، Hard Landing، Running Jump، Long Jump، Vault Low/High، Climb Up/Down، Mantle، Drop Down، Ladder Climbing، Obstacle Traversal) أُعيد ربطها على STAND الجديد.
+- **STAND الجديد = وضعية `Idle` المؤلَّف عند t=0**: وقفة طبيعية (قدمان 19.2 سم، حوض 6 مم تحت السكون، مرفق 6°، تبعيد ذراع 2°) بدل وقفة `base-character` العريضة في v7.
+- **بلا أي بيانات `base-character`:** المخزن أُعيد بناؤه من **بادئة v6 الثابتة فقط** (9,237,032 بايت = هندسة/صور/جلد، متطابقة بايتًا ببايت) ثم أُضيفت بيانات الحركة الجديدة وحدها؛ بايتات مقاطع v5/v6 المنقولة غير موجودة في الملف، و0 مصفوفة حركة في v8 تطابق أي مقطع من v5/v6 (تحقق آلي)، ولا URIs خارجية.
+- **الهندسة والجلد والخامات والصور بايتًا ببايت كما في v6/v2**: JSON الـ`asset/scene/scenes/nodes/skins/meshes/materials/textures/images/extensions` متطابق حرفيًا مع v6، و`accessors[0..14]` و`bufferViews[0..20]` متطابقة.
+- **التحقق (مستقل في مساحة العمل `anim-26/v8/verify8.py`):** Khronos **0 أخطاء / 0 تحذيرات / 0 معلومات** (10 تلميحات أصلية)؛ **النفاذ تحت الأرض 0.00 مم عند المفاتيح في الـ26 مقطعًا** وبين المفاتيح (استيفاء LINEAR على 240 Hz) أقصى غوص 2.17 مم (Hard Landing)، 1.72 مم (Jump/Jump Land)، 1.46 مم (Roll Landing)؛ الحلقات (Idle، Walk، Run، Sprint، Fall، Jump Loop، Climb، Ladder Climbing، Obstacle Traversal) مغلقة 0.00°/0.00 مم وin-place (انحراف 0.00 مم)؛ السلاسل Fall→Land، Fall→Hard Landing، Drop Down→Land، Jump Start→Jump Loop→Jump Land، Running Jump→Jump Loop، Roll Landing→Get Up، Jump/Get Up→Idle كلها **0.00° / 0.00 مم**؛ أسماء المقاطع الـ26 مطابقة وترتيبها كما هو. مقاطع الاصطدام السريع مفتاحية بـ120 Hz (`Jump` وشرائحه و`Land` و`Hard Landing` و`Vault Low/High` و`Drop Down` و`Long Jump` و`Running Jump` و`Roll Landing`) والبقية 60 Hz.
+- **صفحة التجربة:** `sanaa-asset-config.js` يشير إلى v8 بالبصمة والحجم ومدد `idle 2.0 / walk 1.0 / run 0.7 / jump 0.8`، و`clipAliases` كما في v7؛ `SANAA-003/dev/js/*` لم يُلمس. `tests/trial-verify.py` مُحدَّث لـv8: **passed = true، failures = []** (0 أخطاء console، 26 مقطعًا محمّلًا، idle→walk→run→jump→idle، الأزمنة 2.0/1.0/0.7/0.8ث، jump LoopOnce ويعود إلى idle، ملامسة القدم في الصفحة: idle/walk 0 مم، run 0..+60 مم (طيران)، jump عند التلامس ≤0.02 مم، البصمات على القرص وعبر HTTP = `980e7ee0…f7a1`/9,965,840، البوابة `outsideTrial = []`).
+- **أدلة المقاطع الـ26:** `evidence/anim26/overview26_a.jpg` و`overview26_b.jpg` + `evidence/anim26/sheets/` (26 شريحة) + `evidence/anim26/gifs/` (26 فيلمًا)، كلها من v8. مولّدات v8 في `assets/` (`rig8.py، authored8.py، clips.py، rig26.py، build8.py، skin8.py، verify8.py، verify8_metrics.json، gen_media8.py، gen_overview8.py`) مع تقرير كامل في `assets/REPORT-anim26-v8.md`.
+- لم يُلمس `main` ولا GitHub Pages ولا أي نشر عام، ولا `SANAA-003/dev/js/`.

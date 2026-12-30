@@ -5,10 +5,10 @@ SANAA-003 trial — automated verification (local, headless Chrome/Playwright).
 What it checks (all measured, nothing assumed):
   1. Static: approved GLB hash/size; only SANAA-003/trial/ touched.
   2. Page opens in headless Chrome with WebGL2 and zero console/page errors.
-  3. The GLB served over HTTP hashes to eb08ddf6… (v7: 26 clips with the owner's exact names; Idle/Walk/Run/Jump retargeted from base-character, Roll Landing = retargeted Roll, 21 authored procedurally; geometry/skins/materials/images byte-identical to v2/v6 7a0bcdd4…/f8b2a368…).
+  3. The GLB served over HTTP hashes to d36e5e70… (v8: 26 clips with the owner's exact names, ALL authored procedurally for this character — Idle/Walk/Run/Jump/Roll Landing/Jump Start/Land + 21 clips; no clip from base-character; geometry/skins/materials/images byte-identical to v2/v6 7a0bcdd4…/f8b2a368…).
   4. Bind/rest bounds after wrapper scale are y in [0, 1.75] (±1e-3).
   5. Controller + visual state machine: idle → walk → run → jump → idle,
-     with clip durations 4.167 / 1.25 / 0.875 / 1.042 s, jump LoopOnce, cross-fades.
+     with clip durations 2.0 / 1.0 / 0.7 / 0.8 s, jump LoopOnce, cross-fades.
   6. Per-frame numeric foot contact (skinned lowest vertex vs ground) for all
      four states.
   7. Approximate FPS in SwiftShader (not phone performance).
@@ -40,9 +40,9 @@ from playwright.async_api import async_playwright
 TRIAL_DIR = Path(__file__).resolve().parents[1]
 ROOT = Path(__file__).resolve().parents[3]
 EVIDENCE = TRIAL_DIR / "evidence"
-GLB = TRIAL_DIR / "assets" / "sanaa-003-player-rigged-v7.glb"
-EXPECTED_SHA = "eb08ddf69d828baecd65f8655bc65712e15758cd82902e32175e41b93ae7493e"
-EXPECTED_BYTES = 9902640
+GLB = TRIAL_DIR / "assets" / "sanaa-003-player-rigged-v8.glb"
+EXPECTED_SHA = "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1"
+EXPECTED_BYTES = 9965840
 BASE_COMMIT = "2da53965815946fea4b4432ee81a026b8a3cd3c9"
 CHROME = "/usr/bin/google-chrome"
 
@@ -627,10 +627,10 @@ async def main():
             failures.append(f"run speed {run_speed} not ~9.0")
         durations = trans["clipDurations"]
         if not (
-            abs(durations["idle"] - 4.1666667) < 1e-3
-            and abs(durations["walk"] - 1.25) < 1e-3
-            and abs(durations["run"] - 0.875) < 1e-3
-            and abs(durations["jump"] - 1.0416667) < 1e-3
+            abs(durations["idle"] - 2.0) < 1e-3
+            and abs(durations["walk"] - 1.0) < 1e-3
+            and abs(durations["run"] - 0.7) < 1e-3
+            and abs(durations["jump"] - 0.8) < 1e-3
         ):
             failures.append("clip durations mismatch: " + json.dumps(durations))
         # three.js LoopOnce = 2200, LoopRepeat = 2201

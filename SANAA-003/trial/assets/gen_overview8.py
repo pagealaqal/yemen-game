@@ -1,10 +1,10 @@
-"""Overview board: all 26 clips, 6 frames each, side view."""
+"""Overview boards: all 26 v8 clips, 6 frames each."""
 import asyncio, os, io, json
 from PIL import Image, ImageDraw
 from playwright.async_api import async_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = 'http://127.0.0.1:8766/workspace/sanaa-side-edit/anim-26/media/viewer26.html'
+BASE = 'http://127.0.0.1:8766/workspace/sanaa-side-edit/anim-26/v8/media/viewer8.html'
 CELL = 190; N = 6
 VIEW = {'Idle': ('front', 2.5, 0.0), 'Walk': ('side', 2.6, 0.0), 'Run': ('side', 2.6, 0.0),
         'Sprint': ('side', 2.6, 0.0), 'Jump': ('side', 2.9, 0.12), 'Fall': ('34', 2.6, 0.10),
@@ -19,7 +19,7 @@ VIEW = {'Idle': ('front', 2.5, 0.0), 'Walk': ('side', 2.6, 0.0), 'Run': ('side',
         'Ladder Climbing': ('34', 2.7, 0.10), 'Obstacle Traversal': ('side', 2.7, 0.0)}
 
 async def main():
-    m = json.load(open(os.path.join(HERE, 'verify26_metrics.json')))
+    m = json.load(open(os.path.join(HERE, 'verify8_metrics.json')))
     names = list(m.keys())
     rows = []
     async with async_playwright() as p:
@@ -40,7 +40,7 @@ async def main():
     for part, chunk in (('a', rows[:13]), ('b', rows[13:])):
         W = 170 + N * CELL; H = 22 + len(chunk) * (CELL + 4)
         im = Image.new('RGB', (W, H), (22, 26, 32)); d = ImageDraw.Draw(im)
-        d.text((6, 5), f"SANAA-003 v7 — 26 clips ({'1-13' if part == 'a' else '14-26'}) — 6 frames each", fill=(235, 235, 235))
+        d.text((6, 5), f"SANAA-003 v8 — 26 clips ({'1-13' if part == 'a' else '14-26'}) — 6 frames each", fill=(235, 235, 235))
         for r, (name, dur, fr) in enumerate(chunk):
             y = 22 + r * (CELL + 4)
             d.text((6, y + 80), f"{name}\n{dur:.2f}s", fill=(245, 245, 245))

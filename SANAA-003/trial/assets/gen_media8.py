@@ -1,11 +1,11 @@
-"""Render contact sheets + gifs for all 26 v7 clips via the local viewer."""
+"""Render contact sheets + gifs for all 26 v8 clips via the local viewer."""
 import asyncio, os, io, json, sys
 from PIL import Image, ImageDraw
 from playwright.async_api import async_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'media')
-BASE = 'http://127.0.0.1:8766/workspace/sanaa-side-edit/anim-26/media/viewer26.html'
+BASE = 'http://127.0.0.1:8766/workspace/sanaa-side-edit/anim-26/v8/media/viewer8.html'
 
 VIEWS = {  # view, dist, targetY, frames
     'Idle': ('front', 2.5, 0.0, 10),
@@ -32,15 +32,15 @@ VIEWS = {  # view, dist, targetY, frames
     'Drop Down': ('side', 2.6, 0.0, 12),
     'Roll Landing': ('side', 3.0, 0.05, 16),
     'Get Up': ('side', 2.9, 0.0, 14),
-    'Ladder Clamping': ('34', 2.7, 0.10, 12),
     'Ladder Climbing': ('34', 2.7, 0.10, 12),
     'Obstacle Traversal': ('side', 2.7, 0.00, 12),
 }
 SIZE = 300
 
+
 async def main():
     os.makedirs(OUT + '/sheets', exist_ok=True); os.makedirs(OUT + '/gifs', exist_ok=True)
-    durs = json.load(open(os.path.join(HERE, 'verify26_metrics.json')))
+    durs = json.load(open(os.path.join(HERE, 'verify8_metrics.json')))
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path='/usr/bin/google-chrome', headless=True,
             args=['--no-sandbox', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--disable-dev-shm-usage'])

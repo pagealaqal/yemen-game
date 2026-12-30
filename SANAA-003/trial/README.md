@@ -1,16 +1,18 @@
 # SANAA-003 — ربط تجريبي للشخصية المهيكلة (فرع `sanaa-003-player-rig-trial-opencode`)
 
 صفحة عرض وتحكم تجريبية واحدة للشخصية المعتمدة. الأصل الحالي في هذه التجربة هو
-`assets/sanaa-003-player-rigged-v7.glb`
-(SHA-256 `eb08ddf69d828baecd65f8655bc65712e15758cd82902e32175e41b93ae7493e`، 9,902,640 بايت):
+`assets/sanaa-003-player-rigged-v8.glb`
+(SHA-256 `980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1`، 9,965,840 بايت):
 هندسة/جلد/خامات/صور الأصل المعتمد v2/v6 كما هي، مع **26 مقطعًا** بأسماء المالك الحرفية
 (`Idle, Walk, Run, Sprint, Jump, Fall, Land, Crouch, Climb, Turn, Jump Start, Jump Loop,
 Jump Land, Hard Landing, Running Jump, Long Jump, Vault Low, Vault High, Climb Up, Climb Down,
-Mantle, Drop Down, Roll Landing, Get Up, Ladder Climbing, Obstacle Traversal`):
-`Idle/Walk/Run/Jump` منقولة من `base-character`، `Roll Landing` = `Roll` المنقول، والباقي
-مؤلَّف إجرائيًا على نفس الهيكل (20 مفصلًا). صفحة التجربة تستعمل حالات `idle/walk/run/jump`
+Mantle, Drop Down, Roll Landing, Get Up, Ladder Climbing, Obstacle Traversal`) —
+**كلها الـ26 مؤلَّفة إجرائيًا لهذه الشخصية** (`authored8.py` + `clips.py`): Idle 2.0ث،
+Walk 1.0ث، Run 0.7ث، Jump 0.8ث مع Jump Start/Loop/Land على وضعية قمة القفزة،
+Roll Landing 0.95ث (تدحرج 360°) + Get Up، وباقي المقاطع 21 على نفس الهيكل (20 مفصلًا).
+لا يوجد أي مقطع منقول من `base-character`. صفحة التجربة تستعمل حالات `idle/walk/run/jump`
 بالحروف الصغيرة، فتوجد خريطة أسماء في `sanaa-asset-config.js` فقط (`clipAliases`) —
-`SANAA-003/dev/js` لم يُلمس. التفاصيل في `REPORT.md` §9.
+`SANAA-003/dev/js` لم يُلمس. التفاصيل في `REPORT.md` §10.
 
 كل شيء في هذا المجلد مضافة تجريبية فقط: لا تعديل على الـGLB المعتمد، ولا على
 `SANAA-003/dev/js/` القائمة، ولا على `three.module.js`، ولا على `main` أو
