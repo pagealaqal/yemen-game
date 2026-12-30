@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANAA-003 — نموذج muse2 للمقارنة</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe8ee;
+    font-family: system-ui, "Segoe UI", Tahoma, sans-serif; }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; touch-action: none; }
+  #panel { position: fixed; top: 12px; inset-inline-start: 12px; z-index: 2;
+    background: rgba(255,252,246,.92); border: 1px solid #c9b48a;
+    border-radius: 12px; padding: 12px 14px; max-width: 300px;
+    color: #2c2118; box-shadow: 0 4px 18px rgba(60,40,20,.18); }
+  #panel h1 { font-size: 16px; margin: 0 0 8px; }
+  #panel table { border-collapse: collapse; font-size: 13px; }
+  #panel td { padding: 2px 0 2px 10px; }
+  #panel td:last-child { font-weight: 700; direction: ltr; text-align: left; }
+  .row { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  button { border: 1px solid #a98f5f; background: #f3ead8; color: #2c2118;
+    border-radius: 8px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  button.active { background: #5e2430; color: #f3ead8; border-color: #5e2430; }
+  #note { font-size: 11.5px; line-height: 1.6; color: #6b5a44; margin-top: 10px; }
+  #hint { position: fixed; bottom: 10px; inset-inline-start: 12px; z-index: 2;
+    font-size: 12px; color: #4c3d2c; background: rgba(255,252,246,.8);
+    padding: 4px 10px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="panel">
+  <h1>SANAA-003 — شخصية اللاعب (muse2)</h1>
+  <table>
+    <tr><td>الطول</td><td id="m-height">—</td></tr>
+    <tr><td>عرض الكتفين</td><td id="m-shoulders">—</td></tr>
+    <tr><td>نصف قطر الكبسولة</td><td id="m-capsule">—</td></tr>
+    <tr><td>عدد أجزاء الشخصية</td><td id="m-parts">—</td></tr>
+    <tr><td>Draw calls (المشهد)</td><td id="m-draws">—</td></tr>
+    <tr><td>الحركة الحالية</td><td id="m-mode">idle</td></tr>
+  </table>
+  <div class="row" id="modes">
+    <button data-mode="idle" class="active">وقوف idle</button>
+    <button data-mode="walk">مشي walk</button>
+    <button data-mode="run">جري run</button>
+    <button data-mode="jump">قفز jump</button>
+  </div>
+  <div id="note">معاينة مقارنة فقط داخل شارع صنعاني، بلا ربط بصفحة اللعبة أو الكاميرا
+  وبلا دمج. الباب المرجعي ارتفاعه 2.10م والمسطرة بعلامات كل 0.25م.
+  بوابة جهاز S23 Ultra والأداء الحقيقي ما تزالان مفتوحتين حتى القياس على الجهاز.</div>
+</div>
+<div id="hint">اسحب للتدوير حول الشخصية، وعجلة الفأرة أو القرص للتقريب</div>
+
+<script type="module">
+import * as THREE from '../../three.module.js';
+import { SPEC, MATERIALS, JOINTS, PARTS, computeBounds, poseAt } from './player-model.js';
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById('app').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#cfe0ea');
+scene.fog = new THREE.Fog('#cfe0ea', 18, 42);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 100);
+let theta = 0.55, phi = 1.22, radius = 4.4;
+const target = new THREE.Vector3(0, 0.95, 0);
+function placeCamera() {
+  camera.position.set(
+    target.x + radius * Math.sin(phi) * Math.sin(theta),
+    target.y + radius * Math.cos(phi),
+    target.z + radius * Math.sin(phi) * Math.cos(theta));
+  camera.lookAt(target);
+}
+placeCamera();
+
+scene.add(new THREE.HemisphereLight('#fff4e0', '#8a7358', 0.95));
+const sun = new THREE.DirectionalLight('#ffe9c4', 2.2);
+sun.position.set(6, 9, 5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -7; sun.shadow.camera.right = 7;
+sun.shadow.camera.top = 8; sun.shadow.camera.bottom = -3;
+scene.add(sun);
+
+// ---------- procedural Sanaa facade texture ----------
+function facadeTexture(base, trim) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 1024;
+  const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, 512, 1024);
+  // stone courses
+  g.strokeStyle = 'rgba(70,45,25,.25)'; g.lineWidth = 2;
+  for (let y = 0; y <= 1024; y += 42) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+  for (let x = 0; x <= 512; x += 86) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1024); g.stroke(); }
+  // white gypsum bands between floors + arched qamiriya windows
+  for (let floor = 0; floor < 4; floor++) {
+    const top = floor * 256;
+    g.fillStyle = trim; g.fillRect(0, top, 512, 16);
+    for (let w = 0; w < 3; w++) {
+      const x = 62 + w * 160, y = top + 58, ww = 84, hh = 150;
+      g.fillStyle = trim;
+      g.beginPath();
+      g.moveTo(x - 10, y + hh); g.lineTo(x - 10, y + 30);
+      g.arc(x + ww / 2, y + 30, ww / 2 + 10, Math.PI, 0);
+      g.lineTo(x + ww + 10, y + hh); g.closePath(); g.fill();
+      g.fillStyle = '#2e3a42';
+      g.beginPath();
+      g.moveTo(x, y + hh); g.lineTo(x, y + 30);
+      g.arc(x + ww / 2, y + 30, ww / 2, Math.PI, 0);
+      g.lineTo(x + ww, y + hh); g.closePath(); g.fill();
+      // stained-glass fanlight
+      g.fillStyle = 'rgba(201,162,75,.75)';
+      g.beginPath(); g.arc(x + ww / 2, y + 30, ww / 2 - 8, Math.PI, 0); g.closePath(); g.fill();
+      g.strokeStyle = trim; g.lineWidth = 5;
+      g.beginPath(); g.moveTo(x + ww / 2, y + 30); g.lineTo(x + ww / 2, y + hh); g.stroke();
+      g.beginPath(); g.moveTo(x, y + 92); g.lineTo(x + ww, y + 92); g.stroke();
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function groundTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#9a8668'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 2600; i++) {
+    const shade = 120 + Math.random() * 70;
+    g.fillStyle = `rgb(${shade + 25},${shade},${shade - 32})`;
+    g.beginPath();
+    g.ellipse(Math.random() * 512, Math.random() * 512,
+      6 + Math.random() * 16, 4 + Math.random() * 9, Math.random() * 3, 0, 7);
+    g.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(10, 10);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(46, 30),
+  new THREE.MeshStandardMaterial({ map: groundTexture(), roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Tower houses lining the street (fronts at z = -2.6), varied heights/tones.
+const facadeA = new THREE.MeshStandardMaterial({ map: facadeTexture('#a67c52', '#f4ecdc'), roughness: 0.95 });
+const facadeB = new THREE.MeshStandardMaterial({ map: facadeTexture('#8f6a45', '#efe3cb'), roughness: 0.95 });
+const facadeC = new THREE.MeshStandardMaterial({ map: facadeTexture('#b58a5e', '#f7f0e0'), roughness: 0.95 });
+const parapetMat = new THREE.MeshStandardMaterial({ color: '#f4ecdc', roughness: 0.9 });
+function towerHouse(x, w, h, mat) {
+  const grp = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, 3.4), mat);
+  body.position.set(x, h / 2, -4.3);
+  body.castShadow = body.receiveShadow = true;
+  grp.add(body);
+  const parapet = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, 0.34, 3.56), parapetMat);
+  parapet.position.set(x, h + 0.17, -4.3);
+  parapet.castShadow = true;
+  grp.add(parapet);
+  scene.add(grp);
+}
+towerHouse(-5.6, 4.6, 10.5, facadeB);
+towerHouse(-1.4, 3.8, 8.6, facadeA);
+towerHouse(2.4, 3.8, 11.4, facadeC);
+towerHouse(6.2, 3.8, 9.2, facadeA);
+
+// Reference door, exactly 2.10 m, set into the facade behind the character.
+const DOOR_H = 2.10;
+const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.14, DOOR_H + 0.14, 0.10), parapetMat);
+doorFrame.position.set(1.55, (DOOR_H + 0.14) / 2, -2.58);
+scene.add(doorFrame);
+const door = new THREE.Mesh(new THREE.BoxGeometry(0.96, DOOR_H, 0.08),
+  new THREE.MeshStandardMaterial({ color: '#4c3421', roughness: 0.8 }));
+door.position.set(1.55, DOOR_H / 2, -2.54);
+door.castShadow = true;
+scene.add(door);
+for (const dx of [-0.24, 0.24]) {
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.7, 0.03),
+    new THREE.MeshStandardMaterial({ color: '#5d4128', roughness: 0.85 }));
+  panel.position.set(1.55 + dx, 1.02, -2.49);
+  scene.add(panel);
+}
+
+// ---------- text sprites for scale references ----------
+function label(text, scale = 1) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 80;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(255,252,246,.92)';
+  g.beginPath(); g.roundRect(6, 10, 244, 60, 14); g.fill();
+  g.strokeStyle = '#a98f5f'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = '#2c2118'; g.font = 'bold 34px system-ui, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, 128, 42);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+  spr.scale.set(0.72 * scale, 0.225 * scale, 1);
+  spr.renderOrder = 5;
+  return spr;
+}
+const doorLabel = label('باب 2.10م');
+doorLabel.position.set(1.55, DOOR_H + 0.38, -2.4);
+scene.add(doorLabel);
+
+// Measuring ruler beside the character: ticks every 0.25 m up to 2.25 m.
+const ruler = new THREE.Group();
+const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 2.25, 10),
+  new THREE.MeshStandardMaterial({ color: '#5e2430', roughness: 0.6 }));
+pole.position.y = 1.125;
+ruler.add(pole);
+const tickMat = new THREE.MeshStandardMaterial({ color: '#2c2118' });
+for (let i = 0; i <= 9; i++) {
+  const y = i * 0.25;
+  const major = i % 2 === 0;
+  const tick = new THREE.Mesh(new THREE.BoxGeometry(major ? 0.20 : 0.12, 0.014, 0.014), tickMat);
+  tick.position.set(major ? 0.10 : 0.06, y, 0);
+  ruler.add(tick);
+  if (major) {
+    const spr = label(y.toFixed(2), 0.62);
+    spr.position.set(-0.30, y, 0);
+    ruler.add(spr);
+  }
+}
+ruler.position.set(-0.88, 0, 0.15);
+scene.add(ruler);
+// Red height line at exactly the model's height, from ruler to head top.
+const heightLine = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.012, 0.012),
+  new THREE.MeshBasicMaterial({ color: '#c22f2f' }));
+heightLine.position.set(-0.44, SPEC.height, 0.15);
+scene.add(heightLine);
+const heightLabel = label('1.75م', 0.8);
+heightLabel.position.set(-0.44, SPEC.height + 0.17, 0.15);
+scene.add(heightLabel);
+
+// ---------- build the character from the descriptor ----------
+const matCache = new Map();
+function material(name) {
+  if (!matCache.has(name)) {
+    const m = MATERIALS[name];
+    matCache.set(name, new THREE.MeshStandardMaterial({
+      color: m.color, roughness: m.roughness, metalness: m.metalness ?? 0,
+    }));
+  }
+  return matCache.get(name);
+}
+
+function buildPart(part) {
+  const mat = material(part.material);
+  let mesh;
+  switch (part.kind) {
+    case 'capsule':
+      mesh = new THREE.Mesh(new THREE.CapsuleGeometry(part.radius, part.length, 6, 16), mat);
+      break;
+    case 'sphere':
+      mesh = new THREE.Mesh(new THREE.SphereGeometry(part.radius, 24, 18), mat);
+      if (part.scale) mesh.scale.set(...part.scale);
+      break;
+    case 'box':
+      mesh = new THREE.Mesh(new THREE.BoxGeometry(...part.size), mat);
+      break;
+    case 'cylinder':
+      mesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(part.radiusTop, part.radiusBottom, part.height, 28), mat);
+      if (part.scaleZ) mesh.scale.z = part.scaleZ;
+      break;
+    case 'lathe': {
+      const pts = part.profile.map(([r, y]) => new THREE.Vector2(r, y));
+      mesh = new THREE.Mesh(new THREE.LatheGeometry(pts, 36), mat);
+      if (part.scaleZ) mesh.scale.z = part.scaleZ;
+      break;
+    }
+    case 'torus':
+      mesh = new THREE.Mesh(
+        new THREE.TorusGeometry(part.radius, part.tube, 12, 36, part.arc ?? Math.PI * 2), mat);
+      mesh.rotation.x = Math.PI / 2; // lie flat unless the part overrides rotation
+      if (part.scaleZ) mesh.scale.y = part.scaleZ; // local Y maps to world Z after the flat rotation
+      break;
+    case 'ringStuds': {
+      mesh = new THREE.InstancedMesh(
+        new THREE.SphereGeometry(part.studRadius, 10, 8), mat, part.count);
+      const m4 = new THREE.Matrix4();
+      for (let i = 0; i < part.count; i++) {
+        const a = (i / part.count) * Math.PI * 2;
+        m4.makeTranslation(Math.cos(a) * part.radius, 0, Math.sin(a) * part.radius * (part.scaleZ ?? 1));
+        mesh.setMatrixAt(i, m4);
+      }
+      break;
+    }
+    default: throw new Error(`unknown part kind: ${part.kind}`);
+  }
+  mesh.position.set(...part.position);
+  if (part.rotation) mesh.rotation.set(...part.rotation);
+  mesh.castShadow = true;
+  mesh.name = part.name;
+  return mesh;
+}
+
+const jointObjects = new Map();
+for (const joint of JOINTS) {
+  const obj = new THREE.Group();
+  obj.name = joint.name;
+  obj.position.set(...joint.position);
+  jointObjects.set(joint.name, obj);
+  if (joint.parent) jointObjects.get(joint.parent).add(obj);
+}
+for (const part of PARTS) jointObjects.get(part.joint).add(buildPart(part));
+const character = jointObjects.get('root');
+scene.add(character);
+
+// Faint collision-capsule ghost (radius 0.35) so fit can be judged visually.
+const capsuleGhost = new THREE.Mesh(
+  new THREE.CapsuleGeometry(SPEC.capsuleRadius, SPEC.height - 2 * SPEC.capsuleRadius, 6, 24),
+  new THREE.MeshBasicMaterial({ color: '#c22f2f', transparent: true, opacity: 0.07, depthWrite: false }));
+capsuleGhost.position.y = SPEC.height / 2;
+scene.add(capsuleGhost);
+
+// ---------- info panel ----------
+const bounds = computeBounds();
+document.getElementById('m-height').textContent = `${bounds.height.toFixed(2)} m`;
+document.getElementById('m-shoulders').textContent = `${SPEC.shoulderWidth.toFixed(2)} m`;
+document.getElementById('m-capsule').textContent = `${SPEC.capsuleRadius.toFixed(2)} m`;
+document.getElementById('m-parts').textContent = String(PARTS.length);
+
+// ---------- animation + controls ----------
+let mode = 'idle';
+let modeStart = performance.now() / 1000;
+document.getElementById('modes').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-mode]');
+  if (!btn) return;
+  mode = btn.dataset.mode;
+  modeStart = performance.now() / 1000;
+  document.querySelectorAll('#modes button').forEach((b) => b.classList.toggle('active', b === btn));
+  document.getElementById('m-mode').textContent = mode;
+});
+
+let dragging = false, lastX = 0, lastY = 0;
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  dragging = true; lastX = e.clientX; lastY = e.clientY;
+  renderer.domElement.setPointerCapture(e.pointerId);
+});
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  theta -= (e.clientX - lastX) * 0.008;
+  phi = Math.min(1.52, Math.max(0.35, phi - (e.clientY - lastY) * 0.006));
+  lastX = e.clientX; lastY = e.clientY;
+  placeCamera();
+});
+renderer.domElement.addEventListener('pointerup', () => { dragging = false; });
+renderer.domElement.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  radius = Math.min(9, Math.max(2.2, radius + Math.sign(e.deltaY) * 0.35));
+  placeCamera();
+}, { passive: false });
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+let lastDrawUpdate = 0;
+renderer.setAnimationLoop(() => {
+  const now = performance.now() / 1000;
+  const pose = poseAt(mode, now - modeStart);
+  for (const [name, obj] of jointObjects) {
+    const rot = pose.joints[name];
+    if (rot) obj.rotation.set(rot[0], rot[1], rot[2]);
+    else if (name !== 'root') obj.rotation.set(0, 0, 0);
+  }
+  // No root motion: X/Z stay at the origin; only the visual Y bob is applied.
+  character.position.set(0, pose.rootY, 0);
+  capsuleGhost.position.y = SPEC.height / 2 + pose.rootY;
+  renderer.render(scene, camera);
+  if (now - lastDrawUpdate > 0.5) {
+    lastDrawUpdate = now;
+    document.getElementById('m-draws').textContent = String(renderer.info.render.calls);
+  }
+});
+</script>
+</body>
+</html>
