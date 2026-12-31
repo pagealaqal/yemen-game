@@ -1,0 +1,562 @@
+[
+  {
+    "path": "SANAA-005/README.md",
+    "bytes": 3149,
+    "sha256": "16b57cb6acb9c85de0413931165af744ab24f3c25a463923ec4bcf627f87a6a7"
+  },
+  {
+    "path": "SANAA-005/REPORT.md",
+    "bytes": 26194,
+    "sha256": "6425f3845bcc2e63f7a24999130ae1535d955f1308076c4a4500dff8d981d73d"
+  },
+  {
+    "path": "SANAA-005/SANAA-007-REPORT.md",
+    "bytes": 9909,
+    "sha256": "f0a4c676613c234eaf451ec24a94b43fbd79373a06257a6d8da4710dcda70062"
+  },
+  {
+    "path": "SANAA-005/SHA256SUMS.txt",
+    "bytes": 7621,
+    "sha256": "3ddac20c2f34a276c4f31228b07fe151acebd200a40268be7300424eda4733ce"
+  },
+  {
+    "path": "SANAA-005/city/README-AR.md",
+    "bytes": 5667,
+    "sha256": "9bd873700d3c447b8947040b48bfeb5f4e73d1992c0b97e15ba575990b01e97c"
+  },
+  {
+    "path": "SANAA-005/city/index.html",
+    "bytes": 453675,
+    "sha256": "59428bf753de174b00f1f9db2b0a46a71b7c4c7c71af3ef9ee63fdd6b0227c8f"
+  },
+  {
+    "path": "SANAA-005/city/serve.py",
+    "bytes": 1672,
+    "sha256": "e97ec8fb15c5ea4efa9a08d0c2e07e358ab55dbe277655e9339e19dce2f2c0d4"
+  },
+  {
+    "path": "SANAA-005/evidence/01_city_player_npcs.png",
+    "bytes": 803873,
+    "sha256": "f3473bb8eab6f667f2a3f0fc57b01c350648bc70dba832ebd9b55238903ba194"
+  },
+  {
+    "path": "SANAA-005/evidence/01b_characters_hidden.png",
+    "bytes": 761374,
+    "sha256": "4c855e7a7ba6008eab4cf2d92913afd31ebf2a332da20aa79c69c829df31351d"
+  },
+  {
+    "path": "SANAA-005/evidence/01c_characters_visible.png",
+    "bytes": 805038,
+    "sha256": "15e128e1380d78fb7b752df672edb55b38bcf1ff5684f1668186bec2363e6067"
+  },
+  {
+    "path": "SANAA-005/evidence/02_player_walk.png",
+    "bytes": 768535,
+    "sha256": "c70e2492960e76f6b9387ab02ca79704fd82ceba6e6c3f42c5db3d841ee67d01"
+  },
+  {
+    "path": "SANAA-005/evidence/03_player_run.png",
+    "bytes": 831945,
+    "sha256": "f58280776b0ddbce0f2e868f67fedb21d06f2d9a776cbea404438e35df966fe5"
+  },
+  {
+    "path": "SANAA-005/evidence/04_player_jump_apex.png",
+    "bytes": 881563,
+    "sha256": "6e83d8a5ade52170a46b54a18a9b83fa7146a422b60a96e23a9b21fd1aecffc6"
+  },
+  {
+    "path": "SANAA-005/evidence/05_collision_wall_stop.png",
+    "bytes": 594355,
+    "sha256": "c007ffa5cfe09f0c69e4ec41e00711ed770a50c5642e4dcb00afda65931ebfa5"
+  },
+  {
+    "path": "SANAA-005/evidence/06_npc_lod2_far.png",
+    "bytes": 922823,
+    "sha256": "7fbe33b8488a584022eeb98c4ea0889c6cd5519cde9e038ae6202504a391d790"
+  },
+  {
+    "path": "SANAA-005/evidence/06_roster_far.png",
+    "bytes": 919450,
+    "sha256": "1aa5f91da66207ec35d8b003955b897add31964af9200c6be52f8dc5670b614b"
+  },
+  {
+    "path": "SANAA-005/evidence/07_npc_lod0_close.png",
+    "bytes": 843441,
+    "sha256": "b3459d01c4faadf27c9f1c4a7691ce2b12aa40227d5afde4005b8939b485bb7d"
+  },
+  {
+    "path": "SANAA-005/evidence/07_roster_near.png",
+    "bytes": 780262,
+    "sha256": "ccee9bc28c050cc5ce2bdbd290212279ac3c96e6d89912cb634578f7706306eb"
+  },
+  {
+    "path": "SANAA-005/evidence/08_orbit_view.png",
+    "bytes": 722516,
+    "sha256": "67ec8fc6b2c613fff12f972cc3e60f254f719bba153af6f3a816d2045fb0da97"
+  },
+  {
+    "path": "SANAA-005/evidence/09_vehicles_city_traffic.png",
+    "bytes": 739435,
+    "sha256": "ee86d33f1f1f5611ad94f356a3e8bb53f755dc21531c93ef46040d102c67130e"
+  },
+  {
+    "path": "SANAA-005/evidence/09b_vehicle_models_hidden.png",
+    "bytes": 744865,
+    "sha256": "360973e6c21bc746bd0893baeb5eedc337bf1d36fe784abdf6d05fb774338951"
+  },
+  {
+    "path": "SANAA-005/evidence/09c_vehicle_models_visible.png",
+    "bytes": 741090,
+    "sha256": "26e36aed26b637950b63976d4ed62260b1e88d25552281d8ec2854e6bee1664e"
+  },
+  {
+    "path": "SANAA-005/evidence/city-integration-results.json",
+    "bytes": 67488,
+    "sha256": "0dc4e804497092b7dedf5b504103e024099df26ac3221dde41aa93e965e46913"
+  },
+  {
+    "path": "SANAA-005/tests/city-integration-verify.py",
+    "bytes": 44121,
+    "sha256": "65cdaed01927b5b14baa2536c3feec60735c0c2db7a85c11469cddbfc007e907"
+  },
+  {
+    "path": "SANAA-005/tests/touch-pad-verify.py",
+    "bytes": 37487,
+    "sha256": "90399ced8bcaf0cbc024f087f7319b447812a5a1edeacf9e0bdc8f5177b1962d"
+  },
+  {
+    "path": "SANAA-005/city/assets/sanaa-003-player-rigged-v8.glb",
+    "bytes": 9965840,
+    "sha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1"
+  },
+  {
+    "path": "SANAA-005/city/js/sanaa-004-bridge-loader.js",
+    "bytes": 1473,
+    "sha256": "cd1b5b546b9b9e254d18df8f6670ed557e1f220c2da5f7f92531eb5cb076cbe6"
+  },
+  {
+    "path": "SANAA-005/city/js/sanaa-004-bridge.js",
+    "bytes": 40526,
+    "sha256": "0173bf5a4241b1e11f1cdf83a55d82078a54a0b2622cd87577fa5d69b191a0e5"
+  },
+  {
+    "path": "SANAA-005/city/js/sanaa-asset-config.js",
+    "bytes": 4519,
+    "sha256": "e8806381507abd819d9a82e930df19d0e05ad4bf9ca86e90aae08bb4499cefc8"
+  },
+  {
+    "path": "SANAA-005/city/js/sanaa-bridge.js",
+    "bytes": 41997,
+    "sha256": "ff0a88661f23e3078e738b4a4d550f8a29208b7f0c38dfa060d6ab658cdc58ac"
+  },
+  {
+    "path": "SANAA-005/city/js/sanaa-city-integration.js",
+    "bytes": 49779,
+    "sha256": "d1a43e612d16945f7f570d295fa78eae6e09fa55e298cdfc916a4da8d2c26130"
+  },
+  {
+    "path": "SANAA-005/city/js/sanaa-npc-cast-lazy.js",
+    "bytes": 10944,
+    "sha256": "2d5f58b2534bc21cc40c1fec0989825f5c56a4d1a58625cbca31b63c1b5937b3"
+  },
+  {
+    "path": "SANAA-005/city/js/sanaa-player-visual.js",
+    "bytes": 13648,
+    "sha256": "9093844db9eb5f25082ee783aa955c20ca18d202dfe6fcff3ca076670cea9fbe"
+  },
+  {
+    "path": "SANAA-005/city/js/sanaa-vehicle-cast.js",
+    "bytes": 5572,
+    "sha256": "41a77695429f5c0a44eed83ee9469f534dc92c1ad714e717a04dc6354dedd672"
+  },
+  {
+    "path": "SANAA-005/city/js/three.module.js",
+    "bytes": 1272972,
+    "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/01-casual-man-lod0.glb",
+    "bytes": 3901032,
+    "sha256": "89bc8ab434927c8a87707628909179e5b55026d85547242fbdc20e9a29cbb6d1"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/01-casual-man-lod1.glb",
+    "bytes": 2416260,
+    "sha256": "9a5b8afbba3b58cc8abc7ed60439784a64f2ab8ff942480f5efaae58f7413f4e"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/01-casual-man-lod2.glb",
+    "bytes": 2294812,
+    "sha256": "a0834e618431dc5f80b39e5101c7281a3467b14c7329b6708684aafdf7b5c63a"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/02-businessman-lod0.glb",
+    "bytes": 3786240,
+    "sha256": "86350e06d95894824eaf67954097b288c399671e12d9b7548bc5763771821aa1"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/02-businessman-lod1.glb",
+    "bytes": 2388628,
+    "sha256": "6bc94138c3605d8596ce65fda4772b51ef01cf07db0a24b6cd02a1271117b279"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/02-businessman-lod2.glb",
+    "bytes": 2284956,
+    "sha256": "05905a2b137382cc69dd25bcb6106fa8359ac45f34df6dd65dce80a4f2f0b25d"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/03-chef-lod0.glb",
+    "bytes": 4178656,
+    "sha256": "7cbccee287e1f692ef14f4da60d0a78b0795345afbfbed4d61ba0e0c3d5b0728"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/03-chef-lod1.glb",
+    "bytes": 2627604,
+    "sha256": "932cf079fdf1e33409bed4d02b9bc9d782ef4099fac2a93da861b0e0f444cfe0"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/03-chef-lod2.glb",
+    "bytes": 2499444,
+    "sha256": "2059216891ef608ded7efd0fcfb8b298f81fb5824cb5685318448ed6b8712ccf"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/04-doctor-lod0.glb",
+    "bytes": 3956608,
+    "sha256": "e1fdc87f4b12fd7d828c146e18584ae9fdecd75f89a50b2aba5bf9db5f2f4686"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/04-doctor-lod1.glb",
+    "bytes": 2450076,
+    "sha256": "a28957e1f902dabb9bd575ff6715e2b5b2824216d61e5741e4202ac04caaea51"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/04-doctor-lod2.glb",
+    "bytes": 2312372,
+    "sha256": "fd5ac51f61a1eff05af8805390bfc8d0a35f40ff6bb833aa9e89996dd1fa2088"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/05-teacher-lod0.glb",
+    "bytes": 1271648,
+    "sha256": "a42792747333fafe4f37bda87dcb4402b6ff1d37de4a5d2196111182ef3d14ef"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/05-teacher-lod1.glb",
+    "bytes": 473004,
+    "sha256": "38eaed0117f40c6c5f5ff997b6521c0d8efa394adb8d50573c5e786fa9e4cd15"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/05-teacher-lod2.glb",
+    "bytes": 221752,
+    "sha256": "e3e0fe8ec333510296f9a7893275762a507daa383ae2f5af35da2687de1a3e6a"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/06-fisherman-lod0.glb",
+    "bytes": 1316208,
+    "sha256": "ac8ec0c530984b225cbac9b4dfd6c48b5c3864156c1feb709ad58a33930df919"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/06-fisherman-lod1.glb",
+    "bytes": 527624,
+    "sha256": "1add5305d0c267efd2b8b6e5009b0ca5d17304ce6216f6d7522cb6a18d479360"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/06-fisherman-lod2.glb",
+    "bytes": 372728,
+    "sha256": "541144a49919ec322487ac660f7834fe9c69b4c509c3327cab5f956bbc982329"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/07-hiker-lod0.glb",
+    "bytes": 1326420,
+    "sha256": "36d4f61732396d07c87b79b5bb66d9077f9a91e75fe897c9ecc28715e6455f2f"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/07-hiker-lod1.glb",
+    "bytes": 543796,
+    "sha256": "1aba1b2a47b938ba8bc8ca4d4e0646491fef0d38a69104017aa764cbfcb6d66d"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/07-hiker-lod2.glb",
+    "bytes": 407816,
+    "sha256": "eb7847b0513513aba4877bc58b7f59d1aed16e6890d56d5fe0970159c5328097"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/08-boxer-lod0.glb",
+    "bytes": 1112608,
+    "sha256": "99d5815bbbd5a211c7e5948d742e05de588661884eb4545d188fc3948e043528"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/08-boxer-lod1.glb",
+    "bytes": 440704,
+    "sha256": "2999a4186efae425cb3fa981a1eca32f7de105ddc5b2114b9ad52f53ff85b906"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/08-boxer-lod2.glb",
+    "bytes": 188196,
+    "sha256": "fa2e5073c0c047f3091733cdf987919f309a9eec9aad015e23a8cfe86733217c"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/09-beekeeper-lod0.glb",
+    "bytes": 1308488,
+    "sha256": "fffbb76abad06fffa5bca915e1fb4e1d3f40a7e40f32eef509cadbae6427b0fe"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/09-beekeeper-lod1.glb",
+    "bytes": 528976,
+    "sha256": "915332115112d41a824e3880857ae4c965dc568455ed0e5e0e0ad1a21204a5a9"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/09-beekeeper-lod2.glb",
+    "bytes": 368308,
+    "sha256": "1b26a1bd4df09d565a6d57698a279f2afd3e896db5a63944d9b05d4ce50200b3"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/10-construction-worker-lod0.glb",
+    "bytes": 1463772,
+    "sha256": "cccf7430c6c96b49836c08fb42b3440213bcfa7d1542b9a083eebfdba8a8f213"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/10-construction-worker-lod1.glb",
+    "bytes": 678004,
+    "sha256": "4f61dee9d16c31ada7388ea7312a28e9aabc8c18250c2b97c153f8fede986be8"
+  },
+  {
+    "path": "SANAA-005/city/assets/npc/10-construction-worker-lod2.glb",
+    "bytes": 571908,
+    "sha256": "b1999c041899c04807427d14000720683b80615d121564acfb9066bf6ea6c1b5"
+  },
+  {
+    "path": "SANAA-005/city/assets/yemeni-roster/01-young-man-brown-blazer.glb",
+    "bytes": 857104,
+    "sha256": "735f63c4ba9b334af44161067961d2f29df59bc23ea1ca5f6b7842d131e74a4d"
+  },
+  {
+    "path": "SANAA-005/city/assets/yemeni-roster/02-young-man-navy-blazer.glb",
+    "bytes": 857104,
+    "sha256": "83aaf00e25996b3739779ddd9d7a580eead58abd196291e2529ecc4482e30869"
+  },
+  {
+    "path": "SANAA-005/city/assets/yemeni-roster/03-young-man-grey-blazer.glb",
+    "bytes": 854964,
+    "sha256": "293eddc208a5956a0748a4d50e82a28080bf82ff76c24fe60b4c9b7b0ab3cad3"
+  },
+  {
+    "path": "SANAA-005/city/assets/yemeni-roster/04-woman-hijab-abaya.glb",
+    "bytes": 828956,
+    "sha256": "8ba1d7949c8cf0a765d029fd83029bfd3373b14858912a22b156ce3f33aeacfd"
+  },
+  {
+    "path": "SANAA-005/city/assets/yemeni-roster/05-vendor-fruit-seller.glb",
+    "bytes": 773500,
+    "sha256": "49c3e2491ac90d8ff4813399398f12a214ff7a3963f81c551afd93f0f100e781"
+  },
+  {
+    "path": "SANAA-005/city/assets/yemeni-roster/06-bus-driver.glb",
+    "bytes": 591048,
+    "sha256": "f1f87415641fe2c85f81b19d4bf8084904cf401674ccfd2070d30c12b5e83406"
+  },
+  {
+    "path": "SANAA-005/city/assets/yemeni-roster/07-soldier.glb",
+    "bytes": 807904,
+    "sha256": "63e5d41e4eae109e3426282233f957430b22d3df80f9b58b92d0ea139ecc5290"
+  },
+  {
+    "path": "SANAA-005/city/assets/yemeni-roster/08-traffic-officer.glb",
+    "bytes": 625796,
+    "sha256": "267f23cf155c083953229e3098b0c44d395facc2e35c944ac59279e986fb1f8c"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/README-VEHICLES.md",
+    "bytes": 3299,
+    "sha256": "8ecd3ee8426898180125bdd8e4095a6348aae6fee30733ed72f92465527e0d7f"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/SHA256SUMS.txt",
+    "bytes": 1850,
+    "sha256": "1ae2f792b29565f068b154e335223c449fc09f5907cf544c7c388c93decd2c55"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_01.glb",
+    "bytes": 4103476,
+    "sha256": "bcce8b7a04cdfd9b83b673455e54c44679526b70c209ee3a0c6720d133b8327a"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_01_animated.glb",
+    "bytes": 4103960,
+    "sha256": "f2a1e3b3f550860df72fd68b9ed31c57277d40be814411d2c2cb690ac4dd12b6"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_02.glb",
+    "bytes": 4896984,
+    "sha256": "7bcf725b8191e017905aac689ebd2eacfeed72226206cde5d84e77c2d3183e8d"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_02_animated.glb",
+    "bytes": 4897468,
+    "sha256": "149f8978122ca4c5c93508810257402a4de5cf290c1121dbc8327025d4e9f0e0"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_03.glb",
+    "bytes": 4377800,
+    "sha256": "48755beb66a4688d457ba8e54746eae994b2aedf8e95f165087f0df6e643317c"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_03_animated.glb",
+    "bytes": 4378284,
+    "sha256": "12dd9c0470d38eeb8118b322e67d68d278367da4a377a5402d747ea44cdf0e27"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_04.glb",
+    "bytes": 4102184,
+    "sha256": "02c7c6640dfcd032b174501703bf94e6b9d86e785f0a855b22379853d6816334"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_04_animated.glb",
+    "bytes": 4102672,
+    "sha256": "6050ec9713573f157304477ec47b812d72a7874ac4bc47cec773e9695d879a58"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_05.glb",
+    "bytes": 3977544,
+    "sha256": "e0998405dcde62ddb946696eec8649cad0ef108d63f0ae84f4a17a1532fbe414"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_05_animated.glb",
+    "bytes": 3978028,
+    "sha256": "9c7423841f1f62314d084755525251bf3a8c9f6bbb39b1deb3ab761f5de67288"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_06.glb",
+    "bytes": 5327720,
+    "sha256": "d5a750f58425e38a6ae98c5ec86f631b60bdc12a04d09fd80569e8ab9b238777"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_06_animated.glb",
+    "bytes": 5328204,
+    "sha256": "442e7792e47bf6032b5d0e28b6c05a1f65c645fddf10186d9b7f1aa922b63d49"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_07.glb",
+    "bytes": 5816816,
+    "sha256": "dc2d96fd9f145175a23f2fe2a7acc103357c060f2b0fe6377710f63c358abbb6"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_07_animated.glb",
+    "bytes": 5817300,
+    "sha256": "21ce8165d159deb642c5aaf799ee66cb37bcc7ed638ee767dfcdc8601614b445"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_08.glb",
+    "bytes": 4421552,
+    "sha256": "82a08fb220bfe3c18b39021ebf82a870461a73d7f2a6034802ff3800b9500ea4"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_08_animated.glb",
+    "bytes": 4422040,
+    "sha256": "0b0d17c56578b8aa4e5a522bbab155719b4bc1a7201d124916752ca538652b11"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_09.glb",
+    "bytes": 4238652,
+    "sha256": "8612d05f49f55ee70d5e6c685d4b32f91412f6bd5fad57baabf75a9568e36e03"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_09_animated.glb",
+    "bytes": 4239136,
+    "sha256": "43254aaaca3d6a96263dbce40b0c71ee1b8e1206f95781589d00041fdbd7b319"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_10.glb",
+    "bytes": 4645268,
+    "sha256": "572caaec0741a678685f09d74b0729a00e1a95be772997810dce7999f48d8b17"
+  },
+  {
+    "path": "SANAA-005/city/assets/vehicles/vehicle_10_animated.glb",
+    "bytes": 4645752,
+    "sha256": "86c6ec41ca95c154eae8f8cf8504e182f93885ba849c1c843f46bbfaf7561543"
+  },
+  {
+    "path": "SANAA-005/city/js/loaders/GLTFLoader.js",
+    "bytes": 108522,
+    "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3"
+  },
+  {
+    "path": "SANAA-005/city/js/utils/BufferGeometryUtils.js",
+    "bytes": 31906,
+    "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb"
+  },
+  {
+    "path": "SANAA-005/city/js/vendor/P1.4a/sanaa-collision.js",
+    "bytes": 8657,
+    "sha256": "cefa2a901116cd4f372ab3e976905479a947f361a8bedadd85fbb38ab062638d"
+  },
+  {
+    "path": "SANAA-005/city/js/vendor/SANAA-003/sanaa-bridge-adapter.js",
+    "bytes": 9985,
+    "sha256": "e71b6f8e274701aeaad4d15a519e9f3642ab67a742f2b5594b7f0bd0dd699791"
+  },
+  {
+    "path": "SANAA-005/city/js/vendor/SANAA-003/sanaa-character.js",
+    "bytes": 6283,
+    "sha256": "430301f9a5c9583311ea656451b4ded346d0d94475f76984b52e9f64cb9b307a"
+  },
+  {
+    "path": "SANAA-005/city/js/vendor/SANAA-003/sanaa-player-controller.js",
+    "bytes": 21799,
+    "sha256": "480df4a2afc937a9d94851159ef2e83fd356f0f40368092c41c42ed6056d3cf2"
+  },
+  {
+    "path": "SANAA-005/evidence/touch-pad/after-after-preset.png",
+    "bytes": 221471,
+    "sha256": "4dbaed845c605cc4548c81d4839c35f166298510d31880ce443a00b3518facd7"
+  },
+  {
+    "path": "SANAA-005/evidence/touch-pad/after-controls.png",
+    "bytes": 217598,
+    "sha256": "8198ae95e3159c2c86f3c69c5493b3e3560867cb75071634314ef6d0ad89fc1f"
+  },
+  {
+    "path": "SANAA-005/evidence/touch-pad/after-host-sim.png",
+    "bytes": 718455,
+    "sha256": "3b5c97c933056bce75ceb41ec742c7b95fc72dd4d60fcd72cfde5d7185422532"
+  },
+  {
+    "path": "SANAA-005/evidence/touch-pad/after-initial.png",
+    "bytes": 1059092,
+    "sha256": "188d5e324aaf1f710e91397afcbf1cec9d3c1b3fbc269f59dfd5164fe1857e09"
+  },
+  {
+    "path": "SANAA-005/evidence/touch-pad/after-perf-panel.png",
+    "bytes": 351737,
+    "sha256": "7a777f11b74bf18ddaff975c41b12bfe3261c587eb58a0b6cb6bdf83a4273cd0"
+  },
+  {
+    "path": "SANAA-005/evidence/touch-pad/before-after-preset.png",
+    "bytes": 186144,
+    "sha256": "0c22adcee7e6fc2896204b9c579381539bdc8ece6e36029dca277fbd0d4b9924"
+  },
+  {
+    "path": "SANAA-005/evidence/touch-pad/before-controls.png",
+    "bytes": 205697,
+    "sha256": "5e5ff7d84b25af5c987021a8c8e33a292da37e0a698e4fa6a6984aa3bd76d135"
+  },
+  {
+    "path": "SANAA-005/evidence/touch-pad/before-host-sim.png",
+    "bytes": 725051,
+    "sha256": "c83221cd5fc96631a0b7ba53314855d426f8e95fb1aac8e87bc6e2502023e8ee"
+  },
+  {
+    "path": "SANAA-005/evidence/touch-pad/before-initial.png",
+    "bytes": 1053257,
+    "sha256": "beb712c61a774ec85c22f711aea501d6c17c7ba04e06073f0b01f6892cb1f206"
+  },
+  {
+    "path": "SANAA-005/evidence/touch-pad/touch-pad-results-after.json",
+    "bytes": 38530,
+    "sha256": "45ab71d879b5ab78b4f8ffcd2d0710f44234054cf844c8968386b796de4ff8f8"
+  },
+  {
+    "path": "SANAA-005/evidence/touch-pad/touch-pad-results-before.json",
+    "bytes": 38285,
+    "sha256": "82484e9aadf8d1dfb2bbb194f504c2e5836b4a5f1880b257f8d4c9745456be96"
+  }
+]

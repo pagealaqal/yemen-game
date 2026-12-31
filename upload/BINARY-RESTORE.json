@@ -1,0 +1,571 @@
+{
+  "restore": "Concatenate parts and base64-decode to path",
+  "files": [
+    {
+      "path": "SANAA-005/city/assets/npc/01-casual-man-lod0.glb",
+      "parts": [
+        "binary-b64/000-01-casual-man-lod0.glb.b64.part00",
+        "binary-b64/000-01-casual-man-lod0.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/01-casual-man-lod1.glb",
+      "parts": [
+        "binary-b64/001-01-casual-man-lod1.glb.b64.part00",
+        "binary-b64/001-01-casual-man-lod1.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/01-casual-man-lod2.glb",
+      "parts": [
+        "binary-b64/002-01-casual-man-lod2.glb.b64.part00",
+        "binary-b64/002-01-casual-man-lod2.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/02-businessman-lod0.glb",
+      "parts": [
+        "binary-b64/003-02-businessman-lod0.glb.b64.part00",
+        "binary-b64/003-02-businessman-lod0.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/02-businessman-lod1.glb",
+      "parts": [
+        "binary-b64/004-02-businessman-lod1.glb.b64.part00",
+        "binary-b64/004-02-businessman-lod1.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/02-businessman-lod2.glb",
+      "parts": [
+        "binary-b64/005-02-businessman-lod2.glb.b64.part00",
+        "binary-b64/005-02-businessman-lod2.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/03-chef-lod0.glb",
+      "parts": [
+        "binary-b64/006-03-chef-lod0.glb.b64.part00",
+        "binary-b64/006-03-chef-lod0.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/03-chef-lod1.glb",
+      "parts": [
+        "binary-b64/007-03-chef-lod1.glb.b64.part00",
+        "binary-b64/007-03-chef-lod1.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/03-chef-lod2.glb",
+      "parts": [
+        "binary-b64/008-03-chef-lod2.glb.b64.part00",
+        "binary-b64/008-03-chef-lod2.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/04-doctor-lod0.glb",
+      "parts": [
+        "binary-b64/009-04-doctor-lod0.glb.b64.part00",
+        "binary-b64/009-04-doctor-lod0.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/04-doctor-lod1.glb",
+      "parts": [
+        "binary-b64/010-04-doctor-lod1.glb.b64.part00",
+        "binary-b64/010-04-doctor-lod1.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/04-doctor-lod2.glb",
+      "parts": [
+        "binary-b64/011-04-doctor-lod2.glb.b64.part00",
+        "binary-b64/011-04-doctor-lod2.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/05-teacher-lod0.glb",
+      "parts": [
+        "binary-b64/012-05-teacher-lod0.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/05-teacher-lod1.glb",
+      "parts": [
+        "binary-b64/013-05-teacher-lod1.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/05-teacher-lod2.glb",
+      "parts": [
+        "binary-b64/014-05-teacher-lod2.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/06-fisherman-lod0.glb",
+      "parts": [
+        "binary-b64/015-06-fisherman-lod0.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/06-fisherman-lod1.glb",
+      "parts": [
+        "binary-b64/016-06-fisherman-lod1.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/06-fisherman-lod2.glb",
+      "parts": [
+        "binary-b64/017-06-fisherman-lod2.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/07-hiker-lod0.glb",
+      "parts": [
+        "binary-b64/018-07-hiker-lod0.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/07-hiker-lod1.glb",
+      "parts": [
+        "binary-b64/019-07-hiker-lod1.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/07-hiker-lod2.glb",
+      "parts": [
+        "binary-b64/020-07-hiker-lod2.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/08-boxer-lod0.glb",
+      "parts": [
+        "binary-b64/021-08-boxer-lod0.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/08-boxer-lod1.glb",
+      "parts": [
+        "binary-b64/022-08-boxer-lod1.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/08-boxer-lod2.glb",
+      "parts": [
+        "binary-b64/023-08-boxer-lod2.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/09-beekeeper-lod0.glb",
+      "parts": [
+        "binary-b64/024-09-beekeeper-lod0.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/09-beekeeper-lod1.glb",
+      "parts": [
+        "binary-b64/025-09-beekeeper-lod1.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/09-beekeeper-lod2.glb",
+      "parts": [
+        "binary-b64/026-09-beekeeper-lod2.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/10-construction-worker-lod0.glb",
+      "parts": [
+        "binary-b64/027-10-construction-worker-lod0.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/10-construction-worker-lod1.glb",
+      "parts": [
+        "binary-b64/028-10-construction-worker-lod1.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/npc/10-construction-worker-lod2.glb",
+      "parts": [
+        "binary-b64/029-10-construction-worker-lod2.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/sanaa-003-player-rigged-v8.glb",
+      "parts": [
+        "binary-b64/030-sanaa-003-player-rigged-v8.glb.b64.part00",
+        "binary-b64/030-sanaa-003-player-rigged-v8.glb.b64.part01",
+        "binary-b64/030-sanaa-003-player-rigged-v8.glb.b64.part02",
+        "binary-b64/030-sanaa-003-player-rigged-v8.glb.b64.part03",
+        "binary-b64/030-sanaa-003-player-rigged-v8.glb.b64.part04"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_01.glb",
+      "parts": [
+        "binary-b64/031-vehicle_01.glb.b64.part00",
+        "binary-b64/031-vehicle_01.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_01_animated.glb",
+      "parts": [
+        "binary-b64/032-vehicle_01_animated.glb.b64.part00",
+        "binary-b64/032-vehicle_01_animated.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_02.glb",
+      "parts": [
+        "binary-b64/033-vehicle_02.glb.b64.part00",
+        "binary-b64/033-vehicle_02.glb.b64.part01",
+        "binary-b64/033-vehicle_02.glb.b64.part02"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_02_animated.glb",
+      "parts": [
+        "binary-b64/034-vehicle_02_animated.glb.b64.part00",
+        "binary-b64/034-vehicle_02_animated.glb.b64.part01",
+        "binary-b64/034-vehicle_02_animated.glb.b64.part02"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_03.glb",
+      "parts": [
+        "binary-b64/035-vehicle_03.glb.b64.part00",
+        "binary-b64/035-vehicle_03.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_03_animated.glb",
+      "parts": [
+        "binary-b64/036-vehicle_03_animated.glb.b64.part00",
+        "binary-b64/036-vehicle_03_animated.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_04.glb",
+      "parts": [
+        "binary-b64/037-vehicle_04.glb.b64.part00",
+        "binary-b64/037-vehicle_04.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_04_animated.glb",
+      "parts": [
+        "binary-b64/038-vehicle_04_animated.glb.b64.part00",
+        "binary-b64/038-vehicle_04_animated.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_05.glb",
+      "parts": [
+        "binary-b64/039-vehicle_05.glb.b64.part00",
+        "binary-b64/039-vehicle_05.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_05_animated.glb",
+      "parts": [
+        "binary-b64/040-vehicle_05_animated.glb.b64.part00",
+        "binary-b64/040-vehicle_05_animated.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_06.glb",
+      "parts": [
+        "binary-b64/041-vehicle_06.glb.b64.part00",
+        "binary-b64/041-vehicle_06.glb.b64.part01",
+        "binary-b64/041-vehicle_06.glb.b64.part02"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_06_animated.glb",
+      "parts": [
+        "binary-b64/042-vehicle_06_animated.glb.b64.part00",
+        "binary-b64/042-vehicle_06_animated.glb.b64.part01",
+        "binary-b64/042-vehicle_06_animated.glb.b64.part02"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_07.glb",
+      "parts": [
+        "binary-b64/043-vehicle_07.glb.b64.part00",
+        "binary-b64/043-vehicle_07.glb.b64.part01",
+        "binary-b64/043-vehicle_07.glb.b64.part02"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_07_animated.glb",
+      "parts": [
+        "binary-b64/044-vehicle_07_animated.glb.b64.part00",
+        "binary-b64/044-vehicle_07_animated.glb.b64.part01",
+        "binary-b64/044-vehicle_07_animated.glb.b64.part02"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_08.glb",
+      "parts": [
+        "binary-b64/045-vehicle_08.glb.b64.part00",
+        "binary-b64/045-vehicle_08.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_08_animated.glb",
+      "parts": [
+        "binary-b64/046-vehicle_08_animated.glb.b64.part00",
+        "binary-b64/046-vehicle_08_animated.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_09.glb",
+      "parts": [
+        "binary-b64/047-vehicle_09.glb.b64.part00",
+        "binary-b64/047-vehicle_09.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_09_animated.glb",
+      "parts": [
+        "binary-b64/048-vehicle_09_animated.glb.b64.part00",
+        "binary-b64/048-vehicle_09_animated.glb.b64.part01"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_10.glb",
+      "parts": [
+        "binary-b64/049-vehicle_10.glb.b64.part00",
+        "binary-b64/049-vehicle_10.glb.b64.part01",
+        "binary-b64/049-vehicle_10.glb.b64.part02"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/vehicles/vehicle_10_animated.glb",
+      "parts": [
+        "binary-b64/050-vehicle_10_animated.glb.b64.part00",
+        "binary-b64/050-vehicle_10_animated.glb.b64.part01",
+        "binary-b64/050-vehicle_10_animated.glb.b64.part02"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/yemeni-roster/01-young-man-brown-blazer.glb",
+      "parts": [
+        "binary-b64/051-01-young-man-brown-blazer.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/yemeni-roster/02-young-man-navy-blazer.glb",
+      "parts": [
+        "binary-b64/052-02-young-man-navy-blazer.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/yemeni-roster/03-young-man-grey-blazer.glb",
+      "parts": [
+        "binary-b64/053-03-young-man-grey-blazer.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/yemeni-roster/04-woman-hijab-abaya.glb",
+      "parts": [
+        "binary-b64/054-04-woman-hijab-abaya.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/yemeni-roster/05-vendor-fruit-seller.glb",
+      "parts": [
+        "binary-b64/055-05-vendor-fruit-seller.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/yemeni-roster/06-bus-driver.glb",
+      "parts": [
+        "binary-b64/056-06-bus-driver.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/yemeni-roster/07-soldier.glb",
+      "parts": [
+        "binary-b64/057-07-soldier.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/assets/yemeni-roster/08-traffic-officer.glb",
+      "parts": [
+        "binary-b64/058-08-traffic-officer.glb.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/city/serve.py",
+      "parts": [
+        "binary-b64/059-serve.py.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/01_city_player_npcs.png",
+      "parts": [
+        "binary-b64/060-01_city_player_npcs.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/01b_characters_hidden.png",
+      "parts": [
+        "binary-b64/061-01b_characters_hidden.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/01c_characters_visible.png",
+      "parts": [
+        "binary-b64/062-01c_characters_visible.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/02_player_walk.png",
+      "parts": [
+        "binary-b64/063-02_player_walk.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/03_player_run.png",
+      "parts": [
+        "binary-b64/064-03_player_run.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/04_player_jump_apex.png",
+      "parts": [
+        "binary-b64/065-04_player_jump_apex.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/05_collision_wall_stop.png",
+      "parts": [
+        "binary-b64/066-05_collision_wall_stop.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/06_npc_lod2_far.png",
+      "parts": [
+        "binary-b64/067-06_npc_lod2_far.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/06_roster_far.png",
+      "parts": [
+        "binary-b64/068-06_roster_far.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/07_npc_lod0_close.png",
+      "parts": [
+        "binary-b64/069-07_npc_lod0_close.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/07_roster_near.png",
+      "parts": [
+        "binary-b64/070-07_roster_near.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/08_orbit_view.png",
+      "parts": [
+        "binary-b64/071-08_orbit_view.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/09_vehicles_city_traffic.png",
+      "parts": [
+        "binary-b64/072-09_vehicles_city_traffic.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/09b_vehicle_models_hidden.png",
+      "parts": [
+        "binary-b64/073-09b_vehicle_models_hidden.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/09c_vehicle_models_visible.png",
+      "parts": [
+        "binary-b64/074-09c_vehicle_models_visible.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/touch-pad/after-after-preset.png",
+      "parts": [
+        "binary-b64/075-after-after-preset.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/touch-pad/after-controls.png",
+      "parts": [
+        "binary-b64/076-after-controls.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/touch-pad/after-host-sim.png",
+      "parts": [
+        "binary-b64/077-after-host-sim.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/touch-pad/after-initial.png",
+      "parts": [
+        "binary-b64/078-after-initial.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/touch-pad/after-perf-panel.png",
+      "parts": [
+        "binary-b64/079-after-perf-panel.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/touch-pad/before-after-preset.png",
+      "parts": [
+        "binary-b64/080-before-after-preset.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/touch-pad/before-controls.png",
+      "parts": [
+        "binary-b64/081-before-controls.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/touch-pad/before-host-sim.png",
+      "parts": [
+        "binary-b64/082-before-host-sim.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/evidence/touch-pad/before-initial.png",
+      "parts": [
+        "binary-b64/083-before-initial.png.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/tests/city-integration-verify.py",
+      "parts": [
+        "binary-b64/084-city-integration-verify.py.b64.part00"
+      ]
+    },
+    {
+      "path": "SANAA-005/tests/touch-pad-verify.py",
+      "parts": [
+        "binary-b64/085-touch-pad-verify.py.b64.part00"
+      ]
+    },
+    {
+      "path": "database/sanaa-life.db",
+      "parts": [
+        "binary-b64/086-sanaa-life.db.b64.part00"
+      ]
+    }
+  ]
+}

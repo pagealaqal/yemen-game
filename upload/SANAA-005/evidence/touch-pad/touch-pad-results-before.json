@@ -1,0 +1,2395 @@
+{
+ "page": {
+  "url": "/SANAA-005/city/index.html",
+  "viewport": [
+   390,
+   844
+  ],
+  "deviceScaleFactor": 2,
+  "isMobile": true,
+  "hasTouch": true,
+  "loadSeconds": 13.4,
+  "ready": {
+   "ready": true,
+   "error": null
+  }
+ },
+ "layout_initial": {
+  "viewport": [
+   390,
+   844
+  ],
+  "dpr": 2,
+  "scroll": [
+   0,
+   0
+  ],
+  "docScroll": [
+   390,
+   844
+  ],
+  "canvas": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "canvasBuffer": [
+   780,
+   1688
+  ],
+  "wrap": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "layer": null,
+  "layerEqualsCanvas": false,
+  "padParent": [
+   "DIV#sanaa005-pad",
+   "BODY"
+  ],
+  "padInFrame": false,
+  "pad": {
+   "x": 210,
+   "y": 662,
+   "w": 168,
+   "h": 168,
+   "right": 378,
+   "bottom": 830
+  },
+  "hud": {
+   "x": 10,
+   "y": 766,
+   "w": 202.8,
+   "h": 68,
+   "right": 212.8,
+   "bottom": 834
+  },
+  "perf": null,
+  "dock": {
+   "x": 70,
+   "y": 780,
+   "w": 306,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "bottom": {
+   "x": 14,
+   "y": 780,
+   "w": 362,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "header": {
+   "x": 14,
+   "y": 14,
+   "w": 362,
+   "h": 74.3,
+   "right": 376,
+   "bottom": 88.3
+  },
+  "compass": {
+   "x": 14,
+   "y": 780,
+   "w": 50,
+   "h": 50,
+   "right": 64,
+   "bottom": 830
+  },
+  "btns": [
+   {
+    "label": "▲",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 268,
+     "y": 720,
+     "w": 52,
+     "h": 52,
+     "right": 320,
+     "bottom": 772
+    },
+    "center": [
+     294,
+     746
+    ],
+    "gridRowStart": "2",
+    "gridColumnStart": "2",
+    "gridRowEnd": "3",
+    "gridColumnEnd": "3",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": "",
+     "key": null,
+     "text": "▲"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   },
+   {
+    "label": "◀",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 210,
+     "y": 662,
+     "w": 52,
+     "h": 52,
+     "right": 262,
+     "bottom": 714
+    },
+    "center": [
+     236,
+     688
+    ],
+    "gridRowStart": "1",
+    "gridColumnStart": "1",
+    "gridRowEnd": "2",
+    "gridColumnEnd": "2",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": "",
+     "key": null,
+     "text": "◀"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   },
+   {
+    "label": "▶",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 326,
+     "y": 662,
+     "w": 52,
+     "h": 52,
+     "right": 378,
+     "bottom": 714
+    },
+    "center": [
+     352,
+     688
+    ],
+    "gridRowStart": "1",
+    "gridColumnStart": "3",
+    "gridRowEnd": "2",
+    "gridColumnEnd": "4",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".jump",
+     "key": null,
+     "text": "قفز"
+    },
+    "hitIsSelf": false,
+    "inCanvas": true
+   },
+   {
+    "label": "▼",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 268,
+     "y": 778,
+     "w": 52,
+     "h": 52,
+     "right": 320,
+     "bottom": 830
+    },
+    "center": [
+     294,
+     804
+    ],
+    "gridRowStart": "3",
+    "gridColumnStart": "2",
+    "gridRowEnd": "4",
+    "gridColumnEnd": "3",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "السور"
+    },
+    "hitIsSelf": false,
+    "inCanvas": true
+   },
+   {
+    "label": "جري",
+    "key": null,
+    "cls": "run",
+    "rect": {
+     "x": 210,
+     "y": 778,
+     "w": 52,
+     "h": 52,
+     "right": 262,
+     "bottom": 830
+    },
+    "center": [
+     236,
+     804
+    ],
+    "gridRowStart": "3",
+    "gridColumnStart": "1",
+    "gridRowEnd": "4",
+    "gridColumnEnd": "2",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "التحرير"
+    },
+    "hitIsSelf": false,
+    "inCanvas": true
+   },
+   {
+    "label": "قفز",
+    "key": null,
+    "cls": "jump",
+    "rect": {
+     "x": 326,
+     "y": 662,
+     "w": 52,
+     "h": 52,
+     "right": 378,
+     "bottom": 714
+    },
+    "center": [
+     352,
+     688
+    ],
+    "gridRowStart": "1",
+    "gridColumnStart": "3",
+    "gridRowEnd": "2",
+    "gridColumnEnd": "4",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".jump",
+     "key": null,
+     "text": "قفز"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   }
+  ],
+  "presetHits": [
+   {
+    "label": "باب اليمن",
+    "center": [
+     339,
+     805
+    ],
+    "rect": {
+     "x": 306.4,
+     "y": 785,
+     "w": 64.6,
+     "h": 40,
+     "right": 371,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "باب اليمن"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السور",
+    "center": [
+     282,
+     805
+    ],
+    "rect": {
+     "x": 259.6,
+     "y": 785,
+     "w": 44.8,
+     "h": 40,
+     "right": 304.4,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "السور"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "التحرير",
+    "center": [
+     233,
+     805
+    ],
+    "rect": {
+     "x": 208.8,
+     "y": 785,
+     "w": 48.8,
+     "h": 40,
+     "right": 257.6,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "التحرير"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الجامعة",
+    "center": [
+     181,
+     805
+    ],
+    "rect": {
+     "x": 154.3,
+     "y": 785,
+     "w": 52.6,
+     "h": 40,
+     "right": 206.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الجامعة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "المطار",
+    "center": [
+     129,
+     805
+    ],
+    "rect": {
+     "x": 105.8,
+     "y": 785,
+     "w": 46.5,
+     "h": 40,
+     "right": 152.3,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "المطار"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الثورة",
+    "center": [
+     82,
+     805
+    ],
+    "rect": {
+     "x": 61,
+     "y": 785,
+     "w": 42.8,
+     "h": 40,
+     "right": 103.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الثورة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السبعين",
+    "center": [
+     30,
+     805
+    ],
+    "rect": {
+     "x": 0.8,
+     "y": 785,
+     "w": 58.1,
+     "h": 40,
+     "right": 59,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "الصالح",
+    "center": [
+     -26,
+     805
+    ],
+    "rect": {
+     "x": -50.4,
+     "y": 785,
+     "w": 49.2,
+     "h": 40,
+     "right": -1.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "حدة",
+    "center": [
+     -70,
+     805
+    ],
+    "rect": {
+     "x": -87.8,
+     "y": 785,
+     "w": 35.4,
+     "h": 40,
+     "right": -52.4,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "دار الحجر",
+    "center": [
+     -119,
+     805
+    ],
+    "rect": {
+     "x": -148.5,
+     "y": 785,
+     "w": 58.7,
+     "h": 40,
+     "right": -89.8,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "جوي",
+    "center": [
+     -170,
+     805
+    ],
+    "rect": {
+     "x": -189.2,
+     "y": 785,
+     "w": 38.7,
+     "h": 40,
+     "right": -150.5,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "المسقط",
+    "center": [
+     -219,
+     805
+    ],
+    "rect": {
+     "x": -247.8,
+     "y": 785,
+     "w": 56.6,
+     "h": 40,
+     "right": -191.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   }
+  ]
+ },
+ "layout_after_preset": {
+  "viewport": [
+   390,
+   844
+  ],
+  "dpr": 2,
+  "scroll": [
+   0,
+   0
+  ],
+  "docScroll": [
+   390,
+   844
+  ],
+  "canvas": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "canvasBuffer": [
+   780,
+   1688
+  ],
+  "wrap": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "layer": null,
+  "layerEqualsCanvas": false,
+  "padParent": [
+   "DIV#sanaa005-pad",
+   "BODY"
+  ],
+  "padInFrame": false,
+  "pad": {
+   "x": 210,
+   "y": 662,
+   "w": 168,
+   "h": 168,
+   "right": 378,
+   "bottom": 830
+  },
+  "hud": {
+   "x": 10,
+   "y": 766,
+   "w": 202.8,
+   "h": 68,
+   "right": 212.8,
+   "bottom": 834
+  },
+  "perf": null,
+  "dock": {
+   "x": 70,
+   "y": 780,
+   "w": 306,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "bottom": {
+   "x": 14,
+   "y": 780,
+   "w": 362,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "header": {
+   "x": 14,
+   "y": 14,
+   "w": 362,
+   "h": 74.3,
+   "right": 376,
+   "bottom": 88.3
+  },
+  "compass": {
+   "x": 14,
+   "y": 780,
+   "w": 50,
+   "h": 50,
+   "right": 64,
+   "bottom": 830
+  },
+  "btns": [
+   {
+    "label": "▲",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 268,
+     "y": 720,
+     "w": 52,
+     "h": 52,
+     "right": 320,
+     "bottom": 772
+    },
+    "center": [
+     294,
+     746
+    ],
+    "gridRowStart": "2",
+    "gridColumnStart": "2",
+    "gridRowEnd": "3",
+    "gridColumnEnd": "3",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": "",
+     "key": null,
+     "text": "▲"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   },
+   {
+    "label": "◀",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 210,
+     "y": 662,
+     "w": 52,
+     "h": 52,
+     "right": 262,
+     "bottom": 714
+    },
+    "center": [
+     236,
+     688
+    ],
+    "gridRowStart": "1",
+    "gridColumnStart": "1",
+    "gridRowEnd": "2",
+    "gridColumnEnd": "2",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": "",
+     "key": null,
+     "text": "◀"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   },
+   {
+    "label": "▶",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 326,
+     "y": 662,
+     "w": 52,
+     "h": 52,
+     "right": 378,
+     "bottom": 714
+    },
+    "center": [
+     352,
+     688
+    ],
+    "gridRowStart": "1",
+    "gridColumnStart": "3",
+    "gridRowEnd": "2",
+    "gridColumnEnd": "4",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".jump",
+     "key": null,
+     "text": "قفز"
+    },
+    "hitIsSelf": false,
+    "inCanvas": true
+   },
+   {
+    "label": "▼",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 268,
+     "y": 778,
+     "w": 52,
+     "h": 52,
+     "right": 320,
+     "bottom": 830
+    },
+    "center": [
+     294,
+     804
+    ],
+    "gridRowStart": "3",
+    "gridColumnStart": "2",
+    "gridRowEnd": "4",
+    "gridColumnEnd": "3",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "السور"
+    },
+    "hitIsSelf": false,
+    "inCanvas": true
+   },
+   {
+    "label": "جري",
+    "key": null,
+    "cls": "run",
+    "rect": {
+     "x": 210,
+     "y": 778,
+     "w": 52,
+     "h": 52,
+     "right": 262,
+     "bottom": 830
+    },
+    "center": [
+     236,
+     804
+    ],
+    "gridRowStart": "3",
+    "gridColumnStart": "1",
+    "gridRowEnd": "4",
+    "gridColumnEnd": "2",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "التحرير"
+    },
+    "hitIsSelf": false,
+    "inCanvas": true
+   },
+   {
+    "label": "قفز",
+    "key": null,
+    "cls": "jump",
+    "rect": {
+     "x": 326,
+     "y": 662,
+     "w": 52,
+     "h": 52,
+     "right": 378,
+     "bottom": 714
+    },
+    "center": [
+     352,
+     688
+    ],
+    "gridRowStart": "1",
+    "gridColumnStart": "3",
+    "gridRowEnd": "2",
+    "gridColumnEnd": "4",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".jump",
+     "key": null,
+     "text": "قفز"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   }
+  ],
+  "presetHits": [
+   {
+    "label": "باب اليمن",
+    "center": [
+     339,
+     805
+    ],
+    "rect": {
+     "x": 306.4,
+     "y": 785,
+     "w": 64.6,
+     "h": 40,
+     "right": 371,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "باب اليمن"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السور",
+    "center": [
+     282,
+     805
+    ],
+    "rect": {
+     "x": 259.6,
+     "y": 785,
+     "w": 44.8,
+     "h": 40,
+     "right": 304.4,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "السور"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "التحرير",
+    "center": [
+     233,
+     805
+    ],
+    "rect": {
+     "x": 208.8,
+     "y": 785,
+     "w": 48.8,
+     "h": 40,
+     "right": 257.6,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "التحرير"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الجامعة",
+    "center": [
+     181,
+     805
+    ],
+    "rect": {
+     "x": 154.3,
+     "y": 785,
+     "w": 52.6,
+     "h": 40,
+     "right": 206.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الجامعة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "المطار",
+    "center": [
+     129,
+     805
+    ],
+    "rect": {
+     "x": 105.8,
+     "y": 785,
+     "w": 46.5,
+     "h": 40,
+     "right": 152.3,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "المطار"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الثورة",
+    "center": [
+     82,
+     805
+    ],
+    "rect": {
+     "x": 61,
+     "y": 785,
+     "w": 42.8,
+     "h": 40,
+     "right": 103.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الثورة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السبعين",
+    "center": [
+     30,
+     805
+    ],
+    "rect": {
+     "x": 0.8,
+     "y": 785,
+     "w": 58.1,
+     "h": 40,
+     "right": 59,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "الصالح",
+    "center": [
+     -26,
+     805
+    ],
+    "rect": {
+     "x": -50.4,
+     "y": 785,
+     "w": 49.2,
+     "h": 40,
+     "right": -1.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "حدة",
+    "center": [
+     -70,
+     805
+    ],
+    "rect": {
+     "x": -87.8,
+     "y": 785,
+     "w": 35.4,
+     "h": 40,
+     "right": -52.4,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "دار الحجر",
+    "center": [
+     -119,
+     805
+    ],
+    "rect": {
+     "x": -148.5,
+     "y": 785,
+     "w": 58.7,
+     "h": 40,
+     "right": -89.8,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "جوي",
+    "center": [
+     -170,
+     805
+    ],
+    "rect": {
+     "x": -189.2,
+     "y": 785,
+     "w": 38.7,
+     "h": 40,
+     "right": -150.5,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "المسقط",
+    "center": [
+     -219,
+     805
+    ],
+    "rect": {
+     "x": -247.8,
+     "y": 785,
+     "w": 56.6,
+     "h": 40,
+     "right": -191.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   }
+  ]
+ },
+ "layout_host_sim": {
+  "viewport": [
+   390,
+   844
+  ],
+  "dpr": 2,
+  "scroll": [
+   0,
+   0
+  ],
+  "docScroll": [
+   390,
+   844
+  ],
+  "canvas": {
+   "x": 48,
+   "y": 0,
+   "w": 342,
+   "h": 560,
+   "right": 390,
+   "bottom": 560
+  },
+  "canvasBuffer": [
+   780,
+   1688
+  ],
+  "wrap": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1995,
+   "right": 390,
+   "bottom": 1995
+  },
+  "layer": null,
+  "layerEqualsCanvas": false,
+  "padParent": [
+   "DIV#sanaa005-pad",
+   "BODY"
+  ],
+  "padInFrame": false,
+  "pad": {
+   "x": 210,
+   "y": 662,
+   "w": 168,
+   "h": 168,
+   "right": 378,
+   "bottom": 830
+  },
+  "hud": {
+   "x": 10,
+   "y": 766,
+   "w": 202.8,
+   "h": 68,
+   "right": 212.8,
+   "bottom": 834
+  },
+  "perf": null,
+  "dock": {
+   "x": 70,
+   "y": 780,
+   "w": 306,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "bottom": {
+   "x": 14,
+   "y": 780,
+   "w": 362,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "header": {
+   "x": 14,
+   "y": 14,
+   "w": 362,
+   "h": 74.3,
+   "right": 376,
+   "bottom": 88.3
+  },
+  "compass": {
+   "x": 14,
+   "y": 780,
+   "w": 50,
+   "h": 50,
+   "right": 64,
+   "bottom": 830
+  },
+  "btns": [
+   {
+    "label": "▲",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 268,
+     "y": 720,
+     "w": 52,
+     "h": 52,
+     "right": 320,
+     "bottom": 772
+    },
+    "center": [
+     294,
+     746
+    ],
+    "gridRowStart": "2",
+    "gridColumnStart": "2",
+    "gridRowEnd": "3",
+    "gridColumnEnd": "3",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": "",
+     "key": null,
+     "text": "▲"
+    },
+    "hitIsSelf": true,
+    "inCanvas": false
+   },
+   {
+    "label": "◀",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 210,
+     "y": 662,
+     "w": 52,
+     "h": 52,
+     "right": 262,
+     "bottom": 714
+    },
+    "center": [
+     236,
+     688
+    ],
+    "gridRowStart": "1",
+    "gridColumnStart": "1",
+    "gridRowEnd": "2",
+    "gridColumnEnd": "2",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": "",
+     "key": null,
+     "text": "◀"
+    },
+    "hitIsSelf": true,
+    "inCanvas": false
+   },
+   {
+    "label": "▶",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 326,
+     "y": 662,
+     "w": 52,
+     "h": 52,
+     "right": 378,
+     "bottom": 714
+    },
+    "center": [
+     352,
+     688
+    ],
+    "gridRowStart": "1",
+    "gridColumnStart": "3",
+    "gridRowEnd": "2",
+    "gridColumnEnd": "4",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".jump",
+     "key": null,
+     "text": "قفز"
+    },
+    "hitIsSelf": false,
+    "inCanvas": false
+   },
+   {
+    "label": "▼",
+    "key": null,
+    "cls": "",
+    "rect": {
+     "x": 268,
+     "y": 778,
+     "w": 52,
+     "h": 52,
+     "right": 320,
+     "bottom": 830
+    },
+    "center": [
+     294,
+     804
+    ],
+    "gridRowStart": "3",
+    "gridColumnStart": "2",
+    "gridRowEnd": "4",
+    "gridColumnEnd": "3",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "السور"
+    },
+    "hitIsSelf": false,
+    "inCanvas": false
+   },
+   {
+    "label": "جري",
+    "key": null,
+    "cls": "run",
+    "rect": {
+     "x": 210,
+     "y": 778,
+     "w": 52,
+     "h": 52,
+     "right": 262,
+     "bottom": 830
+    },
+    "center": [
+     236,
+     804
+    ],
+    "gridRowStart": "3",
+    "gridColumnStart": "1",
+    "gridRowEnd": "4",
+    "gridColumnEnd": "2",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "التحرير"
+    },
+    "hitIsSelf": false,
+    "inCanvas": false
+   },
+   {
+    "label": "قفز",
+    "key": null,
+    "cls": "jump",
+    "rect": {
+     "x": 326,
+     "y": 662,
+     "w": 52,
+     "h": 52,
+     "right": 378,
+     "bottom": 714
+    },
+    "center": [
+     352,
+     688
+    ],
+    "gridRowStart": "1",
+    "gridColumnStart": "3",
+    "gridRowEnd": "2",
+    "gridColumnEnd": "4",
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".jump",
+     "key": null,
+     "text": "قفز"
+    },
+    "hitIsSelf": true,
+    "inCanvas": false
+   }
+  ],
+  "presetHits": [
+   {
+    "label": "باب اليمن",
+    "center": [
+     339,
+     805
+    ],
+    "rect": {
+     "x": 306.4,
+     "y": 785,
+     "w": 64.6,
+     "h": 40,
+     "right": 371,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "باب اليمن"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السور",
+    "center": [
+     282,
+     805
+    ],
+    "rect": {
+     "x": 259.6,
+     "y": 785,
+     "w": 44.8,
+     "h": 40,
+     "right": 304.4,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "السور"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "التحرير",
+    "center": [
+     233,
+     805
+    ],
+    "rect": {
+     "x": 208.8,
+     "y": 785,
+     "w": 48.8,
+     "h": 40,
+     "right": 257.6,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "التحرير"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الجامعة",
+    "center": [
+     181,
+     805
+    ],
+    "rect": {
+     "x": 154.3,
+     "y": 785,
+     "w": 52.6,
+     "h": 40,
+     "right": 206.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الجامعة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "المطار",
+    "center": [
+     129,
+     805
+    ],
+    "rect": {
+     "x": 105.8,
+     "y": 785,
+     "w": 46.5,
+     "h": 40,
+     "right": 152.3,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "المطار"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الثورة",
+    "center": [
+     82,
+     805
+    ],
+    "rect": {
+     "x": 61,
+     "y": 785,
+     "w": 42.8,
+     "h": 40,
+     "right": 103.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الثورة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السبعين",
+    "center": [
+     30,
+     805
+    ],
+    "rect": {
+     "x": 0.8,
+     "y": 785,
+     "w": 58.1,
+     "h": 40,
+     "right": 59,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "الصالح",
+    "center": [
+     -26,
+     805
+    ],
+    "rect": {
+     "x": -50.4,
+     "y": 785,
+     "w": 49.2,
+     "h": 40,
+     "right": -1.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "حدة",
+    "center": [
+     -70,
+     805
+    ],
+    "rect": {
+     "x": -87.8,
+     "y": 785,
+     "w": 35.4,
+     "h": 40,
+     "right": -52.4,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "دار الحجر",
+    "center": [
+     -119,
+     805
+    ],
+    "rect": {
+     "x": -148.5,
+     "y": 785,
+     "w": 58.7,
+     "h": 40,
+     "right": -89.8,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "جوي",
+    "center": [
+     -170,
+     805
+    ],
+    "rect": {
+     "x": -189.2,
+     "y": 785,
+     "w": 38.7,
+     "h": 40,
+     "right": -150.5,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "المسقط",
+    "center": [
+     -219,
+     805
+    ],
+    "rect": {
+     "x": -247.8,
+     "y": 785,
+     "w": 56.6,
+     "h": 40,
+     "right": -191.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   }
+  ]
+ },
+ "layout_restored": {
+  "layer": null,
+  "canvas": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "layerEqualsCanvas": false,
+  "pad": {
+   "x": 210,
+   "y": 662,
+   "w": 168,
+   "h": 168,
+   "right": 378,
+   "bottom": 830
+  }
+ },
+ "perf": {
+  "typeofPerf": "object",
+  "isObject": true,
+  "keys": [
+   "version",
+   "frames",
+   "fps",
+   "drawCalls",
+   "triangles",
+   "bridgeMsLast",
+   "renderMsLast",
+   "firstFrameMs",
+   "get"
+  ],
+  "hasGet": true,
+  "live": {
+   "frames": 54,
+   "fps": 0,
+   "drawCalls": 12,
+   "triangles": 312329,
+   "bridgeMsLast": 0,
+   "renderMsLast": 0.5,
+   "firstFrameMs": 13427
+  },
+  "messageReply": null,
+  "snapshot": {
+   "version": 1,
+   "perfMode": false,
+   "frames": 55,
+   "fps": 0,
+   "drawCalls": 12,
+   "triangles": 312329,
+   "firstFrameMs": 13427,
+   "canvas": [
+    780,
+    1688
+   ],
+   "assets": {
+    "glbFiles": 11,
+    "glbBytes": 23040516,
+    "npcLevelsLoaded": 10,
+    "npcLevelsTotal": 30
+   }
+  }
+ },
+ "summary": {
+  "label": "before",
+  "checks": 35,
+  "passed": 15,
+  "failed": 20,
+  "failures": [
+   "[before-dock] six touch buttons present with distinct keys",
+   "[before-dock] control layer is anchored inside the game frame (#viewport-wrap)",
+   "[before-dock] layer box equals canvas box",
+   "[before-dock] six distinct grid cells (no shared cell)",
+   "[before-dock] buttons do not overlap each other",
+   "[before-dock] pad does not overlap the landmark dock / bottom HUD / compass / header",
+   "[before-dock] HUD instruction line sits inside the canvas and clear of pad/dock/header",
+   "[before-dock] elementFromPoint at each button centre returns that button (6/6)",
+   "[after-dock] six touch buttons present with distinct keys",
+   "[after-dock] control layer is anchored inside the game frame (#viewport-wrap)",
+   "[after-dock] layer box equals canvas box",
+   "[after-dock] six distinct grid cells (no shared cell)",
+   "[after-dock] buttons do not overlap each other",
+   "[after-dock] pad does not overlap the landmark dock / bottom HUD / compass / header",
+   "[after-dock] HUD instruction line sits inside the canvas and clear of pad/dock/header",
+   "[after-dock] elementFromPoint at each button centre returns that button (6/6)",
+   "host geometry (frame 1995 px, canvas 342x560): pad stays inside the canvas",
+   "host geometry: elementFromPoint at all six centres still returns the button (6/6)",
+   "host geometry removed: layer returns to the full canvas box",
+   "sanaa005:perf:request postMessage is answered with a snapshot"
+  ],
+  "seconds": 164.1,
+  "quick": true
+ },
+ "check_log": [
+  {
+   "name": "page ready on 390x844 touch viewport",
+   "pass": true,
+   "details": {
+    "ready": true,
+    "error": null
+   }
+  },
+  {
+   "name": "[before-dock] six touch buttons present with distinct keys",
+   "pass": false,
+   "details": {
+    "labels": [
+     "▲",
+     "◀",
+     "▶",
+     "▼",
+     "جري",
+     "قفز"
+    ],
+    "keys": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "[before-dock] control layer is anchored inside the game frame (#viewport-wrap)",
+   "pass": false,
+   "details": {
+    "padParent": [
+     "DIV#sanaa005-pad",
+     "BODY"
+    ],
+    "padInFrame": false
+   }
+  },
+  {
+   "name": "[before-dock] layer box equals canvas box",
+   "pass": false,
+   "details": {
+    "layer": null,
+    "canvas": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "right": 390,
+     "bottom": 844
+    }
+   }
+  },
+  {
+   "name": "[before-dock] canvas fills the 390x844 viewport",
+   "pass": true,
+   "details": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 844,
+    "right": 390,
+    "bottom": 844
+   }
+  },
+  {
+   "name": "[before-dock] no page scroll",
+   "pass": true,
+   "details": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "[before-dock] all six buttons lie inside the canvas / viewport",
+   "pass": true,
+   "details": {
+    "outside": []
+   }
+  },
+  {
+   "name": "[before-dock] every button is at least 44x44 px",
+   "pass": true,
+   "details": {
+    "small": []
+   }
+  },
+  {
+   "name": "[before-dock] six distinct grid cells (no shared cell)",
+   "pass": false,
+   "details": {
+    "cells": [
+     [
+      "2",
+      "2",
+      "3",
+      "3"
+     ],
+     [
+      "1",
+      "1",
+      "2",
+      "2"
+     ],
+     [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     [
+      "3",
+      "2",
+      "4",
+      "3"
+     ],
+     [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     [
+      "1",
+      "3",
+      "2",
+      "4"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "[before-dock] buttons do not overlap each other",
+   "pass": false,
+   "details": {
+    "overlaps": [
+     [
+      "▶",
+      "قفز"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "[before-dock] pad does not overlap the landmark dock / bottom HUD / compass / header",
+   "pass": false,
+   "details": {
+    "pad": {
+     "x": 210,
+     "y": 662,
+     "w": 168,
+     "h": 168,
+     "right": 378,
+     "bottom": 830
+    },
+    "dock": {
+     "x": 70,
+     "y": 780,
+     "w": 306,
+     "h": 50,
+     "right": 376,
+     "bottom": 830
+    },
+    "bottom": {
+     "x": 14,
+     "y": 780,
+     "w": 362,
+     "h": 50,
+     "right": 376,
+     "bottom": 830
+    },
+    "header": {
+     "x": 14,
+     "y": 14,
+     "w": 362,
+     "h": 74.3,
+     "right": 376,
+     "bottom": 88.3
+    },
+    "compass": {
+     "x": 14,
+     "y": 780,
+     "w": 50,
+     "h": 50,
+     "right": 64,
+     "bottom": 830
+    }
+   }
+  },
+  {
+   "name": "[before-dock] HUD instruction line sits inside the canvas and clear of pad/dock/header",
+   "pass": false,
+   "details": {
+    "hud": {
+     "x": 10,
+     "y": 766,
+     "w": 202.8,
+     "h": 68,
+     "right": 212.8,
+     "bottom": 834
+    },
+    "pad": {
+     "x": 210,
+     "y": 662,
+     "w": 168,
+     "h": 168,
+     "right": 378,
+     "bottom": 830
+    },
+    "dock": {
+     "x": 70,
+     "y": 780,
+     "w": 306,
+     "h": 50,
+     "right": 376,
+     "bottom": 830
+    }
+   }
+  },
+  {
+   "name": "[before-dock] elementFromPoint at each button centre returns that button (6/6)",
+   "pass": false,
+   "details": {
+    "misses": [
+     [
+      "▶",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": ".jump",
+       "key": null,
+       "text": "قفز"
+      }
+     ],
+     [
+      "▼",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": ".preset-btn",
+       "key": null,
+       "text": "السور"
+      }
+     ],
+     [
+      "جري",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": ".preset-btn",
+       "key": null,
+       "text": "التحرير"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "[before-dock] visible landmark dock buttons stay reachable (elementFromPoint)",
+   "pass": true,
+   "details": {
+    "visible": [
+     "باب اليمن",
+     "السور",
+     "التحرير",
+     "الجامعة",
+     "المطار",
+     "الثورة"
+    ],
+    "misses": []
+   }
+  },
+  {
+   "name": "[after-dock] six touch buttons present with distinct keys",
+   "pass": false,
+   "details": {
+    "labels": [
+     "▲",
+     "◀",
+     "▶",
+     "▼",
+     "جري",
+     "قفز"
+    ],
+    "keys": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "[after-dock] control layer is anchored inside the game frame (#viewport-wrap)",
+   "pass": false,
+   "details": {
+    "padParent": [
+     "DIV#sanaa005-pad",
+     "BODY"
+    ],
+    "padInFrame": false
+   }
+  },
+  {
+   "name": "[after-dock] layer box equals canvas box",
+   "pass": false,
+   "details": {
+    "layer": null,
+    "canvas": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "right": 390,
+     "bottom": 844
+    }
+   }
+  },
+  {
+   "name": "[after-dock] canvas fills the 390x844 viewport",
+   "pass": true,
+   "details": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 844,
+    "right": 390,
+    "bottom": 844
+   }
+  },
+  {
+   "name": "[after-dock] no page scroll",
+   "pass": true,
+   "details": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "[after-dock] all six buttons lie inside the canvas / viewport",
+   "pass": true,
+   "details": {
+    "outside": []
+   }
+  },
+  {
+   "name": "[after-dock] every button is at least 44x44 px",
+   "pass": true,
+   "details": {
+    "small": []
+   }
+  },
+  {
+   "name": "[after-dock] six distinct grid cells (no shared cell)",
+   "pass": false,
+   "details": {
+    "cells": [
+     [
+      "2",
+      "2",
+      "3",
+      "3"
+     ],
+     [
+      "1",
+      "1",
+      "2",
+      "2"
+     ],
+     [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     [
+      "3",
+      "2",
+      "4",
+      "3"
+     ],
+     [
+      "3",
+      "1",
+      "4",
+      "2"
+     ],
+     [
+      "1",
+      "3",
+      "2",
+      "4"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "[after-dock] buttons do not overlap each other",
+   "pass": false,
+   "details": {
+    "overlaps": [
+     [
+      "▶",
+      "قفز"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "[after-dock] pad does not overlap the landmark dock / bottom HUD / compass / header",
+   "pass": false,
+   "details": {
+    "pad": {
+     "x": 210,
+     "y": 662,
+     "w": 168,
+     "h": 168,
+     "right": 378,
+     "bottom": 830
+    },
+    "dock": {
+     "x": 70,
+     "y": 780,
+     "w": 306,
+     "h": 50,
+     "right": 376,
+     "bottom": 830
+    },
+    "bottom": {
+     "x": 14,
+     "y": 780,
+     "w": 362,
+     "h": 50,
+     "right": 376,
+     "bottom": 830
+    },
+    "header": {
+     "x": 14,
+     "y": 14,
+     "w": 362,
+     "h": 74.3,
+     "right": 376,
+     "bottom": 88.3
+    },
+    "compass": {
+     "x": 14,
+     "y": 780,
+     "w": 50,
+     "h": 50,
+     "right": 64,
+     "bottom": 830
+    }
+   }
+  },
+  {
+   "name": "[after-dock] HUD instruction line sits inside the canvas and clear of pad/dock/header",
+   "pass": false,
+   "details": {
+    "hud": {
+     "x": 10,
+     "y": 766,
+     "w": 202.8,
+     "h": 68,
+     "right": 212.8,
+     "bottom": 834
+    },
+    "pad": {
+     "x": 210,
+     "y": 662,
+     "w": 168,
+     "h": 168,
+     "right": 378,
+     "bottom": 830
+    },
+    "dock": {
+     "x": 70,
+     "y": 780,
+     "w": 306,
+     "h": 50,
+     "right": 376,
+     "bottom": 830
+    }
+   }
+  },
+  {
+   "name": "[after-dock] elementFromPoint at each button centre returns that button (6/6)",
+   "pass": false,
+   "details": {
+    "misses": [
+     [
+      "▶",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": ".jump",
+       "key": null,
+       "text": "قفز"
+      }
+     ],
+     [
+      "▼",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": ".preset-btn",
+       "key": null,
+       "text": "السور"
+      }
+     ],
+     [
+      "جري",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": ".preset-btn",
+       "key": null,
+       "text": "التحرير"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "[after-dock] visible landmark dock buttons stay reachable (elementFromPoint)",
+   "pass": true,
+   "details": {
+    "visible": [
+     "باب اليمن",
+     "السور",
+     "التحرير",
+     "الجامعة",
+     "المطار",
+     "الثورة"
+    ],
+    "misses": []
+   }
+  },
+  {
+   "name": "landmark dock click registered (preset button pressed)",
+   "pass": true,
+   "details": {
+    "pressed": "السور"
+   }
+  },
+  {
+   "name": "host geometry (frame 1995 px, canvas 342x560): pad stays inside the canvas",
+   "pass": false,
+   "details": {
+    "canvas": {
+     "x": 48,
+     "y": 0,
+     "w": 342,
+     "h": 560,
+     "right": 390,
+     "bottom": 560
+    },
+    "layer": null,
+    "pad": {
+     "x": 210,
+     "y": 662,
+     "w": 168,
+     "h": 168,
+     "right": 378,
+     "bottom": 830
+    }
+   }
+  },
+  {
+   "name": "host geometry: elementFromPoint at all six centres still returns the button (6/6)",
+   "pass": false,
+   "details": {
+    "misses": [
+     [
+      "▲",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": "",
+       "key": null,
+       "text": "▲"
+      }
+     ],
+     [
+      "◀",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": "",
+       "key": null,
+       "text": "◀"
+      }
+     ],
+     [
+      "▶",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": ".jump",
+       "key": null,
+       "text": "قفز"
+      }
+     ],
+     [
+      "▼",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": ".preset-btn",
+       "key": null,
+       "text": "السور"
+      }
+     ],
+     [
+      "جري",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": ".preset-btn",
+       "key": null,
+       "text": "التحرير"
+      }
+     ],
+     [
+      "قفز",
+      {
+       "tag": "BUTTON",
+       "id": null,
+       "cls": ".jump",
+       "key": null,
+       "text": "قفز"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "host geometry removed: layer returns to the full canvas box",
+   "pass": false,
+   "details": {
+    "layer": null,
+    "canvas": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "right": 390,
+     "bottom": 844
+    }
+   }
+  },
+  {
+   "name": "window.__perf exists on the game page window (object, non-null)",
+   "pass": true,
+   "details": {
+    "typeof": "object",
+    "keys": [
+     "version",
+     "frames",
+     "fps",
+     "drawCalls",
+     "triangles",
+     "bridgeMsLast",
+     "renderMsLast",
+     "firstFrameMs",
+     "get"
+    ]
+   }
+  },
+  {
+   "name": "window.__perf.get() returns a live snapshot (frames > 0, canvas set)",
+   "pass": true,
+   "details": {
+    "frames": 55,
+    "canvas": [
+     780,
+     1688
+    ]
+   }
+  },
+  {
+   "name": "sanaa005:perf:request postMessage is answered with a snapshot",
+   "pass": false,
+   "details": {
+    "reply": null
+   }
+  },
+  {
+   "name": "no page errors / console errors / failed requests on the game page",
+   "pass": true,
+   "details": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "http4xx": []
+   }
+  }
+ ]
+}

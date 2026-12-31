@@ -1,0 +1,2748 @@
+{
+  "static": {
+    "changedFiles": 17,
+    "outsideScope": [],
+    "playerSha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1",
+    "npcGlbCount": 30,
+    "cityHtmlBytes": 453675,
+    "oldBridgeSha256": "ff0a88661f23e3078e738b4a4d550f8a29208b7f0c38dfa060d6ab658cdc58ac"
+  },
+  "page": {
+    "url": "SANAA-005/city/index.html",
+    "readySeconds": 16.4,
+    "ready": {
+      "ready": true,
+      "error": null
+    },
+    "info": {
+      "page": "SANAA-005/city/index.html",
+      "threeRevision": "160",
+      "webgl2": true,
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 16.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "canvas": [
+        1280,
+        720
+      ],
+      "bridgeVersion": "1.0.0",
+      "glbPath": "assets/sanaa-003-player-rigged-v8.glb",
+      "loadMs": 4203,
+      "world": {
+        "obstacles": 2505,
+        "surfaces": 82,
+        "spawns": 263,
+        "boxesRecorded": 2505,
+        "bridgeCounts": {
+          "obstacles": 2505,
+          "surfaces": 82,
+          "spawns": 263,
+          "cellsX": 225,
+          "cellsZ": 289,
+          "cellSize": 8,
+          "obstacleNodes": 17943,
+          "surfaceNodes": 2337,
+          "largeObstacles": 0,
+          "largeSurfaces": 2,
+          "buildMs": 5.899999998509884
+        },
+        "buildMs": 5.899999998509884,
+        "initMs": 8433,
+        "spawn": {
+          "x": 0,
+          "y": 0.06,
+          "z": 44,
+          "yaw": 0
+        },
+        "materialsProtection": {
+          "materials": 2,
+          "clamped": 2
+        }
+      },
+      "player": {
+        "meshes": 2,
+        "skinnedMeshes": 2,
+        "materials": 2,
+        "triangles": 15604,
+        "vertices": 9549,
+        "clips": [
+          {
+            "name": "Idle",
+            "duration": 2,
+            "tracks": 20
+          },
+          {
+            "name": "Walk",
+            "duration": 1,
+            "tracks": 20
+          },
+          {
+            "name": "Run",
+            "duration": 0.699999988079071,
+            "tracks": 20
+          },
+          {
+            "name": "Sprint",
+            "duration": 0.6499999761581421,
+            "tracks": 20
+          },
+          {
+            "name": "Jump",
+            "duration": 0.800000011920929,
+            "tracks": 20
+          },
+          {
+            "name": "Fall",
+            "duration": 0.8999999761581421,
+            "tracks": 20
+          },
+          {
+            "name": "Land",
+            "duration": 0.6000000238418579,
+            "tracks": 20
+          },
+          {
+            "name": "Crouch",
+            "duration": 0.550000011920929,
+            "tracks": 20
+          },
+          {
+            "name": "Climb",
+            "duration": 1.100000023841858,
+            "tracks": 20
+          },
+          {
+            "name": "Turn",
+            "duration": 0.699999988079071,
+            "tracks": 20
+          },
+          {
+            "name": "Jump Start",
+            "duration": 0.4000000059604645,
+            "tracks": 20
+          },
+          {
+            "name": "Jump Loop",
+            "duration": 0.550000011920929,
+            "tracks": 20
+          },
+          {
+            "name": "Jump Land",
+            "duration": 0.4000000059604645,
+            "tracks": 20
+          },
+          {
+            "name": "Hard Landing",
+            "duration": 0.8999999761581421,
+            "tracks": 20
+          },
+          {
+            "name": "Running Jump",
+            "duration": 0.550000011920929,
+            "tracks": 20
+          },
+          {
+            "name": "Long Jump",
+            "duration": 1.149999976158142,
+            "tracks": 20
+          },
+          {
+            "name": "Vault Low",
+            "duration": 0.800000011920929,
+            "tracks": 20
+          },
+          {
+            "name": "Vault High",
+            "duration": 0.949999988079071,
+            "tracks": 20
+          },
+          {
+            "name": "Climb Up",
+            "duration": 1.149999976158142,
+            "tracks": 20
+          },
+          {
+            "name": "Climb Down",
+            "duration": 1,
+            "tracks": 20
+          },
+          {
+            "name": "Mantle",
+            "duration": 1.25,
+            "tracks": 20
+          },
+          {
+            "name": "Drop Down",
+            "duration": 0.6000000238418579,
+            "tracks": 20
+          },
+          {
+            "name": "Roll Landing",
+            "duration": 0.949999988079071,
+            "tracks": 20
+          },
+          {
+            "name": "Get Up",
+            "duration": 1.0499999523162842,
+            "tracks": 20
+          },
+          {
+            "name": "Ladder Climbing",
+            "duration": 1,
+            "tracks": 20
+          },
+          {
+            "name": "Obstacle Traversal",
+            "duration": 1.149999976158142,
+            "tracks": 20
+          }
+        ],
+        "clipDurations": {
+          "idle": 2,
+          "walk": 1,
+          "run": 0.699999988079071,
+          "jump": 0.800000011920929
+        },
+        "strippedTracks": [],
+        "missingClips": [],
+        "activeClip": "idle",
+        "weights": {
+          "idle": 1,
+          "walk": 0,
+          "run": 0,
+          "jump": 0
+        },
+        "invalidAnimation": null,
+        "wrapperPosition": [
+          0,
+          0.06,
+          44
+        ],
+        "wrapperYaw": -0.0
+      },
+      "npcs": {
+        "count": 8,
+        "visible": true,
+        "lodsPerNpc": 1,
+        "lodDistances": {
+          "near": 8,
+          "far": 25
+        },
+        "lodOverride": null,
+        "lazyLoad": false,
+        "failedLevels": 0,
+        "retryPolicy": {
+          "maxAttempts": 3,
+          "baseMs": 1000,
+          "maxMs": 4000
+        },
+        "loadedLevels": 8,
+        "pendingLoads": 0,
+        "failures": [],
+        "trianglesAll": 96892,
+        "visibleTriangles": 96892,
+        "verticesAll": 67301,
+        "materials": 8,
+        "metalnessClamped": 0,
+        "files": [
+          "assets/yemeni-roster/01-young-man-brown-blazer.glb",
+          "assets/yemeni-roster/02-young-man-navy-blazer.glb",
+          "assets/yemeni-roster/03-young-man-grey-blazer.glb",
+          "assets/yemeni-roster/04-woman-hijab-abaya.glb",
+          "assets/yemeni-roster/05-vendor-fruit-seller.glb",
+          "assets/yemeni-roster/06-bus-driver.glb",
+          "assets/yemeni-roster/07-soldier.glb",
+          "assets/yemeni-roster/08-traffic-officer.glb"
+        ],
+        "perNpc": [
+          {
+            "name": "شاب — بليزر بني",
+            "distance": 9.66,
+            "lod": 0,
+            "triangles": 14296,
+            "file": "assets/yemeni-roster/01-young-man-brown-blazer.glb",
+            "attempts": 1,
+            "failed": false
+          },
+          {
+            "name": "شاب — بليزر كحلي",
+            "distance": 9.95,
+            "lod": 0,
+            "triangles": 14296,
+            "file": "assets/yemeni-roster/02-young-man-navy-blazer.glb",
+            "attempts": 1,
+            "failed": false
+          },
+          {
+            "name": "شاب — بليزر رمادي",
+            "distance": 11.8,
+            "lod": 0,
+            "triangles": 14268,
+            "file": "assets/yemeni-roster/03-young-man-grey-blazer.glb",
+            "attempts": 1,
+            "failed": false
+          },
+          {
+            "name": "فتاة — حجاب وعباية",
+            "distance": 12.2,
+            "lod": 0,
+            "triangles": 14506,
+            "file": "assets/yemeni-roster/04-woman-hijab-abaya.glb",
+            "attempts": 1,
+            "failed": false
+          },
+          {
+            "name": "بائع الفواكه",
+            "distance": 13.61,
+            "lod": 0,
+            "triangles": 11300,
+            "file": "assets/yemeni-roster/05-vendor-fruit-seller.glb",
+            "attempts": 1,
+            "failed": false
+          },
+          {
+            "name": "سائق الحافلة",
+            "distance": 13.91,
+            "lod": 0,
+            "triangles": 9000,
+            "file": "assets/yemeni-roster/06-bus-driver.glb",
+            "attempts": 1,
+            "failed": false
+          },
+          {
+            "name": "العسكري",
+            "distance": 15.58,
+            "lod": 0,
+            "triangles": 9632,
+            "file": "assets/yemeni-roster/07-soldier.glb",
+            "attempts": 1,
+            "failed": false
+          },
+          {
+            "name": "رجل المرور",
+            "distance": 15.88,
+            "lod": 0,
+            "triangles": 9594,
+            "file": "assets/yemeni-roster/08-traffic-officer.glb",
+            "attempts": 1,
+            "failed": false
+          }
+        ]
+      },
+      "vehicles": {
+        "sourceModelsLoaded": 10,
+        "sourceModelsTotal": 10,
+        "animatedFiles": 10,
+        "embeddedClips": 10,
+        "clipNames": [
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)"
+        ],
+        "clipPlayback": "disabled: city traffic simulator owns world-space motion; source clips contain root translation only, wheels fixed",
+        "activeInstances": 0,
+        "totalInstances": 0,
+        "activeTypes": [],
+        "loadedFiles": [
+          "vehicle_01_animated.glb",
+          "vehicle_02_animated.glb",
+          "vehicle_03_animated.glb",
+          "vehicle_04_animated.glb",
+          "vehicle_05_animated.glb",
+          "vehicle_06_animated.glb",
+          "vehicle_07_animated.glb",
+          "vehicle_08_animated.glb",
+          "vehicle_09_animated.glb",
+          "vehicle_10_animated.glb"
+        ]
+      },
+      "vehicleCastError": null,
+      "npcEntries": [
+        {
+          "name": "شاب — بليزر بني",
+          "x": -1.75,
+          "y": 0.06,
+          "z": 40,
+          "spawnLod": 0
+        },
+        {
+          "name": "شاب — بليزر كحلي",
+          "x": 1.75,
+          "y": 0.06,
+          "z": 39.7,
+          "spawnLod": 0
+        },
+        {
+          "name": "شاب — بليزر رمادي",
+          "x": -1.55,
+          "y": 0.06,
+          "z": 37.8,
+          "spawnLod": 0
+        },
+        {
+          "name": "فتاة — حجاب وعباية",
+          "x": 1.55,
+          "y": 0.06,
+          "z": 37.4,
+          "spawnLod": 0
+        },
+        {
+          "name": "بائع الفواكه",
+          "x": -1.75,
+          "y": 0.06,
+          "z": 36,
+          "spawnLod": 0
+        },
+        {
+          "name": "سائق الحافلة",
+          "x": 1.75,
+          "y": 0.06,
+          "z": 35.7,
+          "spawnLod": 0
+        },
+        {
+          "name": "العسكري",
+          "x": -1.55,
+          "y": 0.06,
+          "z": 34,
+          "spawnLod": 0
+        },
+        {
+          "name": "رجل المرور",
+          "x": 1.55,
+          "y": 0.06,
+          "z": 33.7,
+          "spawnLod": 0
+        }
+      ],
+      "camera": {
+        "yaw": 0,
+        "pitch": 0.19,
+        "dist": 5.6,
+        "target": [
+          0,
+          1.21,
+          44
+        ]
+      }
+    }
+  },
+  "engine": {
+    "buildings": 957,
+    "towers": 17,
+    "innerHouses": 233,
+    "roundabouts": 13,
+    "bridges": 11,
+    "tris": 317200
+  },
+  "vehicles": {
+    "sourceModelsLoaded": 10,
+    "sourceModelsTotal": 10,
+    "animatedFiles": 10,
+    "embeddedClips": 10,
+    "clipNames": [
+      "Drive forward - basic root motion (wheels fixed)",
+      "Drive forward - basic root motion (wheels fixed)",
+      "Drive forward - basic root motion (wheels fixed)",
+      "Drive forward - basic root motion (wheels fixed)",
+      "Drive forward - basic root motion (wheels fixed)",
+      "Drive forward - basic root motion (wheels fixed)",
+      "Drive forward - basic root motion (wheels fixed)",
+      "Drive forward - basic root motion (wheels fixed)",
+      "Drive forward - basic root motion (wheels fixed)",
+      "Drive forward - basic root motion (wheels fixed)"
+    ],
+    "clipPlayback": "disabled: city traffic simulator owns world-space motion; source clips contain root translation only, wheels fixed",
+    "activeInstances": 145,
+    "totalInstances": 145,
+    "activeTypes": [
+      "bus_dabab",
+      "motorcycle_red",
+      "pickup_shas_red",
+      "pickup_shas_white",
+      "sedan_classic",
+      "sedan_modern",
+      "suv_landcruiser_tan",
+      "taxi",
+      "truck_cargo_ornate",
+      "truck_mini_white"
+    ],
+    "loadedFiles": [
+      "vehicle_01_animated.glb",
+      "vehicle_02_animated.glb",
+      "vehicle_03_animated.glb",
+      "vehicle_04_animated.glb",
+      "vehicle_05_animated.glb",
+      "vehicle_06_animated.glb",
+      "vehicle_07_animated.glb",
+      "vehicle_08_animated.glb",
+      "vehicle_09_animated.glb",
+      "vehicle_10_animated.glb"
+    ],
+    "showcase": {
+      "vehicle": {
+        "id": "v36",
+        "type": "pickup_shas_red",
+        "x": 6.203556520550525,
+        "y": 0.06,
+        "z": 64.07574162291831,
+        "yaw": -1.563525843769533,
+        "halfLen": 2.7972,
+        "halfW": 1.07,
+        "vel": 4.638259999986899
+      },
+      "target": {
+        "x": 6.170839635173509,
+        "y": 0.06,
+        "z": 59.57586055722211
+      },
+      "placed": true,
+      "yaw": -3.1343221705644297
+    },
+    "screenBoxes": [
+      {
+        "type": "pickup_shas_red",
+        "modelId": 4,
+        "minX": 140.4445386169454,
+        "maxX": 478.41486919753254,
+        "minY": 190.66555214094325,
+        "maxY": 273.71275032050244
+      },
+      {
+        "type": "pickup_shas_white",
+        "modelId": 9,
+        "minX": 67.06877948726529,
+        "maxX": 104.77468448799186,
+        "minY": 179.3998880745882,
+        "maxY": 189.20132193573895
+      },
+      {
+        "type": "pickup_shas_white",
+        "modelId": 9,
+        "minX": 939.561916696151,
+        "maxX": 974.7236166607827,
+        "minY": 158.24953693728182,
+        "maxY": 167.6609702291214
+      },
+      {
+        "type": "truck_mini_white",
+        "modelId": 10,
+        "minX": 1229.6635454339812,
+        "maxX": 1271.0570062792274,
+        "minY": 181.10834239214006,
+        "maxY": 191.70913558714363
+      },
+      {
+        "type": "pickup_shas_white",
+        "modelId": 9,
+        "minX": 230.04639110214995,
+        "maxX": 265.5097211647284,
+        "minY": 166.57384357293444,
+        "maxY": 176.64489924555534
+      },
+      {
+        "type": "sedan_classic",
+        "modelId": 2,
+        "minX": 498.97446929500967,
+        "maxX": 559.0052330326162,
+        "minY": 191.93643652750234,
+        "maxY": 204.3342006121138
+      },
+      {
+        "type": "motorcycle_red",
+        "modelId": 7,
+        "minX": 1176.312741272028,
+        "maxX": 1182.9575346849342,
+        "minY": 186.5866919907448,
+        "maxY": 188.82366234720254
+      },
+      {
+        "type": "pickup_shas_white",
+        "modelId": 9,
+        "minX": 898.7001596728152,
+        "maxX": 910.9313594974915,
+        "minY": 186.01195798741216,
+        "maxY": 188.8202708453483
+      },
+      {
+        "type": "sedan_classic",
+        "modelId": 2,
+        "minX": 617.8522704993053,
+        "maxX": 626.9569049159088,
+        "minY": 186.894546713094,
+        "maxY": 188.8067149289144
+      },
+      {
+        "type": "taxi",
+        "modelId": 3,
+        "minX": 334.754043080697,
+        "maxX": 344.65296534684677,
+        "minY": 186.82217418805095,
+        "maxY": 188.82761222370561
+      }
+    ],
+    "screenProof": {
+      "box": [
+        132,
+        182,
+        486,
+        281
+      ],
+      "diffPixels": 883
+    }
+  },
+  "bridge": {
+    "obstacles": 2505,
+    "surfaces": 82,
+    "spawns": 263,
+    "boxesRecorded": 2505,
+    "buildMs": 5.899999998509884,
+    "initMs": 8433,
+    "spawn": {
+      "x": 0,
+      "y": 0.06,
+      "z": 44,
+      "yaw": 0
+    },
+    "collisionApi": true
+  },
+  "player": {
+    "meshes": 2,
+    "skinnedMeshes": 2,
+    "triangles": 15604,
+    "vertices": 9549,
+    "clips": 26,
+    "clipDurations": {
+      "idle": 2,
+      "walk": 1,
+      "run": 0.699999988079071,
+      "jump": 0.800000011920929
+    },
+    "missingClips": [],
+    "strippedTracks": 0,
+    "materialsProtection": {
+      "materials": 2,
+      "clamped": 2
+    },
+    "servedGlb": {
+      "path": "assets/sanaa-003-player-rigged-v8.glb",
+      "bytes": 9965840,
+      "sha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1"
+    },
+    "footStand": {
+      "worldMin": [
+        -0.3717930775743018,
+        0.05999999470545747,
+        43.78955286616916
+      ],
+      "worldMax": [
+        0.3706581439478964,
+        1.8034914481985393,
+        44.217886508201886
+      ]
+    },
+    "footGapM": -0.0
+  },
+  "npcs": {
+    "count": 8,
+    "lodsPerNpc": 1,
+    "lodDistances": {
+      "near": 8,
+      "far": 25
+    },
+    "lazyLoad": false,
+    "loadedLevels": 8,
+    "failedLevels": 0,
+    "spawnLods": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "spawnDistances": [
+      9.66,
+      9.95,
+      11.8,
+      12.2,
+      13.61,
+      13.91,
+      15.58,
+      15.88
+    ],
+    "spawnFiles": [
+      "assets/yemeni-roster/01-young-man-brown-blazer.glb",
+      "assets/yemeni-roster/02-young-man-navy-blazer.glb",
+      "assets/yemeni-roster/03-young-man-grey-blazer.glb",
+      "assets/yemeni-roster/04-woman-hijab-abaya.glb",
+      "assets/yemeni-roster/05-vendor-fruit-seller.glb",
+      "assets/yemeni-roster/06-bus-driver.glb",
+      "assets/yemeni-roster/07-soldier.glb",
+      "assets/yemeni-roster/08-traffic-officer.glb"
+    ],
+    "entries": [
+      {
+        "name": "شاب — بليزر بني",
+        "x": -1.75,
+        "y": 0.06,
+        "z": 40,
+        "spawnLod": 0
+      },
+      {
+        "name": "شاب — بليزر كحلي",
+        "x": 1.75,
+        "y": 0.06,
+        "z": 39.7,
+        "spawnLod": 0
+      },
+      {
+        "name": "شاب — بليزر رمادي",
+        "x": -1.55,
+        "y": 0.06,
+        "z": 37.8,
+        "spawnLod": 0
+      },
+      {
+        "name": "فتاة — حجاب وعباية",
+        "x": 1.55,
+        "y": 0.06,
+        "z": 37.4,
+        "spawnLod": 0
+      },
+      {
+        "name": "بائع الفواكه",
+        "x": -1.75,
+        "y": 0.06,
+        "z": 36,
+        "spawnLod": 0
+      },
+      {
+        "name": "سائق الحافلة",
+        "x": 1.75,
+        "y": 0.06,
+        "z": 35.7,
+        "spawnLod": 0
+      },
+      {
+        "name": "العسكري",
+        "x": -1.55,
+        "y": 0.06,
+        "z": 34,
+        "spawnLod": 0
+      },
+      {
+        "name": "رجل المرور",
+        "x": 1.55,
+        "y": 0.06,
+        "z": 33.7,
+        "spawnLod": 0
+      }
+    ]
+  },
+  "sim": {
+    "initial": {
+      "ok": true,
+      "reason": null,
+      "position": {
+        "x": 0,
+        "y": 0.06,
+        "z": 44
+      },
+      "previousPosition": {
+        "x": 0,
+        "y": 0.06,
+        "z": 44
+      },
+      "grounded": true,
+      "groundState": "grounded",
+      "animation": "idle",
+      "moved": 0,
+      "dtUsed": 0.016666666666666666,
+      "speed": 0,
+      "facingYaw": 0,
+      "cameraPosition": [
+        0,
+        2.267609811868403,
+        49.499223716656715
+      ]
+    },
+    "walk1s": {
+      "ok": true,
+      "reason": null,
+      "position": {
+        "x": 0,
+        "y": 0.06,
+        "z": 39.49999999999983
+      },
+      "previousPosition": {
+        "x": 0,
+        "y": 0.06,
+        "z": 39.57499999999983
+      },
+      "grounded": true,
+      "groundState": "grounded",
+      "animation": "walk",
+      "moved": 0.07500000000000284,
+      "dtUsed": 0.016666666666666666,
+      "speed": 4.5000000000001705,
+      "facingYaw": 0,
+      "cameraPosition": [
+        0,
+        2.267609811868403,
+        44.999223716656545
+      ],
+      "clip": "walk",
+      "weights": {
+        "idle": 0,
+        "walk": 1,
+        "run": 0,
+        "jump": 0
+      }
+    },
+    "run1s": {
+      "ok": true,
+      "reason": null,
+      "position": {
+        "x": 0,
+        "y": 0.06,
+        "z": 35.000000000000085
+      },
+      "previousPosition": {
+        "x": 0,
+        "y": 0.06,
+        "z": 35.150000000000084
+      },
+      "grounded": true,
+      "groundState": "grounded",
+      "animation": "run",
+      "moved": 0.14999999999999858,
+      "dtUsed": 0.016666666666666666,
+      "speed": 8.999999999999915,
+      "facingYaw": 0,
+      "cameraPosition": [
+        0,
+        2.267609811868403,
+        40.4992237166568
+      ],
+      "clip": "run"
+    },
+    "strafe0.5s": {
+      "ok": true,
+      "reason": null,
+      "position": {
+        "x": 2.25,
+        "y": 0.06,
+        "z": 44
+      },
+      "previousPosition": {
+        "x": 2.175,
+        "y": 0.06,
+        "z": 44
+      },
+      "grounded": true,
+      "groundState": "grounded",
+      "animation": "walk",
+      "moved": 0.07500000000000018,
+      "dtUsed": 0.016666666666666666,
+      "speed": 4.500000000000011,
+      "facingYaw": 1.5707963267948966,
+      "cameraPosition": [
+        2.25,
+        2.267609811868403,
+        49.499223716656715
+      ]
+    },
+    "jump": {
+      "launch": {
+        "ok": true,
+        "reason": null,
+        "position": {
+          "x": 0,
+          "y": 0.19499999999999998,
+          "z": 44
+        },
+        "previousPosition": {
+          "x": 0,
+          "y": 0.06,
+          "z": 44
+        },
+        "grounded": false,
+        "groundState": "airborne",
+        "animation": "jump",
+        "moved": 0.13499999999999998,
+        "dtUsed": 0.016666666666666666,
+        "speed": 8.1,
+        "facingYaw": 0,
+        "cameraPosition": [
+          0,
+          2.402609811868403,
+          49.499223716656715
+        ]
+      },
+      "apex": {
+        "ok": true,
+        "reason": null,
+        "position": {
+          "x": 0,
+          "y": 1.178333333333333,
+          "z": 44
+        },
+        "previousPosition": {
+          "x": 0,
+          "y": 1.1099999999999997,
+          "z": 44
+        },
+        "grounded": false,
+        "groundState": "airborne",
+        "animation": "jump",
+        "moved": 0.06833333333333336,
+        "dtUsed": 0.016666666666666666,
+        "speed": 4.100000000000001,
+        "facingYaw": 0,
+        "cameraPosition": [
+          0,
+          3.385943145201736,
+          49.499223716656715
+        ]
+      },
+      "clipAir": "jump",
+      "landed": {
+        "ok": true,
+        "reason": null,
+        "position": {
+          "x": 0,
+          "y": 0.06,
+          "z": 44
+        },
+        "previousPosition": {
+          "x": 0,
+          "y": 0.06,
+          "z": 44
+        },
+        "grounded": true,
+        "groundState": "grounded",
+        "animation": "idle",
+        "moved": 0,
+        "dtUsed": 0.016666666666666666,
+        "speed": 0,
+        "facingYaw": 0,
+        "cameraPosition": [
+          0,
+          2.267609811868403,
+          49.499223716656715
+        ],
+        "clip": "idle"
+      }
+    },
+    "collision": {
+      "position": [
+        2.5499999999999994,
+        0.06,
+        44
+      ],
+      "queryAtStop": {
+        "x": 2.5499999999999994,
+        "z": 44,
+        "ground": 0.06,
+        "blocked": false
+      },
+      "queryAtObstacle": {
+        "x": 3,
+        "z": 44,
+        "ground": 0.06,
+        "blocked": true
+      },
+      "blockedAtStop": false,
+      "last": {
+        "ok": true,
+        "reason": null,
+        "position": {
+          "x": 2.5499999999999994,
+          "y": 0.06,
+          "z": 44
+        },
+        "previousPosition": {
+          "x": 2.5499999999999994,
+          "y": 0.06,
+          "z": 44
+        },
+        "grounded": true,
+        "groundState": "grounded",
+        "animation": "idle",
+        "moved": 0,
+        "dtUsed": 0.016666666666666666,
+        "speed": 0,
+        "facingYaw": 1.5707963267948966,
+        "cameraPosition": [
+          2.5499999999999994,
+          2.267609811868403,
+          49.499223716656715
+        ]
+      }
+    }
+  },
+  "render": {
+    "playerBox": {
+      "minX": 520.6703812307104,
+      "maxX": 759.185426581927,
+      "minY": 255.57218704594845,
+      "maxY": 559.7293114846751,
+      "worldMin": [
+        -0.37020239954139145,
+        0.059999992423931725,
+        43.78872331814092
+      ],
+      "worldMax": [
+        0.3697550647195151,
+        1.8026372496128524,
+        44.21703455720619
+      ]
+    },
+    "npcBoxes": [
+      {
+        "name": "شاب — بليزر بني",
+        "x": -1.75,
+        "y": 0.06,
+        "z": 40,
+        "lod": 0,
+        "minX": 246.36728020052965,
+        "maxX": 404.0548674476912,
+        "minY": 221.73335236472573,
+        "maxY": 404.7584736260008
+      },
+      {
+        "name": "شاب — بليزر كحلي",
+        "x": 1.75,
+        "y": 0.06,
+        "z": 39.7,
+        "lod": 0,
+        "minX": 869.2508882090383,
+        "maxX": 1021.2507387043137,
+        "minY": 220.39493502567126,
+        "maxY": 397.8098532913307
+      }
+    ],
+    "screenshotStats": {
+      "mean": [
+        87.05,
+        65.56,
+        49.15
+      ],
+      "std": 79.85,
+      "colors": 23221
+    },
+    "playerDiffPixels": 51930,
+    "playerBoxArea": 83916,
+    "npcDiffPixels": 6072,
+    "npcBox": [
+      236,
+      211,
+      414,
+      414
+    ]
+  },
+  "surfaces": {
+    "oldCity": 0.06,
+    "sailaChannel": -3.6,
+    "sailaBridge": 0.08,
+    "overpassDeck": 8.44,
+    "overpassUnder": 0.06,
+    "overpassRamp": 6.756688079884569
+  },
+  "rosterMovement": {
+    "farPosition": {
+      "x": 0,
+      "y": 0.06,
+      "z": 66.50000000000085
+    },
+    "far": {
+      "lods": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "loaded": 8,
+      "pending": 0,
+      "failed": 0,
+      "distances": [
+        32.05,
+        32.35,
+        34.23,
+        34.63,
+        36.04,
+        36.34,
+        38.03,
+        38.33
+      ]
+    },
+    "near": {
+      "lods": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "loaded": 8,
+      "pending": 0,
+      "failed": 0,
+      "distances": [
+        7.46,
+        7.75,
+        9.58,
+        9.97,
+        11.38,
+        11.68,
+        13.34,
+        13.64
+      ]
+    },
+    "all": {
+      "loadedLevels": 8,
+      "failedLevels": 0,
+      "failures": [],
+      "trianglesAll": 96892
+    }
+  },
+  "camera": {
+    "yaw": 2.57610597594363,
+    "pitch": 0.24,
+    "dist": 6.2,
+    "target": [
+      0,
+      1.21,
+      44
+    ],
+    "position": [
+      3.2269072662193863,
+      2.6837562838482345,
+      38.915207780937514
+    ]
+  },
+  "live": {
+    "before": {
+      "ok": true,
+      "reason": null,
+      "position": {
+        "x": 0,
+        "y": 0.06,
+        "z": 44
+      },
+      "previousPosition": {
+        "x": 0,
+        "y": 0.06,
+        "z": 44
+      },
+      "grounded": true,
+      "groundState": "grounded",
+      "animation": "idle",
+      "moved": 0,
+      "dtUsed": 0.016666666666666666,
+      "speed": 0,
+      "facingYaw": 2.57610597594363,
+      "cameraPosition": [
+        3.2269072662193863,
+        2.6837562838482345,
+        38.915207780937514
+      ]
+    },
+    "during": {
+      "ok": true,
+      "reason": null,
+      "position": {
+        "x": 0,
+        "y": 0.06,
+        "z": 43.324999999999974
+      },
+      "previousPosition": {
+        "x": 0,
+        "y": 0.06,
+        "z": 43.39999999999998
+      },
+      "grounded": true,
+      "groundState": "grounded",
+      "animation": "walk",
+      "moved": 0.07500000000000284,
+      "dtUsed": 0.016666666666666666,
+      "speed": 4.5000000000001705,
+      "facingYaw": 0,
+      "cameraPosition": [
+        0,
+        2.267609811868403,
+        48.82422371665669
+      ]
+    },
+    "after": {
+      "ok": true,
+      "reason": null,
+      "position": {
+        "x": 0,
+        "y": 0.06,
+        "z": 43.324999999999974
+      },
+      "previousPosition": {
+        "x": 0,
+        "y": 0.06,
+        "z": 43.324999999999974
+      },
+      "grounded": true,
+      "groundState": "grounded",
+      "animation": "idle",
+      "moved": 0,
+      "dtUsed": 0.016666666666666666,
+      "speed": 0,
+      "facingYaw": 0,
+      "cameraPosition": [
+        0,
+        2.267609811868403,
+        48.82422371665669
+      ]
+    },
+    "framesBefore": 90,
+    "framesDuring": 93,
+    "framesAfter": 94
+  },
+  "perf": {
+    "simStepMs": 0.0713,
+    "swiftshaderFps": 0.75,
+    "drawCalls": 25,
+    "note": "SwiftShader CPU rasterizer in the sandbox; NOT phone GPU performance",
+    "windowPerf": {
+      "version": 1,
+      "perfMode": false,
+      "frames": 100,
+      "fps": 1,
+      "firstFrameMs": 34579,
+      "bridgeMs": {
+        "samples": 15,
+        "mean": 0.06,
+        "p50": 0,
+        "p95": 0.5,
+        "min": 0,
+        "max": 0.5
+      },
+      "simMs": {
+        "samples": 15,
+        "mean": 0.7067,
+        "p50": 0.4,
+        "p95": 2.9,
+        "min": 0.2,
+        "max": 2.9
+      },
+      "renderMs": {
+        "samples": 100,
+        "mean": 109.078,
+        "p50": 1.6,
+        "p95": 5.9,
+        "min": 0.8,
+        "max": 7887.7
+      },
+      "drawCalls": 25,
+      "triangles": 187172,
+      "canvas": [
+        1280,
+        720
+      ],
+      "bridgeQueries": {
+        "blockedQueries": 3124,
+        "circleQueries": 977,
+        "rayQueries": 729,
+        "groundQueries": 812,
+        "spawnCalls": 1,
+        "resolveCalls": 771,
+        "totalQueries": 5642
+      },
+      "assets": {
+        "glbFiles": 20,
+        "glbBytes": 72040900,
+        "npcLevelsLoaded": 8,
+        "npcLevelsTotal": 8,
+        "vehicleModelsLoaded": 10,
+        "activeVehicleInstances": 145
+      },
+      "npcs": {
+        "count": 8,
+        "visibleTriangles": 96892,
+        "loadedLevels": 8,
+        "pendingLoads": 0,
+        "failedLevels": 0,
+        "lods": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "vehicles": {
+        "sourceModelsLoaded": 10,
+        "sourceModelsTotal": 10,
+        "animatedFiles": 10,
+        "embeddedClips": 10,
+        "clipNames": [
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)"
+        ],
+        "clipPlayback": "disabled: city traffic simulator owns world-space motion; source clips contain root translation only, wheels fixed",
+        "activeInstances": 145,
+        "totalInstances": 145,
+        "activeTypes": [
+          "bus_dabab",
+          "motorcycle_red",
+          "pickup_shas_red",
+          "pickup_shas_white",
+          "sedan_classic",
+          "sedan_modern",
+          "suv_landcruiser_tan",
+          "taxi",
+          "truck_cargo_ornate",
+          "truck_mini_white"
+        ],
+        "loadedFiles": [
+          "vehicle_01_animated.glb",
+          "vehicle_02_animated.glb",
+          "vehicle_03_animated.glb",
+          "vehicle_04_animated.glb",
+          "vehicle_05_animated.glb",
+          "vehicle_06_animated.glb",
+          "vehicle_07_animated.glb",
+          "vehicle_08_animated.glb",
+          "vehicle_09_animated.glb",
+          "vehicle_10_animated.glb"
+        ]
+      },
+      "player": {
+        "triangles": 15604,
+        "vertices": 9549,
+        "activeClip": "idle",
+        "wrapperPosition": [
+          0,
+          0.06,
+          44
+        ]
+      },
+      "note": "Character render pass + bridge/controller/sim samples (last 300 frames). City pass timing is the engine its own; fps is device/software dependent."
+    }
+  },
+  "errors": {
+    "consoleErrors": [],
+    "benignConsole": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+      }
+    ],
+    "pageErrors": [],
+    "integrationErrors": [],
+    "integrationConsoleErrors": []
+  },
+  "checks": [
+    {
+      "name": "scope: only SANAA-005/ files differ from SANAA-006 parent 4fe5e84",
+      "pass": true,
+      "details": {
+        "outside": [],
+        "count": 17
+      }
+    },
+    {
+      "name": "scope: working tree changes limited to SANAA-005/",
+      "pass": true,
+      "details": {
+        "dirtyOutside": []
+      }
+    },
+    {
+      "name": "closed tree untouched: SANAA-004",
+      "pass": true,
+      "details": {
+        "diff": ""
+      }
+    },
+    {
+      "name": "closed tree untouched: SANAA-003",
+      "pass": true,
+      "details": {
+        "diff": ""
+      }
+    },
+    {
+      "name": "byte-identical: SANAA-005/city/js/sanaa-004-bridge.js == SANAA-004/dev/js/sanaa-bridge.js",
+      "pass": true,
+      "details": {
+        "ours": "c354ab8c19406763e04cf5354e2a2a0ab404bfe8",
+        "ref": "c354ab8c19406763e04cf5354e2a2a0ab404bfe8"
+      }
+    },
+    {
+      "name": "byte-identical: SANAA-005/city/js/vendor/P1.4a/sanaa-collision.js == SANAA-004/dev/js/vendor/P1.4a/sanaa-collision.js",
+      "pass": true,
+      "details": {
+        "ours": "b3947492b45a626338c5018e6ee828e293241742",
+        "ref": "b3947492b45a626338c5018e6ee828e293241742"
+      }
+    },
+    {
+      "name": "byte-identical: SANAA-005/city/js/vendor/SANAA-003/sanaa-character.js == SANAA-004/dev/js/vendor/SANAA-003/sanaa-character.js",
+      "pass": true,
+      "details": {
+        "ours": "bb1d67a06aaf51ea15d3bf9196836a5b984e1e4c",
+        "ref": "bb1d67a06aaf51ea15d3bf9196836a5b984e1e4c"
+      }
+    },
+    {
+      "name": "byte-identical: SANAA-005/city/js/vendor/SANAA-003/sanaa-bridge-adapter.js == SANAA-004/dev/js/vendor/SANAA-003/sanaa-bridge-adapter.js",
+      "pass": true,
+      "details": {
+        "ours": "87d43530330ace7a1a20e6166902b19a18dc35ce",
+        "ref": "87d43530330ace7a1a20e6166902b19a18dc35ce"
+      }
+    },
+    {
+      "name": "byte-identical: SANAA-005/city/js/vendor/SANAA-003/sanaa-player-controller.js == SANAA-004/dev/js/vendor/SANAA-003/sanaa-player-controller.js",
+      "pass": true,
+      "details": {
+        "ours": "ad67b5e54b3556063555d434723168ea1c073406",
+        "ref": "ad67b5e54b3556063555d434723168ea1c073406"
+      }
+    },
+    {
+      "name": "byte-identical to 876a5b0: SANAA-005/city/js/sanaa-player-visual.js",
+      "pass": true,
+      "details": {
+        "ours": "985a384840d3fd1a046112ec08f51bcab333b4e1",
+        "ref": "985a384840d3fd1a046112ec08f51bcab333b4e1"
+      }
+    },
+    {
+      "name": "byte-identical to 876a5b0: SANAA-005/city/js/loaders/GLTFLoader.js",
+      "pass": true,
+      "details": {
+        "ours": "440ecb714846d41bcce840bec05eb9dcb5513793",
+        "ref": "440ecb714846d41bcce840bec05eb9dcb5513793"
+      }
+    },
+    {
+      "name": "byte-identical to 876a5b0: SANAA-005/city/js/utils/BufferGeometryUtils.js",
+      "pass": true,
+      "details": {
+        "ours": "087878da3e5f593f586ea421da522fc0a8244c85",
+        "ref": "087878da3e5f593f586ea421da522fc0a8244c85"
+      }
+    },
+    {
+      "name": "byte-identical to 876a5b0: SANAA-005/city/assets/sanaa-003-player-rigged-v8.glb",
+      "pass": true,
+      "details": {
+        "ours": "b20e59af844c9f68528c3ac5dfa48a364f80c725",
+        "ref": "b20e59af844c9f68528c3ac5dfa48a364f80c725"
+      }
+    },
+    {
+      "name": "30 NPC LOD GLBs copied byte-identical from 876a5b0",
+      "pass": true,
+      "details": {
+        "count": 30,
+        "bad": []
+      }
+    },
+    {
+      "name": "three.module.js copy identical to repo root",
+      "pass": true
+    },
+    {
+      "name": "player v8 GLB sha256 + size",
+      "pass": true,
+      "details": {
+        "sha": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1",
+        "bytes": 9965840
+      }
+    },
+    {
+      "name": "20 vehicle GLBs match source SHA-256 manifest",
+      "pass": true,
+      "details": {
+        "files": 20,
+        "manifestEntries": 20,
+        "bad": []
+      }
+    },
+    {
+      "name": "vehicle GLB v2 containers have valid magic and declared lengths",
+      "pass": true,
+      "details": {
+        "bad": []
+      }
+    },
+    {
+      "name": "10 static files plus 10 single root-translation clips (wheels fixed)",
+      "pass": true,
+      "details": {
+        "bad": [],
+        "static": 10,
+        "animated": 10
+      }
+    },
+    {
+      "name": "index.html wiring markers present",
+      "pass": true,
+      "details": {
+        "importmap three": true,
+        "SANAA-005 bridge loader": true,
+        "P1.4a vendored": true,
+        "controller vendored": true,
+        "integration module": true,
+        "box export patch": true
+      }
+    },
+    {
+      "name": "page ready within timeout",
+      "pass": true,
+      "details": {
+        "ready": true,
+        "error": null
+      }
+    },
+    {
+      "name": "WebGL2 context active (three isWebGL2)",
+      "pass": true
+    },
+    {
+      "name": "SwiftShader software renderer (headless)",
+      "pass": true,
+      "details": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 16.0.0) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "name": "three revision 160",
+      "pass": true,
+      "details": "160"
+    },
+    {
+      "name": "city engine stats report built geometry",
+      "pass": true,
+      "details": {
+        "tris": 317200,
+        "buildings": 957
+      }
+    },
+    {
+      "name": "all ten animated vehicle models loaded by three.js (10 clips)",
+      "pass": true,
+      "details": {
+        "sourceModelsLoaded": 10,
+        "sourceModelsTotal": 10,
+        "animatedFiles": 10,
+        "embeddedClips": 10,
+        "clipNames": [
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)",
+          "Drive forward - basic root motion (wheels fixed)"
+        ],
+        "clipPlayback": "disabled: city traffic simulator owns world-space motion; source clips contain root translation only, wheels fixed",
+        "activeInstances": 145,
+        "totalInstances": 145,
+        "activeTypes": [
+          "bus_dabab",
+          "motorcycle_red",
+          "pickup_shas_red",
+          "pickup_shas_white",
+          "sedan_classic",
+          "sedan_modern",
+          "suv_landcruiser_tan",
+          "taxi",
+          "truck_cargo_ornate",
+          "truck_mini_white"
+        ],
+        "loadedFiles": [
+          "vehicle_01_animated.glb",
+          "vehicle_02_animated.glb",
+          "vehicle_03_animated.glb",
+          "vehicle_04_animated.glb",
+          "vehicle_05_animated.glb",
+          "vehicle_06_animated.glb",
+          "vehicle_07_animated.glb",
+          "vehicle_08_animated.glb",
+          "vehicle_09_animated.glb",
+          "vehicle_10_animated.glb"
+        ],
+        "showcase": {
+          "vehicle": {
+            "id": "v36",
+            "type": "pickup_shas_red",
+            "x": 6.203556520550525,
+            "y": 0.06,
+            "z": 64.07574162291831,
+            "yaw": -1.563525843769533,
+            "halfLen": 2.7972,
+            "halfW": 1.07,
+            "vel": 4.638259999986899
+          },
+          "target": {
+            "x": 6.170839635173509,
+            "y": 0.06,
+            "z": 59.57586055722211
+          },
+          "placed": true,
+          "yaw": -3.1343221705644297
+        },
+        "screenBoxes": [
+          {
+            "type": "pickup_shas_red",
+            "modelId": 4,
+            "minX": 140.4445386169454,
+            "maxX": 478.41486919753254,
+            "minY": 190.66555214094325,
+            "maxY": 273.71275032050244
+          },
+          {
+            "type": "pickup_shas_white",
+            "modelId": 9,
+            "minX": 67.06877948726529,
+            "maxX": 104.77468448799186,
+            "minY": 179.3998880745882,
+            "maxY": 189.20132193573895
+          },
+          {
+            "type": "pickup_shas_white",
+            "modelId": 9,
+            "minX": 939.561916696151,
+            "maxX": 974.7236166607827,
+            "minY": 158.24953693728182,
+            "maxY": 167.6609702291214
+          },
+          {
+            "type": "truck_mini_white",
+            "modelId": 10,
+            "minX": 1229.6635454339812,
+            "maxX": 1271.0570062792274,
+            "minY": 181.10834239214006,
+            "maxY": 191.70913558714363
+          },
+          {
+            "type": "pickup_shas_white",
+            "modelId": 9,
+            "minX": 230.04639110214995,
+            "maxX": 265.5097211647284,
+            "minY": 166.57384357293444,
+            "maxY": 176.64489924555534
+          },
+          {
+            "type": "sedan_classic",
+            "modelId": 2,
+            "minX": 498.97446929500967,
+            "maxX": 559.0052330326162,
+            "minY": 191.93643652750234,
+            "maxY": 204.3342006121138
+          },
+          {
+            "type": "motorcycle_red",
+            "modelId": 7,
+            "minX": 1176.312741272028,
+            "maxX": 1182.9575346849342,
+            "minY": 186.5866919907448,
+            "maxY": 188.82366234720254
+          },
+          {
+            "type": "pickup_shas_white",
+            "modelId": 9,
+            "minX": 898.7001596728152,
+            "maxX": 910.9313594974915,
+            "minY": 186.01195798741216,
+            "maxY": 188.8202708453483
+          },
+          {
+            "type": "sedan_classic",
+            "modelId": 2,
+            "minX": 617.8522704993053,
+            "maxX": 626.9569049159088,
+            "minY": 186.894546713094,
+            "maxY": 188.8067149289144
+          },
+          {
+            "type": "taxi",
+            "modelId": 3,
+            "minX": 334.754043080697,
+            "maxX": 344.65296534684677,
+            "minY": 186.82217418805095,
+            "maxY": 188.82761222370561
+          }
+        ],
+        "screenProof": {
+          "box": [
+            132,
+            182,
+            486,
+            281
+          ],
+          "diffPixels": 883
+        }
+      }
+    },
+    {
+      "name": "imported GLB instances follow live city traffic transforms without duplicating mapped procedural cars",
+      "pass": true,
+      "details": {
+        "activeInstances": 145,
+        "activeTypes": [
+          "bus_dabab",
+          "motorcycle_red",
+          "pickup_shas_red",
+          "pickup_shas_white",
+          "sedan_classic",
+          "sedan_modern",
+          "suv_landcruiser_tan",
+          "taxi",
+          "truck_cargo_ornate",
+          "truck_mini_white"
+        ],
+        "clipPlayback": "disabled: city traffic simulator owns world-space motion; source clips contain root translation only, wheels fixed"
+      }
+    },
+    {
+      "name": "SANAA-004 bridge built with P1.4a collision system",
+      "pass": true
+    },
+    {
+      "name": "bridge world data from city boxes+surfaces",
+      "pass": true,
+      "details": {
+        "obstacles": 2505,
+        "surfaces": 82
+      }
+    },
+    {
+      "name": "bridge build under 100 ms",
+      "pass": true,
+      "details": 5.899999998509884
+    },
+    {
+      "name": "safe spawn on ground (Bab Al-Yemen spine)",
+      "pass": true,
+      "details": {
+        "x": 0,
+        "y": 0.06,
+        "z": 44,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "spawn validatePlacement true",
+      "pass": true
+    },
+    {
+      "name": "player v8: skinned mesh loaded (2 skinned meshes)",
+      "pass": true,
+      "details": {
+        "meshes": 2,
+        "skinnedMeshes": 2,
+        "triangles": 15604,
+        "vertices": 9549,
+        "clips": 26,
+        "clipDurations": {
+          "idle": 2,
+          "walk": 1,
+          "run": 0.699999988079071,
+          "jump": 0.800000011920929
+        },
+        "missingClips": [],
+        "strippedTracks": 0,
+        "materialsProtection": {
+          "materials": 2,
+          "clamped": 2
+        },
+        "servedGlb": {
+          "path": "assets/sanaa-003-player-rigged-v8.glb",
+          "bytes": 9965840,
+          "sha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1"
+        },
+        "footStand": {
+          "worldMin": [
+            -0.3717930775743018,
+            0.05999999470545747,
+            43.78955286616916
+          ],
+          "worldMax": [
+            0.3706581439478964,
+            1.8034914481985393,
+            44.217886508201886
+          ]
+        },
+        "footGapM": -0.0
+      }
+    },
+    {
+      "name": "player v8: 26 authored clips, none missing",
+      "pass": true,
+      "details": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sprint",
+        "Jump"
+      ]
+    },
+    {
+      "name": "player v8 clip present: Idle",
+      "pass": true
+    },
+    {
+      "name": "player v8 clip present: Walk",
+      "pass": true
+    },
+    {
+      "name": "player v8 clip present: Run",
+      "pass": true
+    },
+    {
+      "name": "player v8 clip present: Jump",
+      "pass": true
+    },
+    {
+      "name": "clip durations idle 2.0 / walk 1.0 / run 0.7 / jump 0.8 s",
+      "pass": true,
+      "details": {
+        "idle": 2,
+        "walk": 1,
+        "run": 0.699999988079071,
+        "jump": 0.800000011920929
+      }
+    },
+    {
+      "name": "player material protection clamped metalness",
+      "pass": true,
+      "details": {
+        "materials": 2,
+        "clamped": 2
+      }
+    },
+    {
+      "name": "served player GLB hash matches 980e7ee0",
+      "pass": true,
+      "details": {
+        "path": "assets/sanaa-003-player-rigged-v8.glb",
+        "bytes": 9965840,
+        "sha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1"
+      }
+    },
+    {
+      "name": "8 Yemeni NPCs placed, one GLB each; legacy cartoon cast is inactive",
+      "pass": true,
+      "details": {
+        "count": 8,
+        "lodsPerNpc": 1,
+        "lodDistances": {
+          "near": 8,
+          "far": 25
+        },
+        "lazyLoad": false,
+        "loadedLevels": 8,
+        "failedLevels": 0,
+        "spawnLods": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "spawnDistances": [
+          9.66,
+          9.95,
+          11.8,
+          12.2,
+          13.61,
+          13.91,
+          15.58,
+          15.88
+        ],
+        "spawnFiles": [
+          "assets/yemeni-roster/01-young-man-brown-blazer.glb",
+          "assets/yemeni-roster/02-young-man-navy-blazer.glb",
+          "assets/yemeni-roster/03-young-man-grey-blazer.glb",
+          "assets/yemeni-roster/04-woman-hijab-abaya.glb",
+          "assets/yemeni-roster/05-vendor-fruit-seller.glb",
+          "assets/yemeni-roster/06-bus-driver.glb",
+          "assets/yemeni-roster/07-soldier.glb",
+          "assets/yemeni-roster/08-traffic-officer.glb"
+        ],
+        "entries": [
+          {
+            "name": "شاب — بليزر بني",
+            "x": -1.75,
+            "y": 0.06,
+            "z": 40,
+            "spawnLod": 0
+          },
+          {
+            "name": "شاب — بليزر كحلي",
+            "x": 1.75,
+            "y": 0.06,
+            "z": 39.7,
+            "spawnLod": 0
+          },
+          {
+            "name": "شاب — بليزر رمادي",
+            "x": -1.55,
+            "y": 0.06,
+            "z": 37.8,
+            "spawnLod": 0
+          },
+          {
+            "name": "فتاة — حجاب وعباية",
+            "x": 1.55,
+            "y": 0.06,
+            "z": 37.4,
+            "spawnLod": 0
+          },
+          {
+            "name": "بائع الفواكه",
+            "x": -1.75,
+            "y": 0.06,
+            "z": 36,
+            "spawnLod": 0
+          },
+          {
+            "name": "سائق الحافلة",
+            "x": 1.75,
+            "y": 0.06,
+            "z": 35.7,
+            "spawnLod": 0
+          },
+          {
+            "name": "العسكري",
+            "x": -1.55,
+            "y": 0.06,
+            "z": 34,
+            "spawnLod": 0
+          },
+          {
+            "name": "رجل المرور",
+            "x": 1.55,
+            "y": 0.06,
+            "z": 33.7,
+            "spawnLod": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "all 8 spawn GLBs fetched once with no failures",
+      "pass": true,
+      "details": {
+        "loadedLevels": 8,
+        "failedLevels": 0
+      }
+    },
+    {
+      "name": "LOD thresholds 8 m / 25 m",
+      "pass": true
+    },
+    {
+      "name": "one-file roster starts at level 0 for all 8 NPCs",
+      "pass": true,
+      "details": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "all 8 NPCs on valid unblocked ground (y = bridge ground)",
+      "pass": true,
+      "details": [
+        {
+          "name": "شاب — بليزر بني",
+          "x": -1.75,
+          "z": 40,
+          "y": 0.06,
+          "ground": 0.06,
+          "blocked": false
+        },
+        {
+          "name": "شاب — بليزر كحلي",
+          "x": 1.75,
+          "z": 39.7,
+          "y": 0.06,
+          "ground": 0.06,
+          "blocked": false
+        },
+        {
+          "name": "شاب — بليزر رمادي",
+          "x": -1.55,
+          "z": 37.8,
+          "y": 0.06,
+          "ground": 0.06,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "name": "no NPC in player centre lane |x| < 0.7",
+      "pass": true,
+      "details": [
+        -1.75,
+        1.75,
+        -1.55,
+        1.55,
+        -1.75,
+        1.75,
+        -1.55,
+        1.55
+      ]
+    },
+    {
+      "name": "initial placement grounded on ground y=0.06",
+      "pass": true,
+      "details": {
+        "ok": true,
+        "reason": null,
+        "position": {
+          "x": 0,
+          "y": 0.06,
+          "z": 44
+        },
+        "previousPosition": {
+          "x": 0,
+          "y": 0.06,
+          "z": 44
+        },
+        "grounded": true,
+        "groundState": "grounded",
+        "animation": "idle",
+        "moved": 0,
+        "dtUsed": 0.016666666666666666,
+        "speed": 0,
+        "facingYaw": 0,
+        "cameraPosition": [
+          0,
+          2.267609811868403,
+          49.499223716656715
+        ]
+      }
+    },
+    {
+      "name": "player visibly projected inside viewport",
+      "pass": true,
+      "details": {
+        "minX": 520.6703812307104,
+        "maxX": 759.185426581927,
+        "minY": 255.57218704594845,
+        "maxY": 559.7293114846751,
+        "worldMin": [
+          -0.37020239954139145,
+          0.059999992423931725,
+          43.78872331814092
+        ],
+        "worldMax": [
+          0.3697550647195151,
+          1.8026372496128524,
+          44.21703455720619
+        ]
+      }
+    },
+    {
+      "name": "screenshot not blank (city rendered)",
+      "pass": true,
+      "details": {
+        "mean": [
+          87.05,
+          65.56,
+          49.15
+        ],
+        "std": 79.85,
+        "colors": 23221
+      }
+    },
+    {
+      "name": "pixel diff in player box proves v8 player is drawn",
+      "pass": true,
+      "details": {
+        "diffPixels": 51930,
+        "box": [
+          510,
+          245,
+          769,
+          569
+        ],
+        "area": 83916
+      }
+    },
+    {
+      "name": "pixel diff in NPC box proves NPCs are drawn",
+      "pass": true,
+      "details": {
+        "diffPixels": 6072,
+        "box": [
+          236,
+          211,
+          414,
+          414
+        ]
+      }
+    },
+    {
+      "name": "found a safe roadside position beside a live imported vehicle",
+      "pass": true,
+      "details": {
+        "vehicle": {
+          "id": "v36",
+          "type": "pickup_shas_red",
+          "x": 6.203556520550525,
+          "y": 0.06,
+          "z": 64.07574162291831,
+          "yaw": -1.563525843769533,
+          "halfLen": 2.7972,
+          "halfW": 1.07,
+          "vel": 4.638259999986899
+        },
+        "target": {
+          "x": 6.170839635173509,
+          "y": 0.06,
+          "z": 59.57586055722211
+        },
+        "placed": true,
+        "yaw": -3.1343221705644297
+      }
+    },
+    {
+      "name": "imported vehicle GLB is projected on-screen in the city camera",
+      "pass": true,
+      "details": [
+        {
+          "type": "pickup_shas_red",
+          "modelId": 4,
+          "minX": 140.4445386169454,
+          "maxX": 478.41486919753254,
+          "minY": 190.66555214094325,
+          "maxY": 273.71275032050244
+        },
+        {
+          "type": "pickup_shas_white",
+          "modelId": 9,
+          "minX": 67.06877948726529,
+          "maxX": 104.77468448799186,
+          "minY": 179.3998880745882,
+          "maxY": 189.20132193573895
+        },
+        {
+          "type": "pickup_shas_white",
+          "modelId": 9,
+          "minX": 939.561916696151,
+          "maxX": 974.7236166607827,
+          "minY": 158.24953693728182,
+          "maxY": 167.6609702291214
+        }
+      ]
+    },
+    {
+      "name": "pixel diff proves imported vehicle geometry is drawn",
+      "pass": true,
+      "details": {
+        "box": [
+          132,
+          182,
+          486,
+          281
+        ],
+        "diffPixels": 883
+      }
+    },
+    {
+      "name": "vehicle traffic evidence screenshot is nonblank",
+      "pass": true,
+      "details": {
+        "mean": [
+          103.53,
+          83.45,
+          64.71
+        ],
+        "std": 91.17,
+        "colors": 24167
+      }
+    },
+    {
+      "name": "walk 1 s moves 4.5 m forward (-Z)",
+      "pass": true,
+      "details": {
+        "x": 0,
+        "y": 0.06,
+        "z": 39.49999999999983
+      }
+    },
+    {
+      "name": "walk speed 4.5 m/s, animation walk, grounded",
+      "pass": true,
+      "details": {
+        "speed": 4.5000000000001705,
+        "anim": "walk"
+      }
+    },
+    {
+      "name": "walk clip active",
+      "pass": true,
+      "details": {
+        "active": "walk",
+        "w": 1
+      }
+    },
+    {
+      "name": "player y stays on ground during walk",
+      "pass": true
+    },
+    {
+      "name": "run 1 s moves 9.0 m forward",
+      "pass": true,
+      "details": {
+        "x": 0,
+        "y": 0.06,
+        "z": 35.000000000000085
+      }
+    },
+    {
+      "name": "run speed 9.0 m/s, animation run",
+      "pass": true,
+      "details": {
+        "speed": 8.999999999999915,
+        "anim": "run"
+      }
+    },
+    {
+      "name": "run clip active",
+      "pass": true,
+      "details": "run"
+    },
+    {
+      "name": "strafe right 0.5 s moves +2.25 m on X",
+      "pass": true,
+      "details": {
+        "x": 2.25,
+        "y": 0.06,
+        "z": 44
+      }
+    },
+    {
+      "name": "facing yaw follows movement (+X => pi/2)",
+      "pass": true,
+      "details": 1.5707963267948966
+    },
+    {
+      "name": "jump leaves ground",
+      "pass": true,
+      "details": {
+        "ok": true,
+        "reason": null,
+        "position": {
+          "x": 0,
+          "y": 0.19499999999999998,
+          "z": 44
+        },
+        "previousPosition": {
+          "x": 0,
+          "y": 0.06,
+          "z": 44
+        },
+        "grounded": false,
+        "groundState": "airborne",
+        "animation": "jump",
+        "moved": 0.13499999999999998,
+        "dtUsed": 0.016666666666666666,
+        "speed": 8.1,
+        "facingYaw": 0,
+        "cameraPosition": [
+          0,
+          2.402609811868403,
+          49.499223716656715
+        ]
+      }
+    },
+    {
+      "name": "jump apex ~1.12 m above ground",
+      "pass": true,
+      "details": {
+        "x": 0,
+        "y": 1.178333333333333,
+        "z": 44
+      }
+    },
+    {
+      "name": "jump clip active while airborne",
+      "pass": true,
+      "details": "jump"
+    },
+    {
+      "name": "jump lands back on ground y=0.06, idle, clip returns to idle",
+      "pass": true,
+      "details": {
+        "y": 0.06,
+        "anim": "idle",
+        "clip": "idle"
+      }
+    },
+    {
+      "name": "idle foot contact within 5 cm of ground",
+      "pass": true,
+      "details": {
+        "gap": -5.294542526623758e-09
+      }
+    },
+    {
+      "name": "player height ~1.75 m (skinned bounds)",
+      "pass": true,
+      "details": 1.7434914534930819
+    },
+    {
+      "name": "walking into wall stops before obstacle edge (x ~ 2.55, obstacle at 3.0)",
+      "pass": true,
+      "details": [
+        2.5499999999999994,
+        0.06,
+        44
+      ]
+    },
+    {
+      "name": "player position at rest not blocked; point inside obstacle blocked",
+      "pass": true,
+      "details": {
+        "blockedAtStop": false,
+        "ahead": {
+          "x": 3,
+          "z": 44,
+          "ground": 0.06,
+          "blocked": true
+        }
+      }
+    },
+    {
+      "name": "blocked movement keeps y on ground and animation idle",
+      "pass": true,
+      "details": {
+        "y": 0.06,
+        "anim": "idle"
+      }
+    },
+    {
+      "name": "outside bounds: no ground and blocked (fail closed)",
+      "pass": true,
+      "details": {
+        "x": 2000,
+        "z": 0,
+        "ground": null,
+        "blocked": true
+      }
+    },
+    {
+      "name": "placement with wrong y rejected",
+      "pass": true
+    },
+    {
+      "name": "ground: old-city floor 0.06",
+      "pass": true,
+      "details": {
+        "oldCity": 0.06,
+        "sailaChannel": -3.6,
+        "sailaBridge": 0.08,
+        "overpassDeck": 8.44,
+        "overpassUnder": 0.06,
+        "overpassRamp": 6.756688079884569
+      }
+    },
+    {
+      "name": "ground: Al-Saila channel floor -3.6",
+      "pass": true,
+      "details": {
+        "oldCity": 0.06,
+        "sailaChannel": -3.6,
+        "sailaBridge": 0.08,
+        "overpassDeck": 8.44,
+        "overpassUnder": 0.06,
+        "overpassRamp": 6.756688079884569
+      }
+    },
+    {
+      "name": "ground: Al-Saila bridge deck 0.08",
+      "pass": true,
+      "details": {
+        "oldCity": 0.06,
+        "sailaChannel": -3.6,
+        "sailaBridge": 0.08,
+        "overpassDeck": 8.44,
+        "overpassUnder": 0.06,
+        "overpassRamp": 6.756688079884569
+      }
+    },
+    {
+      "name": "ground: Saba overpass deck 8.44 (top) vs 0.06 below",
+      "pass": true,
+      "details": {
+        "oldCity": 0.06,
+        "sailaChannel": -3.6,
+        "sailaBridge": 0.08,
+        "overpassDeck": 8.44,
+        "overpassUnder": 0.06,
+        "overpassRamp": 6.756688079884569
+      }
+    },
+    {
+      "name": "ground: overpass ramp height between ground and deck",
+      "pass": true,
+      "details": {
+        "oldCity": 0.06,
+        "sailaChannel": -3.6,
+        "sailaBridge": 0.08,
+        "overpassDeck": 8.44,
+        "overpassUnder": 0.06,
+        "overpassRamp": 6.756688079884569
+      }
+    },
+    {
+      "name": "walking back keeps all 8 roster NPCs on their single level",
+      "pass": true,
+      "details": {
+        "lods": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "loaded": 8,
+        "pending": 0,
+        "failed": 0,
+        "distances": [
+          32.05,
+          32.35,
+          34.23,
+          34.63,
+          36.04,
+          36.34,
+          38.03,
+          38.33
+        ]
+      }
+    },
+    {
+      "name": "far movement does not load duplicate or legacy NPC models",
+      "pass": true,
+      "details": {
+        "lods": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "loaded": 8,
+        "pending": 0,
+        "failed": 0,
+        "distances": [
+          32.05,
+          32.35,
+          34.23,
+          34.63,
+          36.04,
+          36.34,
+          38.03,
+          38.33
+        ]
+      }
+    },
+    {
+      "name": "moving forward keeps all 8 roster NPCs loaded once",
+      "pass": true,
+      "details": {
+        "lods": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "loaded": 8,
+        "pending": 0,
+        "failed": 0,
+        "distances": [
+          7.46,
+          7.75,
+          9.58,
+          9.97,
+          11.38,
+          11.68,
+          13.34,
+          13.64
+        ]
+      }
+    },
+    {
+      "name": "all 8 Yemeni roster GLBs load once and parse (8/8, 0 failures)",
+      "pass": true,
+      "details": {
+        "loadedLevels": 8,
+        "failedLevels": 0,
+        "failures": [],
+        "trianglesAll": 96892
+      }
+    },
+    {
+      "name": "orbit camera near pi*0.82",
+      "pass": true,
+      "details": 2.57610597594363
+    },
+    {
+      "name": "live keydown W moves player through captured input (play mode)",
+      "pass": true,
+      "details": {
+        "ok": true,
+        "reason": null,
+        "position": {
+          "x": 0,
+          "y": 0.06,
+          "z": 43.324999999999974
+        },
+        "previousPosition": {
+          "x": 0,
+          "y": 0.06,
+          "z": 43.39999999999998
+        },
+        "grounded": true,
+        "groundState": "grounded",
+        "animation": "walk",
+        "moved": 0.07500000000000284,
+        "dtUsed": 0.016666666666666666,
+        "speed": 4.5000000000001705,
+        "facingYaw": 0,
+        "cameraPosition": [
+          0,
+          2.267609811868403,
+          48.82422371665669
+        ]
+      }
+    },
+    {
+      "name": "camera in play mode through page bridge",
+      "pass": true,
+      "details": "play"
+    },
+    {
+      "name": "sim step cost < 0.5 ms (JS controller+bridge+visual sync)",
+      "pass": true,
+      "details": 0.0713333333345751
+    },
+    {
+      "name": "live render loop advancing on SwiftShader",
+      "pass": true,
+      "details": {
+        "frames": 6,
+        "fps": 0.7454030147950768
+      }
+    },
+    {
+      "name": "window.__perf present with bridge/render samples, assets, first frame",
+      "pass": true,
+      "details": {
+        "version": 1,
+        "perfMode": false,
+        "frames": 100,
+        "fps": 1,
+        "firstFrameMs": 34579,
+        "bridgeMs": {
+          "samples": 15,
+          "mean": 0.06,
+          "p50": 0,
+          "p95": 0.5,
+          "min": 0,
+          "max": 0.5
+        },
+        "simMs": {
+          "samples": 15,
+          "mean": 0.7067,
+          "p50": 0.4,
+          "p95": 2.9,
+          "min": 0.2,
+          "max": 2.9
+        },
+        "renderMs": {
+          "samples": 100,
+          "mean": 109.078,
+          "p50": 1.6,
+          "p95": 5.9,
+          "min": 0.8,
+          "max": 7887.7
+        },
+        "drawCalls": 25,
+        "triangles": 187172,
+        "canvas": [
+          1280,
+          720
+        ],
+        "bridgeQueries": {
+          "blockedQueries": 3124,
+          "circleQueries": 977,
+          "rayQueries": 729,
+          "groundQueries": 812,
+          "spawnCalls": 1,
+          "resolveCalls": 771,
+          "totalQueries": 5642
+        },
+        "assets": {
+          "glbFiles": 20,
+          "glbBytes": 72040900,
+          "npcLevelsLoaded": 8,
+          "npcLevelsTotal": 8,
+          "vehicleModelsLoaded": 10,
+          "activeVehicleInstances": 145
+        },
+        "npcs": {
+          "count": 8,
+          "visibleTriangles": 96892,
+          "loadedLevels": 8,
+          "pendingLoads": 0,
+          "failedLevels": 0,
+          "lods": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "vehicles": {
+          "sourceModelsLoaded": 10,
+          "sourceModelsTotal": 10,
+          "animatedFiles": 10,
+          "embeddedClips": 10,
+          "clipNames": [
+            "Drive forward - basic root motion (wheels fixed)",
+            "Drive forward - basic root motion (wheels fixed)",
+            "Drive forward - basic root motion (wheels fixed)",
+            "Drive forward - basic root motion (wheels fixed)",
+            "Drive forward - basic root motion (wheels fixed)",
+            "Drive forward - basic root motion (wheels fixed)",
+            "Drive forward - basic root motion (wheels fixed)",
+            "Drive forward - basic root motion (wheels fixed)",
+            "Drive forward - basic root motion (wheels fixed)",
+            "Drive forward - basic root motion (wheels fixed)"
+          ],
+          "clipPlayback": "disabled: city traffic simulator owns world-space motion; source clips contain root translation only, wheels fixed",
+          "activeInstances": 145,
+          "totalInstances": 145,
+          "activeTypes": [
+            "bus_dabab",
+            "motorcycle_red",
+            "pickup_shas_red",
+            "pickup_shas_white",
+            "sedan_classic",
+            "sedan_modern",
+            "suv_landcruiser_tan",
+            "taxi",
+            "truck_cargo_ornate",
+            "truck_mini_white"
+          ],
+          "loadedFiles": [
+            "vehicle_01_animated.glb",
+            "vehicle_02_animated.glb",
+            "vehicle_03_animated.glb",
+            "vehicle_04_animated.glb",
+            "vehicle_05_animated.glb",
+            "vehicle_06_animated.glb",
+            "vehicle_07_animated.glb",
+            "vehicle_08_animated.glb",
+            "vehicle_09_animated.glb",
+            "vehicle_10_animated.glb"
+          ]
+        },
+        "player": {
+          "triangles": 15604,
+          "vertices": 9549,
+          "activeClip": "idle",
+          "wrapperPosition": [
+            0,
+            0.06,
+            44
+          ]
+        },
+        "note": "Character render pass + bridge/controller/sim samples (last 300 frames). City pass timing is the engine its own; fps is device/software dependent."
+      }
+    },
+    {
+      "name": "window.__perf assets: player plus eight-roster GLB bytes reported",
+      "pass": true,
+      "details": {
+        "glbFiles": 20,
+        "glbBytes": 72040900
+      }
+    },
+    {
+      "name": "no page errors",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "no console errors (favicon 404 ignored)",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "integration error log empty",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "failures": [],
+  "passed": 95,
+  "total": 95,
+  "finishedAt": "2026-12-31T16:06:03Z"
+}

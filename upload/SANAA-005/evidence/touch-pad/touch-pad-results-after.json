@@ -1,0 +1,2420 @@
+{
+ "page": {
+  "url": "/SANAA-005/city/index.html",
+  "viewport": [
+   390,
+   844
+  ],
+  "deviceScaleFactor": 2,
+  "isMobile": true,
+  "hasTouch": true,
+  "loadSeconds": 12.8,
+  "ready": {
+   "ready": true,
+   "error": null
+  }
+ },
+ "layout_initial": {
+  "viewport": [
+   390,
+   844
+  ],
+  "dpr": 2,
+  "scroll": [
+   0,
+   0
+  ],
+  "docScroll": [
+   390,
+   844
+  ],
+  "canvas": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "canvasBuffer": [
+   780,
+   1688
+  ],
+  "wrap": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "layer": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "layerEqualsCanvas": true,
+  "controlsParent": [
+   "DIV#sanaa005-stick",
+   "DIV#sanaa005-pad",
+   "DIV#sanaa005-layer",
+   "MAIN#viewport-wrap",
+   "BODY"
+  ],
+  "controlsInFrame": true,
+  "pad": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "stick": {
+   "x": 12,
+   "y": 646,
+   "w": 128,
+   "h": 128,
+   "right": 140,
+   "bottom": 774
+  },
+  "knob": {
+   "x": 48,
+   "y": 682,
+   "w": 56,
+   "h": 56,
+   "right": 104,
+   "bottom": 738
+  },
+  "hud": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "hudVisible": false,
+  "perf": null,
+  "dock": {
+   "x": 70,
+   "y": 780,
+   "w": 306,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "bottom": {
+   "x": 14,
+   "y": 780,
+   "w": 362,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "header": {
+   "x": 14,
+   "y": 14,
+   "w": 362,
+   "h": 74.3,
+   "right": 376,
+   "bottom": 88.3
+  },
+  "compass": {
+   "x": 14,
+   "y": 780,
+   "w": 50,
+   "h": 50,
+   "right": 64,
+   "bottom": 830
+  },
+  "controls": [
+   {
+    "key": "stick",
+    "label": "عصا",
+    "id": "sanaa005-stick",
+    "rect": {
+     "x": 12,
+     "y": 646,
+     "w": 128,
+     "h": 128,
+     "right": 140,
+     "bottom": 774
+    },
+    "center": [
+     76,
+     710
+    ],
+    "visible": true,
+    "hit": {
+     "tag": "DIV",
+     "id": "sanaa005-stick",
+     "cls": "",
+     "key": "stick",
+     "text": ""
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   },
+   {
+    "key": "run",
+    "label": "جري",
+    "id": "sanaa005-run",
+    "rect": {
+     "x": 220,
+     "y": 698,
+     "w": 76,
+     "h": 76,
+     "right": 296,
+     "bottom": 774
+    },
+    "center": [
+     258,
+     736
+    ],
+    "visible": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": "sanaa005-run",
+     "cls": ".run",
+     "key": "run",
+     "text": "جري"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   },
+   {
+    "key": "jump",
+    "label": "قفز",
+    "id": "sanaa005-jump",
+    "rect": {
+     "x": 304,
+     "y": 698,
+     "w": 76,
+     "h": 76,
+     "right": 380,
+     "bottom": 774
+    },
+    "center": [
+     342,
+     736
+    ],
+    "visible": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": "sanaa005-jump",
+     "cls": ".jump",
+     "key": "jump",
+     "text": "قفز"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   }
+  ],
+  "presetHits": [
+   {
+    "label": "باب اليمن",
+    "center": [
+     339,
+     805
+    ],
+    "rect": {
+     "x": 306.4,
+     "y": 785,
+     "w": 64.6,
+     "h": 40,
+     "right": 371,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "باب اليمن"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السور",
+    "center": [
+     282,
+     805
+    ],
+    "rect": {
+     "x": 259.6,
+     "y": 785,
+     "w": 44.8,
+     "h": 40,
+     "right": 304.4,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "السور"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "التحرير",
+    "center": [
+     233,
+     805
+    ],
+    "rect": {
+     "x": 208.8,
+     "y": 785,
+     "w": 48.8,
+     "h": 40,
+     "right": 257.6,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "التحرير"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الجامعة",
+    "center": [
+     181,
+     805
+    ],
+    "rect": {
+     "x": 154.3,
+     "y": 785,
+     "w": 52.6,
+     "h": 40,
+     "right": 206.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الجامعة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "المطار",
+    "center": [
+     129,
+     805
+    ],
+    "rect": {
+     "x": 105.8,
+     "y": 785,
+     "w": 46.5,
+     "h": 40,
+     "right": 152.3,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "المطار"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الثورة",
+    "center": [
+     82,
+     805
+    ],
+    "rect": {
+     "x": 61,
+     "y": 785,
+     "w": 42.8,
+     "h": 40,
+     "right": 103.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الثورة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السبعين",
+    "center": [
+     30,
+     805
+    ],
+    "rect": {
+     "x": 0.8,
+     "y": 785,
+     "w": 58.1,
+     "h": 40,
+     "right": 59,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "الصالح",
+    "center": [
+     -26,
+     805
+    ],
+    "rect": {
+     "x": -50.4,
+     "y": 785,
+     "w": 49.2,
+     "h": 40,
+     "right": -1.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "حدة",
+    "center": [
+     -70,
+     805
+    ],
+    "rect": {
+     "x": -87.8,
+     "y": 785,
+     "w": 35.4,
+     "h": 40,
+     "right": -52.4,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "دار الحجر",
+    "center": [
+     -119,
+     805
+    ],
+    "rect": {
+     "x": -148.5,
+     "y": 785,
+     "w": 58.7,
+     "h": 40,
+     "right": -89.8,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "جوي",
+    "center": [
+     -170,
+     805
+    ],
+    "rect": {
+     "x": -189.2,
+     "y": 785,
+     "w": 38.7,
+     "h": 40,
+     "right": -150.5,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "المسقط",
+    "center": [
+     -219,
+     805
+    ],
+    "rect": {
+     "x": -247.8,
+     "y": 785,
+     "w": 56.6,
+     "h": 40,
+     "right": -191.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   }
+  ]
+ },
+ "layout_after_preset": {
+  "viewport": [
+   390,
+   844
+  ],
+  "dpr": 2,
+  "scroll": [
+   0,
+   0
+  ],
+  "docScroll": [
+   390,
+   844
+  ],
+  "canvas": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "canvasBuffer": [
+   780,
+   1688
+  ],
+  "wrap": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "layer": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "layerEqualsCanvas": true,
+  "controlsParent": [
+   "DIV#sanaa005-stick",
+   "DIV#sanaa005-pad",
+   "DIV#sanaa005-layer",
+   "MAIN#viewport-wrap",
+   "BODY"
+  ],
+  "controlsInFrame": true,
+  "pad": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "stick": {
+   "x": 12,
+   "y": 646,
+   "w": 128,
+   "h": 128,
+   "right": 140,
+   "bottom": 774
+  },
+  "knob": {
+   "x": 48,
+   "y": 682,
+   "w": 56,
+   "h": 56,
+   "right": 104,
+   "bottom": 738
+  },
+  "hud": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "hudVisible": false,
+  "perf": null,
+  "dock": {
+   "x": 70,
+   "y": 780,
+   "w": 306,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "bottom": {
+   "x": 14,
+   "y": 780,
+   "w": 362,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "header": {
+   "x": 14,
+   "y": 14,
+   "w": 362,
+   "h": 74.3,
+   "right": 376,
+   "bottom": 88.3
+  },
+  "compass": {
+   "x": 14,
+   "y": 780,
+   "w": 50,
+   "h": 50,
+   "right": 64,
+   "bottom": 830
+  },
+  "controls": [
+   {
+    "key": "stick",
+    "label": "عصا",
+    "id": "sanaa005-stick",
+    "rect": {
+     "x": 12,
+     "y": 646,
+     "w": 128,
+     "h": 128,
+     "right": 140,
+     "bottom": 774
+    },
+    "center": [
+     76,
+     710
+    ],
+    "visible": true,
+    "hit": {
+     "tag": "DIV",
+     "id": "sanaa005-stick",
+     "cls": "",
+     "key": "stick",
+     "text": ""
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   },
+   {
+    "key": "run",
+    "label": "جري",
+    "id": "sanaa005-run",
+    "rect": {
+     "x": 220,
+     "y": 698,
+     "w": 76,
+     "h": 76,
+     "right": 296,
+     "bottom": 774
+    },
+    "center": [
+     258,
+     736
+    ],
+    "visible": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": "sanaa005-run",
+     "cls": ".run",
+     "key": "run",
+     "text": "جري"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   },
+   {
+    "key": "jump",
+    "label": "قفز",
+    "id": "sanaa005-jump",
+    "rect": {
+     "x": 304,
+     "y": 698,
+     "w": 76,
+     "h": 76,
+     "right": 380,
+     "bottom": 774
+    },
+    "center": [
+     342,
+     736
+    ],
+    "visible": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": "sanaa005-jump",
+     "cls": ".jump",
+     "key": "jump",
+     "text": "قفز"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   }
+  ],
+  "presetHits": [
+   {
+    "label": "باب اليمن",
+    "center": [
+     339,
+     805
+    ],
+    "rect": {
+     "x": 306.4,
+     "y": 785,
+     "w": 64.6,
+     "h": 40,
+     "right": 371,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "باب اليمن"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السور",
+    "center": [
+     282,
+     805
+    ],
+    "rect": {
+     "x": 259.6,
+     "y": 785,
+     "w": 44.8,
+     "h": 40,
+     "right": 304.4,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "السور"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "التحرير",
+    "center": [
+     233,
+     805
+    ],
+    "rect": {
+     "x": 208.8,
+     "y": 785,
+     "w": 48.8,
+     "h": 40,
+     "right": 257.6,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "التحرير"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الجامعة",
+    "center": [
+     181,
+     805
+    ],
+    "rect": {
+     "x": 154.3,
+     "y": 785,
+     "w": 52.6,
+     "h": 40,
+     "right": 206.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الجامعة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "المطار",
+    "center": [
+     129,
+     805
+    ],
+    "rect": {
+     "x": 105.8,
+     "y": 785,
+     "w": 46.5,
+     "h": 40,
+     "right": 152.3,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "المطار"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الثورة",
+    "center": [
+     82,
+     805
+    ],
+    "rect": {
+     "x": 61,
+     "y": 785,
+     "w": 42.8,
+     "h": 40,
+     "right": 103.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الثورة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السبعين",
+    "center": [
+     30,
+     805
+    ],
+    "rect": {
+     "x": 0.8,
+     "y": 785,
+     "w": 58.1,
+     "h": 40,
+     "right": 59,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "الصالح",
+    "center": [
+     -26,
+     805
+    ],
+    "rect": {
+     "x": -50.4,
+     "y": 785,
+     "w": 49.2,
+     "h": 40,
+     "right": -1.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "حدة",
+    "center": [
+     -70,
+     805
+    ],
+    "rect": {
+     "x": -87.8,
+     "y": 785,
+     "w": 35.4,
+     "h": 40,
+     "right": -52.4,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "دار الحجر",
+    "center": [
+     -119,
+     805
+    ],
+    "rect": {
+     "x": -148.5,
+     "y": 785,
+     "w": 58.7,
+     "h": 40,
+     "right": -89.8,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "جوي",
+    "center": [
+     -170,
+     805
+    ],
+    "rect": {
+     "x": -189.2,
+     "y": 785,
+     "w": 38.7,
+     "h": 40,
+     "right": -150.5,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "المسقط",
+    "center": [
+     -219,
+     805
+    ],
+    "rect": {
+     "x": -247.8,
+     "y": 785,
+     "w": 56.6,
+     "h": 40,
+     "right": -191.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   }
+  ]
+ },
+ "layout_host_sim": {
+  "viewport": [
+   390,
+   844
+  ],
+  "dpr": 2,
+  "scroll": [
+   0,
+   0
+  ],
+  "docScroll": [
+   390,
+   844
+  ],
+  "canvas": {
+   "x": 48,
+   "y": 0,
+   "w": 342,
+   "h": 560,
+   "right": 390,
+   "bottom": 560
+  },
+  "canvasBuffer": [
+   780,
+   1688
+  ],
+  "wrap": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1995,
+   "right": 390,
+   "bottom": 1995
+  },
+  "layer": {
+   "x": 48,
+   "y": 0,
+   "w": 342,
+   "h": 560,
+   "right": 390,
+   "bottom": 560
+  },
+  "layerEqualsCanvas": true,
+  "controlsParent": [
+   "DIV#sanaa005-stick",
+   "DIV#sanaa005-pad",
+   "DIV#sanaa005-layer",
+   "MAIN#viewport-wrap",
+   "BODY"
+  ],
+  "controlsInFrame": true,
+  "pad": {
+   "x": 48,
+   "y": 0,
+   "w": 342,
+   "h": 560,
+   "right": 390,
+   "bottom": 560
+  },
+  "stick": {
+   "x": 60,
+   "y": 362,
+   "w": 128,
+   "h": 128,
+   "right": 188,
+   "bottom": 490
+  },
+  "knob": {
+   "x": 96,
+   "y": 398,
+   "w": 56,
+   "h": 56,
+   "right": 152,
+   "bottom": 454
+  },
+  "hud": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "hudVisible": false,
+  "perf": null,
+  "dock": {
+   "x": 70,
+   "y": 780,
+   "w": 306,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "bottom": {
+   "x": 14,
+   "y": 780,
+   "w": 362,
+   "h": 50,
+   "right": 376,
+   "bottom": 830
+  },
+  "header": {
+   "x": 14,
+   "y": 14,
+   "w": 362,
+   "h": 74.3,
+   "right": 376,
+   "bottom": 88.3
+  },
+  "compass": {
+   "x": 14,
+   "y": 780,
+   "w": 50,
+   "h": 50,
+   "right": 64,
+   "bottom": 830
+  },
+  "controls": [
+   {
+    "key": "stick",
+    "label": "عصا",
+    "id": "sanaa005-stick",
+    "rect": {
+     "x": 60,
+     "y": 362,
+     "w": 128,
+     "h": 128,
+     "right": 188,
+     "bottom": 490
+    },
+    "center": [
+     124,
+     426
+    ],
+    "visible": true,
+    "hit": {
+     "tag": "DIV",
+     "id": "sanaa005-stick",
+     "cls": "",
+     "key": "stick",
+     "text": ""
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   },
+   {
+    "key": "run",
+    "label": "جري",
+    "id": "sanaa005-run",
+    "rect": {
+     "x": 220,
+     "y": 414,
+     "w": 76,
+     "h": 76,
+     "right": 296,
+     "bottom": 490
+    },
+    "center": [
+     258,
+     452
+    ],
+    "visible": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": "sanaa005-run",
+     "cls": ".run",
+     "key": "run",
+     "text": "جري"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   },
+   {
+    "key": "jump",
+    "label": "قفز",
+    "id": "sanaa005-jump",
+    "rect": {
+     "x": 304,
+     "y": 414,
+     "w": 76,
+     "h": 76,
+     "right": 380,
+     "bottom": 490
+    },
+    "center": [
+     342,
+     452
+    ],
+    "visible": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": "sanaa005-jump",
+     "cls": ".jump",
+     "key": "jump",
+     "text": "قفز"
+    },
+    "hitIsSelf": true,
+    "inCanvas": true
+   }
+  ],
+  "presetHits": [
+   {
+    "label": "باب اليمن",
+    "center": [
+     339,
+     805
+    ],
+    "rect": {
+     "x": 306.4,
+     "y": 785,
+     "w": 64.6,
+     "h": 40,
+     "right": 371,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "باب اليمن"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السور",
+    "center": [
+     282,
+     805
+    ],
+    "rect": {
+     "x": 259.6,
+     "y": 785,
+     "w": 44.8,
+     "h": 40,
+     "right": 304.4,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "السور"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "التحرير",
+    "center": [
+     233,
+     805
+    ],
+    "rect": {
+     "x": 208.8,
+     "y": 785,
+     "w": 48.8,
+     "h": 40,
+     "right": 257.6,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "التحرير"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الجامعة",
+    "center": [
+     181,
+     805
+    ],
+    "rect": {
+     "x": 154.3,
+     "y": 785,
+     "w": 52.6,
+     "h": 40,
+     "right": 206.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الجامعة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "المطار",
+    "center": [
+     129,
+     805
+    ],
+    "rect": {
+     "x": 105.8,
+     "y": 785,
+     "w": 46.5,
+     "h": 40,
+     "right": 152.3,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "المطار"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "الثورة",
+    "center": [
+     82,
+     805
+    ],
+    "rect": {
+     "x": 61,
+     "y": 785,
+     "w": 42.8,
+     "h": 40,
+     "right": 103.8,
+     "bottom": 825
+    },
+    "inDockView": true,
+    "hit": {
+     "tag": "BUTTON",
+     "id": null,
+     "cls": ".preset-btn",
+     "key": null,
+     "text": "الثورة"
+    },
+    "hitIsSelf": true
+   },
+   {
+    "label": "السبعين",
+    "center": [
+     30,
+     805
+    ],
+    "rect": {
+     "x": 0.8,
+     "y": 785,
+     "w": 58.1,
+     "h": 40,
+     "right": 59,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "الصالح",
+    "center": [
+     -26,
+     805
+    ],
+    "rect": {
+     "x": -50.4,
+     "y": 785,
+     "w": 49.2,
+     "h": 40,
+     "right": -1.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "حدة",
+    "center": [
+     -70,
+     805
+    ],
+    "rect": {
+     "x": -87.8,
+     "y": 785,
+     "w": 35.4,
+     "h": 40,
+     "right": -52.4,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "دار الحجر",
+    "center": [
+     -119,
+     805
+    ],
+    "rect": {
+     "x": -148.5,
+     "y": 785,
+     "w": 58.7,
+     "h": 40,
+     "right": -89.8,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "جوي",
+    "center": [
+     -170,
+     805
+    ],
+    "rect": {
+     "x": -189.2,
+     "y": 785,
+     "w": 38.7,
+     "h": 40,
+     "right": -150.5,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   },
+   {
+    "label": "المسقط",
+    "center": [
+     -219,
+     805
+    ],
+    "rect": {
+     "x": -247.8,
+     "y": 785,
+     "w": 56.6,
+     "h": 40,
+     "right": -191.2,
+     "bottom": 825
+    },
+    "inDockView": false,
+    "hit": null,
+    "hitIsSelf": null
+   }
+  ]
+ },
+ "layout_restored": {
+  "layer": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "canvas": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "layerEqualsCanvas": true,
+  "stick": {
+   "x": 12,
+   "y": 646,
+   "w": 128,
+   "h": 128,
+   "right": 140,
+   "bottom": 774
+  }
+ },
+ "perf": {
+  "typeofPerf": "object",
+  "isObject": true,
+  "keys": [
+   "version",
+   "frames",
+   "fps",
+   "drawCalls",
+   "triangles",
+   "bridgeMsLast",
+   "renderMsLast",
+   "firstFrameMs",
+   "get"
+  ],
+  "hasGet": true,
+  "live": {
+   "frames": 232,
+   "fps": 0,
+   "drawCalls": 12,
+   "triangles": 346619,
+   "bridgeMsLast": 0.1,
+   "renderMsLast": 0.6,
+   "firstFrameMs": 12758
+  },
+  "messageReply": {
+   "version": 1,
+   "perfMode": false,
+   "frames": 234,
+   "fps": 0,
+   "firstFrameMs": 12758,
+   "bridgeMs": {
+    "samples": 234,
+    "mean": 0.0521,
+    "p50": 0,
+    "p95": 0.2,
+    "min": 0,
+    "max": 1.2
+   },
+   "simMs": {
+    "samples": 234,
+    "mean": 0.6175,
+    "p50": 0.4,
+    "p95": 1.2,
+    "min": 0.2,
+    "max": 15
+   },
+   "renderMs": {
+    "samples": 234,
+    "mean": 34.0235,
+    "p50": 0.7,
+    "p95": 3.5,
+    "min": 0.4,
+    "max": 2767.2
+   },
+   "drawCalls": 12,
+   "triangles": 346619,
+   "canvas": [
+    780,
+    1688
+   ],
+   "bridgeQueries": {
+    "blockedQueries": 933,
+    "circleQueries": 226,
+    "rayQueries": 184,
+    "groundQueries": 253,
+    "spawnCalls": 1,
+    "resolveCalls": 226,
+    "totalQueries": 1596
+   },
+   "assets": {
+    "glbFiles": 16,
+    "glbBytes": 37419816,
+    "npcLevelsLoaded": 15,
+    "npcLevelsTotal": 30
+   },
+   "npcs": {
+    "count": 10,
+    "visibleTriangles": 331015,
+    "loadedLevels": 15,
+    "pendingLoads": 0,
+    "failedLevels": 0,
+    "lods": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "player": {
+    "triangles": 15604,
+    "vertices": 9549,
+    "activeClip": "idle",
+    "wrapperPosition": [
+     0,
+     0.06,
+     42.64999999999995
+    ]
+   },
+   "note": "Character render pass + bridge/controller/sim samples (last 300 frames). City pass timing is the engine its own; fps is device/software dependent."
+  },
+  "snapshot": {
+   "version": 1,
+   "perfMode": false,
+   "frames": 233,
+   "fps": 0,
+   "drawCalls": 12,
+   "triangles": 346619,
+   "firstFrameMs": 12758,
+   "canvas": [
+    780,
+    1688
+   ],
+   "assets": {
+    "glbFiles": 16,
+    "glbBytes": 37419816,
+    "npcLevelsLoaded": 15,
+    "npcLevelsTotal": 30
+   }
+  }
+ },
+ "perf_panel": {
+  "perf": {
+   "x": 10,
+   "y": 94,
+   "w": 296.2,
+   "h": 99.2,
+   "right": 306.2,
+   "bottom": 193.2
+  },
+  "canvas": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "header": {
+   "x": 14,
+   "y": 14,
+   "w": 362,
+   "h": 74.3,
+   "right": 376,
+   "bottom": 88.3
+  },
+  "stick": {
+   "x": 12,
+   "y": 646,
+   "w": 128,
+   "h": 128,
+   "right": 140,
+   "bottom": 774
+  }
+ },
+ "summary": {
+  "label": "after",
+  "checks": 51,
+  "passed": 51,
+  "failed": 0,
+  "failures": [],
+  "seconds": 663.6,
+  "quick": false
+ },
+ "check_log": [
+  {
+   "name": "page ready on 390x844 touch viewport",
+   "pass": true,
+   "details": {
+    "ready": true,
+    "error": null
+   }
+  },
+  {
+   "name": "[before-dock] three touch controls present (stick + جري + قفز)",
+   "pass": true,
+   "details": {
+    "controls": [
+     [
+      "stick",
+      "عصا",
+      true
+     ],
+     [
+      "run",
+      "جري",
+      true
+     ],
+     [
+      "jump",
+      "قفز",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "name": "[before-dock] control layer is anchored inside the game frame (#viewport-wrap)",
+   "pass": true,
+   "details": {
+    "parent": [
+     "DIV#sanaa005-stick",
+     "DIV#sanaa005-pad",
+     "DIV#sanaa005-layer",
+     "MAIN#viewport-wrap",
+     "BODY"
+    ],
+    "inFrame": true
+   }
+  },
+  {
+   "name": "[before-dock] layer box equals canvas box",
+   "pass": true,
+   "details": {
+    "layer": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "right": 390,
+     "bottom": 844
+    },
+    "canvas": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "right": 390,
+     "bottom": 844
+    }
+   }
+  },
+  {
+   "name": "[before-dock] canvas fills the 390x844 viewport",
+   "pass": true,
+   "details": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 844,
+    "right": 390,
+    "bottom": 844
+   }
+  },
+  {
+   "name": "[before-dock] no page scroll",
+   "pass": true,
+   "details": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "[before-dock] all three controls lie inside the canvas / viewport",
+   "pass": true,
+   "details": {
+    "outside": []
+   }
+  },
+  {
+   "name": "[before-dock] every control is at least 44x44 px",
+   "pass": true,
+   "details": {
+    "small": []
+   }
+  },
+  {
+   "name": "[before-dock] stick is 128x128 and جري/قفز are 76x76",
+   "pass": true,
+   "details": {
+    "stick": [
+     128,
+     128
+    ],
+    "run": [
+     76,
+     76
+    ],
+    "jump": [
+     76,
+     76
+    ]
+   }
+  },
+  {
+   "name": "[before-dock] controls do not overlap each other",
+   "pass": true,
+   "details": {
+    "overlaps": []
+   }
+  },
+  {
+   "name": "[before-dock] controls do not overlap the landmark dock / bottom HUD / compass / header",
+   "pass": true,
+   "details": {
+    "stick": {
+     "x": 12,
+     "y": 646,
+     "w": 128,
+     "h": 128,
+     "right": 140,
+     "bottom": 774
+    },
+    "dock": {
+     "x": 70,
+     "y": 780,
+     "w": 306,
+     "h": 50,
+     "right": 376,
+     "bottom": 830
+    },
+    "bottom": {
+     "x": 14,
+     "y": 780,
+     "w": 362,
+     "h": 50,
+     "right": 376,
+     "bottom": 830
+    },
+    "header": {
+     "x": 14,
+     "y": 14,
+     "w": 362,
+     "h": 74.3,
+     "right": 376,
+     "bottom": 88.3
+    },
+    "compass": {
+     "x": 14,
+     "y": 780,
+     "w": 50,
+     "h": 50,
+     "right": 64,
+     "bottom": 830
+    }
+   }
+  },
+  {
+   "name": "[before-dock] HUD diagnostic line hidden on the phone width (no overlap with the controls)",
+   "pass": true,
+   "details": {
+    "hudVisible": false,
+    "hud": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0
+    }
+   }
+  },
+  {
+   "name": "[before-dock] elementFromPoint at each control centre returns that control (3/3)",
+   "pass": true,
+   "details": {
+    "misses": []
+   }
+  },
+  {
+   "name": "[before-dock] visible landmark dock buttons stay reachable (elementFromPoint)",
+   "pass": true,
+   "details": {
+    "visible": [
+     "باب اليمن",
+     "السور",
+     "التحرير",
+     "الجامعة",
+     "المطار",
+     "الثورة"
+    ],
+    "misses": []
+   }
+  },
+  {
+   "name": "[before-dock] baseline snapshot at spawn available",
+   "pass": true,
+   "details": {
+    "ok": true,
+    "reason": null,
+    "position": {
+     "x": 0,
+     "y": 0.06,
+     "z": 44
+    },
+    "previousPosition": {
+     "x": 0,
+     "y": 0.06,
+     "z": 44
+    },
+    "grounded": true,
+    "groundState": "grounded",
+    "animation": "idle",
+    "moved": 0,
+    "dtUsed": 0.016666666666666666,
+    "speed": 0,
+    "facingYaw": 0,
+    "cameraPosition": [
+     0,
+     2.267609811868403,
+     49.499223716656715
+    ]
+   }
+  },
+  {
+   "name": "[before-dock] stick up moves the player forward (-Z) at walk speed (≈4.5 m/s)",
+   "pass": true,
+   "details": {
+    "disp": {
+     "dx": 0,
+     "dz": -0.225,
+     "dy": 0.0
+    },
+    "speed": 4.5000000000001705
+   }
+  },
+  {
+   "name": "[before-dock] stick down moves the player backward (+Z)",
+   "pass": true,
+   "details": {
+    "disp": {
+     "dx": 0.0,
+     "dz": 0.225,
+     "dy": 0.0
+    },
+    "speed": 4.5000000000001705
+   }
+  },
+  {
+   "name": "[before-dock] stick left strafes and turns the player (dx < 0)",
+   "pass": true,
+   "details": {
+    "disp": {
+     "dx": -0.225,
+     "dz": 0.0,
+     "dy": 0.0
+    },
+    "deltaFacing": -1.571
+   }
+  },
+  {
+   "name": "[before-dock] stick right strafes and turns the player (dx > 0)",
+   "pass": true,
+   "details": {
+    "disp": {
+     "dx": 0.225,
+     "dz": 0.0,
+     "dy": 0.0
+    },
+    "deltaFacing": 1.571
+   }
+  },
+  {
+   "name": "[before-dock] stick left and right turn in opposite directions",
+   "pass": true,
+   "details": {
+    "left": {
+     "disp": {
+      "dx": -0.225,
+      "dz": 0.0,
+      "dy": 0.0
+     },
+     "deltaFacing": -1.571
+    },
+    "right": {
+     "disp": {
+      "dx": 0.225,
+      "dz": 0.0,
+      "dy": 0.0
+     },
+     "deltaFacing": 1.571
+    }
+   }
+  },
+  {
+   "name": "[before-dock] stick diagonal (up-right) moves on both axes (≈45°)",
+   "pass": true,
+   "details": {
+    "disp": {
+     "dx": 0.159,
+     "dz": -0.159,
+     "dy": 0.0
+    },
+    "facing": 0.7853975639701296
+   }
+  },
+  {
+   "name": "[before-dock] stick is relative to the camera (camera yaw π/2 → stick up moves +X)",
+   "pass": true,
+   "details": {
+    "disp": {
+     "dx": 0.225,
+     "dz": 0,
+     "dy": 0.0
+    },
+    "speed": 4.499999999999997
+   }
+  },
+  {
+   "name": "[before-dock] stick knob follows the finger (up) and returns to centre on release",
+   "pass": true,
+   "details": {
+    "during": {
+     "dx": 0,
+     "dy": -36,
+     "on": true
+    },
+    "after": {
+     "dx": 0,
+     "dy": 0,
+     "on": false
+    },
+    "stickDuring": {
+     "active": true,
+     "x": 0,
+     "y": -1,
+     "mag": 1
+    },
+    "stickAfter": {
+     "active": false,
+     "x": 0,
+     "y": 0,
+     "mag": 0
+    }
+   }
+  },
+  {
+   "name": "[before-dock] «جري» held with the stick raises the speed to run (≈9.0 m/s, > 6.5)",
+   "pass": true,
+   "details": {
+    "speed": 8.999999999999915,
+    "onButtons": [
+     "جري"
+    ]
+   }
+  },
+  {
+   "name": "[before-dock] two-finger touch lights «جري» while the stick is held",
+   "pass": true,
+   "details": {
+    "onButtons": [
+     "جري"
+    ]
+   }
+  },
+  {
+   "name": "[before-dock] «قفز» lifts the player off the ground (y rises ≥ 0.4 m, grounded false)",
+   "pass": true,
+   "details": {
+    "startY": 0.06,
+    "maxY": 1.3849999999999993,
+    "airborne": true
+   }
+  },
+  {
+   "name": "[before-dock] player lands back on the ground after the jump",
+   "pass": true,
+   "details": {
+    "y": 0.06,
+    "grounded": true,
+    "y0": 0.06
+   }
+  },
+  {
+   "name": "[after-dock] three touch controls present (stick + جري + قفز)",
+   "pass": true,
+   "details": {
+    "controls": [
+     [
+      "stick",
+      "عصا",
+      true
+     ],
+     [
+      "run",
+      "جري",
+      true
+     ],
+     [
+      "jump",
+      "قفز",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "name": "[after-dock] control layer is anchored inside the game frame (#viewport-wrap)",
+   "pass": true,
+   "details": {
+    "parent": [
+     "DIV#sanaa005-stick",
+     "DIV#sanaa005-pad",
+     "DIV#sanaa005-layer",
+     "MAIN#viewport-wrap",
+     "BODY"
+    ],
+    "inFrame": true
+   }
+  },
+  {
+   "name": "[after-dock] layer box equals canvas box",
+   "pass": true,
+   "details": {
+    "layer": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "right": 390,
+     "bottom": 844
+    },
+    "canvas": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "right": 390,
+     "bottom": 844
+    }
+   }
+  },
+  {
+   "name": "[after-dock] canvas fills the 390x844 viewport",
+   "pass": true,
+   "details": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 844,
+    "right": 390,
+    "bottom": 844
+   }
+  },
+  {
+   "name": "[after-dock] no page scroll",
+   "pass": true,
+   "details": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "[after-dock] all three controls lie inside the canvas / viewport",
+   "pass": true,
+   "details": {
+    "outside": []
+   }
+  },
+  {
+   "name": "[after-dock] every control is at least 44x44 px",
+   "pass": true,
+   "details": {
+    "small": []
+   }
+  },
+  {
+   "name": "[after-dock] stick is 128x128 and جري/قفز are 76x76",
+   "pass": true,
+   "details": {
+    "stick": [
+     128,
+     128
+    ],
+    "run": [
+     76,
+     76
+    ],
+    "jump": [
+     76,
+     76
+    ]
+   }
+  },
+  {
+   "name": "[after-dock] controls do not overlap each other",
+   "pass": true,
+   "details": {
+    "overlaps": []
+   }
+  },
+  {
+   "name": "[after-dock] controls do not overlap the landmark dock / bottom HUD / compass / header",
+   "pass": true,
+   "details": {
+    "stick": {
+     "x": 12,
+     "y": 646,
+     "w": 128,
+     "h": 128,
+     "right": 140,
+     "bottom": 774
+    },
+    "dock": {
+     "x": 70,
+     "y": 780,
+     "w": 306,
+     "h": 50,
+     "right": 376,
+     "bottom": 830
+    },
+    "bottom": {
+     "x": 14,
+     "y": 780,
+     "w": 362,
+     "h": 50,
+     "right": 376,
+     "bottom": 830
+    },
+    "header": {
+     "x": 14,
+     "y": 14,
+     "w": 362,
+     "h": 74.3,
+     "right": 376,
+     "bottom": 88.3
+    },
+    "compass": {
+     "x": 14,
+     "y": 780,
+     "w": 50,
+     "h": 50,
+     "right": 64,
+     "bottom": 830
+    }
+   }
+  },
+  {
+   "name": "[after-dock] HUD diagnostic line hidden on the phone width (no overlap with the controls)",
+   "pass": true,
+   "details": {
+    "hudVisible": false,
+    "hud": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0
+    }
+   }
+  },
+  {
+   "name": "[after-dock] elementFromPoint at each control centre returns that control (3/3)",
+   "pass": true,
+   "details": {
+    "misses": []
+   }
+  },
+  {
+   "name": "[after-dock] visible landmark dock buttons stay reachable (elementFromPoint)",
+   "pass": true,
+   "details": {
+    "visible": [
+     "باب اليمن",
+     "السور",
+     "التحرير",
+     "الجامعة",
+     "المطار",
+     "الثورة"
+    ],
+    "misses": []
+   }
+  },
+  {
+   "name": "landmark dock click registered (preset button pressed)",
+   "pass": true,
+   "details": {
+    "pressed": "السور"
+   }
+  },
+  {
+   "name": "after dock click: stick up still moves the player",
+   "pass": true,
+   "details": {
+    "position": {
+     "x": 0,
+     "y": 0.06,
+     "z": 43.54999999999998
+    }
+   }
+  },
+  {
+   "name": "host geometry (frame 1995 px, canvas 342x560): controls stay inside the canvas",
+   "pass": true,
+   "details": {
+    "canvas": {
+     "x": 48,
+     "y": 0,
+     "w": 342,
+     "h": 560,
+     "right": 390,
+     "bottom": 560
+    },
+    "layer": {
+     "x": 48,
+     "y": 0,
+     "w": 342,
+     "h": 560,
+     "right": 390,
+     "bottom": 560
+    },
+    "stick": {
+     "x": 60,
+     "y": 362,
+     "w": 128,
+     "h": 128,
+     "right": 188,
+     "bottom": 490
+    }
+   }
+  },
+  {
+   "name": "host geometry: elementFromPoint at all three centres still returns the control (3/3)",
+   "pass": true,
+   "details": {
+    "misses": []
+   }
+  },
+  {
+   "name": "host geometry removed: layer returns to the full canvas box",
+   "pass": true,
+   "details": {
+    "layer": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "right": 390,
+     "bottom": 844
+    },
+    "canvas": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 844,
+     "right": 390,
+     "bottom": 844
+    }
+   }
+  },
+  {
+   "name": "window.__perf exists on the game page window (object, non-null)",
+   "pass": true,
+   "details": {
+    "typeof": "object",
+    "keys": [
+     "version",
+     "frames",
+     "fps",
+     "drawCalls",
+     "triangles",
+     "bridgeMsLast",
+     "renderMsLast",
+     "firstFrameMs",
+     "get"
+    ]
+   }
+  },
+  {
+   "name": "window.__perf.get() returns a live snapshot (frames > 0, canvas set)",
+   "pass": true,
+   "details": {
+    "frames": 233,
+    "canvas": [
+     780,
+     1688
+    ]
+   }
+  },
+  {
+   "name": "sanaa005:perf:request postMessage is answered with a snapshot",
+   "pass": true,
+   "details": {
+    "reply": {
+     "version": 1,
+     "perfMode": false,
+     "frames": 234,
+     "fps": 0,
+     "firstFrameMs": 12758,
+     "bridgeMs": {
+      "samples": 234,
+      "mean": 0.0521,
+      "p50": 0,
+      "p95": 0.2,
+      "min": 0,
+      "max": 1.2
+     },
+     "simMs": {
+      "samples": 234,
+      "mean": 0.6175,
+      "p50": 0.4,
+      "p95": 1.2,
+      "min": 0.2,
+      "max": 15
+     },
+     "renderMs": {
+      "samples": 234,
+      "mean": 34.0235,
+      "p50": 0.7,
+      "p95": 3.5,
+      "min": 0.4,
+      "max": 2767.2
+     },
+     "drawCalls": 12,
+     "triangles": 346619,
+     "canvas": [
+      780,
+      1688
+     ],
+     "bridgeQueries": {
+      "blockedQueries": 933,
+      "circleQueries": 226,
+      "rayQueries": 184,
+      "groundQueries": 253,
+      "spawnCalls": 1,
+      "resolveCalls": 226,
+      "totalQueries": 1596
+     },
+     "assets": {
+      "glbFiles": 16,
+      "glbBytes": 37419816,
+      "npcLevelsLoaded": 15,
+      "npcLevelsTotal": 30
+     },
+     "npcs": {
+      "count": 10,
+      "visibleTriangles": 331015,
+      "loadedLevels": 15,
+      "pendingLoads": 0,
+      "failedLevels": 0,
+      "lods": [
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "player": {
+      "triangles": 15604,
+      "vertices": 9549,
+      "activeClip": "idle",
+      "wrapperPosition": [
+       0,
+       0.06,
+       42.64999999999995
+      ]
+     },
+     "note": "Character render pass + bridge/controller/sim samples (last 300 frames). City pass timing is the engine its own; fps is device/software dependent."
+    }
+   }
+  },
+  {
+   "name": "no page errors / console errors / failed requests on the game page",
+   "pass": true,
+   "details": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "http4xx": []
+   }
+  },
+  {
+   "name": "?perf=1 page ready",
+   "pass": true,
+   "details": {
+    "ready": true,
+    "error": null
+   }
+  },
+  {
+   "name": "?perf=1 perf panel sits inside the canvas and overlaps stick/run/jump/header/dock",
+   "pass": true,
+   "details": {
+    "panel": {
+     "x": 10,
+     "y": 94,
+     "w": 296.2,
+     "h": 99.2,
+     "right": 306.2,
+     "bottom": 193.2
+    },
+    "header": {
+     "x": 14,
+     "y": 14,
+     "w": 362,
+     "h": 74.3,
+     "right": 376,
+     "bottom": 88.3
+    },
+    "stick": {
+     "x": 12,
+     "y": 646,
+     "w": 128,
+     "h": 128,
+     "right": 140,
+     "bottom": 774
+    }
+   }
+  }
+ ]
+}
