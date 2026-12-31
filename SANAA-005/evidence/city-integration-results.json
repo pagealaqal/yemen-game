@@ -9,7 +9,7 @@
   },
   "page": {
     "url": "SANAA-005/city/index.html",
-    "readySeconds": 9.4,
+    "readySeconds": 9.3,
     "ready": {
       "ready": true,
       "error": null
@@ -26,7 +26,7 @@
       ],
       "bridgeVersion": "1.0.0",
       "glbPath": "assets/sanaa-003-player-rigged-v8.glb",
-      "loadMs": 4195,
+      "loadMs": 4010,
       "world": {
         "obstacles": 2505,
         "surfaces": 82,
@@ -43,10 +43,10 @@
           "surfaceNodes": 2337,
           "largeObstacles": 0,
           "largeSurfaces": 2,
-          "buildMs": 2.899999998509884
+          "buildMs": 5.199999999254942
         },
-        "buildMs": 2.899999998509884,
-        "initMs": 6334,
+        "buildMs": 5.199999999254942,
+        "initMs": 6114,
         "spawn": {
           "x": 0,
           "y": 0.06,
@@ -445,8 +445,8 @@
     "surfaces": 82,
     "spawns": 263,
     "boxesRecorded": 2505,
-    "buildMs": 2.899999998509884,
-    "initMs": 6334,
+    "buildMs": 5.199999999254942,
+    "initMs": 6114,
     "spawn": {
       "x": 0,
       "y": 0.06,
@@ -855,19 +855,19 @@
   },
   "render": {
     "playerBox": {
-      "minX": 521.6427073885117,
-      "maxX": 756.7708446656285,
-      "minY": 256.1994580021175,
-      "maxY": 559.510404017139,
+      "minX": 520.9157757909142,
+      "maxX": 757.520520147886,
+      "minY": 255.92952594339283,
+      "maxY": 559.5869366356197,
       "worldMin": [
-        -0.3674611864500886,
-        0.05999999193136929,
-        43.78538898755494
+        -0.36961696268269706,
+        0.059999994523822875,
+        43.786795797776946
       ],
       "worldMax": [
-        0.36253577770201445,
-        1.79863746291363,
-        44.21377662484552
+        0.36476349406018266,
+        1.8003570341846085,
+        44.214916064839194
       ]
     },
     "npcBoxes": [
@@ -896,16 +896,16 @@
     ],
     "screenshotStats": {
       "mean": [
-        89.55,
-        66.74,
-        49.5
+        89.37,
+        66.49,
+        49.1
       ],
-      "std": 82.36,
-      "colors": 23955
+      "std": 81.19,
+      "colors": 23769
     },
-    "playerDiffPixels": 48785,
-    "playerBoxArea": 82365,
-    "npcDiffPixels": 8168,
+    "playerDiffPixels": 51847,
+    "playerBoxArea": 83268,
+    "npcDiffPixels": 7481,
     "npcBox": [
       236,
       211,
@@ -1040,12 +1040,12 @@
       "position": {
         "x": 0,
         "y": 0.06,
-        "z": 43.474399999999775
+        "z": 43.47529999999983
       },
       "previousPosition": {
         "x": 0,
         "y": 0.06,
-        "z": 43.54939999999978
+        "z": 43.55029999999983
       },
       "grounded": true,
       "groundState": "grounded",
@@ -1057,7 +1057,7 @@
       "cameraPosition": [
         0,
         2.267609811868403,
-        48.97362371665649
+        48.97452371665654
       ]
     },
     "after": {
@@ -1066,12 +1066,12 @@
       "position": {
         "x": 0,
         "y": 0.06,
-        "z": 43.24939999999977
+        "z": 43.25029999999982
       },
       "previousPosition": {
         "x": 0,
         "y": 0.06,
-        "z": 43.24939999999977
+        "z": 43.25029999999982
       },
       "grounded": true,
       "groundState": "grounded",
@@ -1083,18 +1083,100 @@
       "cameraPosition": [
         0,
         2.267609811868403,
-        48.74862371665648
+        48.74952371665653
       ]
     },
-    "framesBefore": 186,
-    "framesDuring": 189,
-    "framesAfter": 193
+    "framesBefore": 191,
+    "framesDuring": 194,
+    "framesAfter": 198
   },
   "perf": {
-    "simStepMs": 0.12,
-    "swiftshaderFps": 0.41,
+    "simStepMs": 0.1135,
+    "swiftshaderFps": 0.38,
     "drawCalls": 12,
-    "note": "SwiftShader CPU rasterizer in the sandbox; NOT phone GPU performance"
+    "note": "SwiftShader CPU rasterizer in the sandbox; NOT phone GPU performance",
+    "windowPerf": {
+      "version": 1,
+      "perfMode": false,
+      "frames": 208,
+      "fps": 0,
+      "firstFrameMs": 14473,
+      "bridgeMs": {
+        "samples": 35,
+        "mean": 0.0314,
+        "p50": 0,
+        "p95": 0.2,
+        "min": 0,
+        "max": 0.3
+      },
+      "simMs": {
+        "samples": 35,
+        "mean": 0.4829,
+        "p50": 0.3,
+        "p95": 1.2,
+        "min": 0.2,
+        "max": 3.3
+      },
+      "renderMs": {
+        "samples": 208,
+        "mean": 75.9548,
+        "p50": 0.8,
+        "p95": 4.6,
+        "min": 0.2,
+        "max": 3041.1
+      },
+      "drawCalls": 12,
+      "triangles": 312329,
+      "canvas": [
+        1280,
+        720
+      ],
+      "bridgeQueries": {
+        "blockedQueries": 3133,
+        "circleQueries": 978,
+        "rayQueries": 730,
+        "groundQueries": 819,
+        "spawnCalls": 1,
+        "resolveCalls": 772,
+        "totalQueries": 5660
+      },
+      "assets": {
+        "glbFiles": 32,
+        "glbBytes": 68150328,
+        "npcLevelsLoaded": 30,
+        "npcLevelsTotal": 30
+      },
+      "npcs": {
+        "count": 10,
+        "visibleTriangles": 296725,
+        "loadedLevels": 30,
+        "pendingLoads": 0,
+        "failedLevels": 0,
+        "lods": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "player": {
+        "triangles": 15604,
+        "vertices": 9549,
+        "activeClip": "idle",
+        "wrapperPosition": [
+          0,
+          0.06,
+          44
+        ]
+      },
+      "note": "Character render pass + bridge/controller/sim samples (last 300 frames). City pass timing is the engine its own; fps is device/software dependent."
+    }
   },
   "errors": {
     "consoleErrors": [],
@@ -1287,7 +1369,7 @@
     {
       "name": "bridge build under 100 ms",
       "pass": true,
-      "details": 2.899999998509884
+      "details": 5.199999999254942
     },
     {
       "name": "safe spawn on ground (Bab Al-Yemen spine)",
@@ -1629,19 +1711,19 @@
       "name": "player visibly projected inside viewport",
       "pass": true,
       "details": {
-        "minX": 521.6427073885117,
-        "maxX": 756.7708446656285,
-        "minY": 256.1994580021175,
-        "maxY": 559.510404017139,
+        "minX": 520.9157757909142,
+        "maxX": 757.520520147886,
+        "minY": 255.92952594339283,
+        "maxY": 559.5869366356197,
         "worldMin": [
-          -0.3674611864500886,
-          0.05999999193136929,
-          43.78538898755494
+          -0.36961696268269706,
+          0.059999994523822875,
+          43.786795797776946
         ],
         "worldMax": [
-          0.36253577770201445,
-          1.79863746291363,
-          44.21377662484552
+          0.36476349406018266,
+          1.8003570341846085,
+          44.214916064839194
         ]
       }
     },
@@ -1650,33 +1732,33 @@
       "pass": true,
       "details": {
         "mean": [
-          89.55,
-          66.74,
-          49.5
+          89.37,
+          66.49,
+          49.1
         ],
-        "std": 82.36,
-        "colors": 23955
+        "std": 81.19,
+        "colors": 23769
       }
     },
     {
       "name": "pixel diff in player box proves v8 player is drawn",
       "pass": true,
       "details": {
-        "diffPixels": 48785,
+        "diffPixels": 51847,
         "box": [
-          511,
-          246,
-          766,
+          510,
+          245,
+          767,
           569
         ],
-        "area": 82365
+        "area": 83268
       }
     },
     {
       "name": "pixel diff in NPC box proves NPCs are drawn",
       "pass": true,
       "details": {
-        "diffPixels": 8168,
+        "diffPixels": 7481,
         "box": [
           236,
           211,
@@ -2042,12 +2124,12 @@
         "position": {
           "x": 0,
           "y": 0.06,
-          "z": 43.474399999999775
+          "z": 43.47529999999983
         },
         "previousPosition": {
           "x": 0,
           "y": 0.06,
-          "z": 43.54939999999978
+          "z": 43.55029999999983
         },
         "grounded": true,
         "groundState": "grounded",
@@ -2059,7 +2141,7 @@
         "cameraPosition": [
           0,
           2.267609811868403,
-          48.97362371665649
+          48.97452371665654
         ]
       }
     },
@@ -2071,14 +2153,108 @@
     {
       "name": "sim step cost < 0.5 ms (JS controller+bridge+visual sync)",
       "pass": true,
-      "details": 0.12
+      "details": 0.1134999999962747
     },
     {
       "name": "live render loop advancing on SwiftShader",
       "pass": true,
       "details": {
         "frames": 4,
-        "fps": 0.40509143909410195
+        "fps": 0.376772347812386
+      }
+    },
+    {
+      "name": "window.__perf present with bridge/render samples, assets, first frame",
+      "pass": true,
+      "details": {
+        "version": 1,
+        "perfMode": false,
+        "frames": 208,
+        "fps": 0,
+        "firstFrameMs": 14473,
+        "bridgeMs": {
+          "samples": 35,
+          "mean": 0.0314,
+          "p50": 0,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.3
+        },
+        "simMs": {
+          "samples": 35,
+          "mean": 0.4829,
+          "p50": 0.3,
+          "p95": 1.2,
+          "min": 0.2,
+          "max": 3.3
+        },
+        "renderMs": {
+          "samples": 208,
+          "mean": 75.9548,
+          "p50": 0.8,
+          "p95": 4.6,
+          "min": 0.2,
+          "max": 3041.1
+        },
+        "drawCalls": 12,
+        "triangles": 312329,
+        "canvas": [
+          1280,
+          720
+        ],
+        "bridgeQueries": {
+          "blockedQueries": 3133,
+          "circleQueries": 978,
+          "rayQueries": 730,
+          "groundQueries": 819,
+          "spawnCalls": 1,
+          "resolveCalls": 772,
+          "totalQueries": 5660
+        },
+        "assets": {
+          "glbFiles": 32,
+          "glbBytes": 68150328,
+          "npcLevelsLoaded": 30,
+          "npcLevelsTotal": 30
+        },
+        "npcs": {
+          "count": 10,
+          "visibleTriangles": 296725,
+          "loadedLevels": 30,
+          "pendingLoads": 0,
+          "failedLevels": 0,
+          "lods": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "player": {
+          "triangles": 15604,
+          "vertices": 9549,
+          "activeClip": "idle",
+          "wrapperPosition": [
+            0,
+            0.06,
+            44
+          ]
+        },
+        "note": "Character render pass + bridge/controller/sim samples (last 300 frames). City pass timing is the engine its own; fps is device/software dependent."
+      }
+    },
+    {
+      "name": "window.__perf assets: GLB bytes reported (>= 16 MB at spawn)",
+      "pass": true,
+      "details": {
+        "glbFiles": 32,
+        "glbBytes": 68150328
       }
     },
     {
@@ -2098,7 +2274,7 @@
     }
   ],
   "failures": [],
-  "passed": 84,
-  "total": 84,
-  "finishedAt": "2026-12-31T06:58:14Z"
+  "passed": 86,
+  "total": 86,
+  "finishedAt": "2026-12-31T07:10:01Z"
 }

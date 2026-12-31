@@ -9,7 +9,7 @@ No public deploy.
 
 > الخلاصة: رُبط جسر SANAA-004 واللاعب v8 وعشر شخصيات NPC فعليًا بمدينة صنعاء WebGL2 على
 > فرع تطوير مستقل، بنفس سياق WebGL2 ومصفوفات كاميرا المحرك (بدون استبدال المحرك)، مع اختبار
-> تشغيل فعلي Headless Chrome (WebGL2/SwiftShader) 84/84 وحزمة تجربة 37 MB للجهاز.
+> تشغيل فعلي Headless Chrome (WebGL2/SwiftShader) 86/86 وحزمة تجربة 37 MB للجهاز.
 
 ## 1. Files added (all under `SANAA-005/`)
 
@@ -29,7 +29,7 @@ No public deploy.
 | `city/assets/npc/*.glb` | 30 NPC LOD GLBs (10 characters × LOD0/1/2), byte-identical from 876a5b0 |
 | `city/serve.py`, `city/README-AR.md` | Local python server + short Arabic device instructions for the trial bundle |
 | `tests/city-integration-verify.py` | Headless Chrome (Playwright) verification: static scope, runtime, evidence |
-| `evidence/city-integration-results.json` | Full measured results of the run below (84 checks) |
+| `evidence/city-integration-results.json` | Full measured results of the run below (86 checks) |
 | `evidence/01…08*.png` | Screenshots: spawn view, hidden-character diff baseline, walk, run, jump apex, collision stop, LOD2 far, LOD0 near, orbit view |
 | `REPORT.md`, `README.md`, `SHA256SUMS.txt` | This report, index, fingerprints |
 
@@ -98,7 +98,7 @@ other line of the page was changed.
 NPC LODs/bridge stats/last step), `setAutoStep`, `setTestInput`, `advance(steps, dt,
 input)`, `respawn`, `setCamera`, `setLodOverride`, `setNpcsVisible`, `setPlayerVisible`,
 `query`, `validatePlacement`, `bridgeGround`, `playerScreenBox`, `npcScreenBoxes`,
-`hashLoadedGlb`.
+`hashLoadedGlb`, plus `window.__perf.get()` and the `?perf=1` on-screen panel (Instinct).
 
 ## 3. Wiring findings & fixes
 
@@ -127,15 +127,15 @@ input)`, `respawn`, `setCamera`, `setLodOverride`, `setNpcsVisible`, `setPlayerV
 ## 4. Verification — headless Chrome WebGL2/SwiftShader
 
 Command: `python3 SANAA-005/tests/city-integration-verify.py`
-Result: **84/84 checks passed, 0 failed** (`evidence/city-integration-results.json`).
-Run time ≈ 7 min (SwiftShader; city load 9.4 s to ready; 0.41 fps at 1280×720 —
+Result: **86/86 checks passed, 0 failed** (`evidence/city-integration-results.json`).
+Run time ≈ 7 min (SwiftShader; city load 9.3 s to ready; 0.38 fps at 1280×720 —
 CPU rasterizer, **not** phone GPU performance).
 
 | Area | Measured |
 |---|---|
 | Scope/static | only `SANAA-005/` differs from `1c813e9`; `SANAA-004/` and `SANAA-003/` 0 diff; SHA-256/git-blob byte-identity for bridge + 4 vendor modules + three + player v8 + 30 NPC GLBs |
-| City engine | WebGL2 active, SwiftShader, 957 buildings / 317,200 static tris reported by the engine; screenshot std 82.4, 23,955 colours |
-| Bridge | 2,505 obstacles, 82 surfaces, 263 spawns; collisionSystem (P1.4a) active; build **2.9 ms**; init (load GLBs) 6.3 s |
+| City engine | WebGL2 active, SwiftShader, 957 buildings / 317,200 static tris reported by the engine; screenshot std 81.2, 23,769 colours |
+| Bridge | 2,505 obstacles, 82 surfaces, 263 spawns; collisionSystem (P1.4a) active; build **5.2 ms**; init (load GLBs) 6.1 s |
 | Player v8 | 2 skinned meshes, 15,604 tris, 9,549 verts, materials protection clamped 2/2; 26 clips (all present, 0 missing), durations Idle 2.0 / Walk 1.0 / Run 0.7 / Jump 0.8 s; served GLB sha256 = `980e7ee0…`; skinned height 1.74 m, foot gap 0.000 m; stripped root-motion tracks 0 |
 | NPCs | 10 placed on valid unblocked ground (y=0.06), none in the player's centre lane; 3 LODs each; spawn LOD = 1 for all 10; **lazy: only 10 files fetched initially**; all **30/30 LOD GLBs** load and parse (1,074,473 tris across all levels), 0 failures |
 | Walk | 1 s forward → −4.500 m, speed 4.500 m/s, animation `walk`, clip `walk`, y = 0.06 |
@@ -146,9 +146,9 @@ CPU rasterizer, **not** phone GPU performance).
 | Fail-closed | `query(2000,0)` → ground null, blocked true; placement with wrong y rejected; spawn valid |
 | Surfaces | old-city floor 0.06; Al-Saila channel −3.6; Al-Saila bridge deck 0.08; Saba overpass deck 8.44 / below 0.06 / ramp 6.757 |
 | LOD via movement | 22.5 m back → all 10 NPCs LOD2 (distances 30.8–39.0 m); 2.25 m forward → 4 NPCs LOD0 (6.1–7.8 m); 0 failures |
-| Live input | real `KeyW` keydown captured in play mode → z 44 → 43.47, animation `walk`, camera mode `play` |
-| Rendering proof | player visible-vs-hidden diff inside projected box **48,785 px / 82,365 px (59%)**; NPC box diff **8,168 px** |
-| Perf (JS only) | controller+bridge+visual+NPC step **0.12 ms**; character pass 12 draw calls; SwiftShader 0.41 fps (not device) |
+| Live input | real `KeyW` keydown captured in play mode → z 44 → 43.48, animation `walk`, camera mode `play` |
+| Rendering proof | player visible-vs-hidden diff inside projected box **51,847 px / 83,268 px (62%)**; NPC box diff **7,481 px** |
+| Perf (JS only) | controller+bridge+visual+NPC step **0.11 ms**; character pass 12 draw calls / 312,329 tris; SwiftShader 0.38 fps (not device) |
 
 ### Evidence screenshots (`evidence/`)
 
@@ -164,21 +164,28 @@ CPU rasterizer, **not** phone GPU performance).
 
 ## 5. Trial bundle (device, S23 Ultra style)
 
-`SANAA-005-city-integration.zip` — **37,145,984 B**, 56 files, sha256
-`b949ce8d3bdb3cb80d27ba100ccc1d009978e5529de36fc1dd5a55e554cfc743`
+`SANAA-005-city-integration.zip` — **37,147,710 B**, 56 files, sha256
+`8bdf380741479d87636a8891b487c4af56ed6a3abb8cbb2f9dbcdbc0ca770859`
 (workspace copy: `/home/user/agent-state/workspace/sanaa-005/SANAA-005-city-integration.zip`;
 not committed to git — the branch holds the identical unpacked files).
 
 Contents: `index.html`, `serve.py`, `README-AR.md`, `js/…`, `assets/…` (v8 + 30 NPC GLBs).
 Use: unzip → `python3 serve.py` → open `http://<pc-ip>:8000/` on the phone (same Wi-Fi),
 or upload the folder to any static HTTPS host. Controls: on-screen ▲▼◀▶, «جري», «قفز»,
-drag to orbit (adds `WASD/Shift/Space` on desktop).
+drag to orbit (adds `WASD/Shift/Space` on desktop). Install `?perf=1` (e.g.
+`http://<ip>:8000/?perf=1`) for the perf panel; the numbers are also at
+`window.__perf.get()`.
 
 ## 6. Limits / what was not verified here
 
-- **Phone performance not measured**: SwiftShader 0.41 fps at 1280×720 is a CPU
-  rasterizer number only. The same bundle is the input for Instinct's perf measurement
-  (HUD fps, `window.__SANAA005.getState().fps`, `performance` timings).
+- **Phone performance not measured**: SwiftShader 0.38 fps at 1280×720 is a CPU
+  rasterizer number only. The same bundle is the input for Instinct's perf measurement:
+  `?perf=1` panel / `window.__perf.get()` / `window.__SANAA005.getState().fps`. In the
+  headless run `window.__perf.get()` reported: first character frame 14,473 ms;
+  bridge+controller (`bridgeMs`) mean 0.03 ms / p95 0.2 ms; whole sim step 0.48 ms mean;
+  character render pass median 0.8 ms / p95 4.6 ms (first frames up to 3 s in
+  SwiftShader); 12 draw calls; 312,329 character triangles; all 32 GLB files (68.2 MB)
+  after all LOD levels loaded (22 MB at lazy spawn).
 - **No real-device interaction run** (S23 Ultra): touch D-pad/jump/run buttons are
   implemented and visible in the screenshots, but a device session has not been done.
 - **Character lighting/shadows**: characters use the trial's hemisphere+sun lights
@@ -205,7 +212,8 @@ drag to orbit (adds `WASD/Shift/Space` on desktop).
 
 - **Instinct**: measure on `SANAA-005-city-integration.zip` (same files as the branch);
   expected hot points: city pass (unchanged), NPC LOD1 ≈ 297k visible tris across 10
-  characters at spawn, v8 15.6k tris, character pass 12 draw calls; sim step 0.12 ms.
+  characters at spawn, v8 15.6k tris, character pass 12 draw calls; sim step 0.11 ms.
+  `?perf=1` panel or `window.__perf.get()` gives last-300-frame mean/p50/p95 samples.
 - **Gemini 2**: contract v1.2 — (1) bridge browser load (move the window define outside
   `factory()` or guard the UMD assignment), (2) note that `world.groundHeightAt`
   requires finite `refY`, (3) optional world-data builder helper (boxes/surfaces from

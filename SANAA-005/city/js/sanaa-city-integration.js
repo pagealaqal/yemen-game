@@ -75,8 +75,113 @@ const S = {
   npcCamera: { position: { x: 0, y: 2, z: 6 } },
   dragging: null,
   worldSummary: null,
-  viewport: null
+  viewport: null,
+  perf: {
+    bridge: [],
+    sim: [],
+    render: [],
+    firstFrameMs: null,
+    lastBridgeMs: 0,
+    lastSimMs: 0,
+    lastRenderMs: 0,
+    lastTriangles: 0,
+    maxSamples: 300
+  }
 };
+
+const PERF_MODE = (() => {
+  try {
+    return new URLSearchParams(location.search).get('perf') === '1';
+  } catch (_) { return false; }
+})();
+
+function pushPerfSample(list, value) {
+  list.push(value);
+  if (list.length > S.perf.maxSamples) list.shift();
+}
+
+function perfStats(list) {
+  if (!list.length) return { samples: 0, mean: null, p50: null, p95: null, min: null, max: null };
+  const a = list.slice().sort((x, y) => x - y);
+  const sum = a.reduce((x, y) => x + y, 0);
+  const q = (f) => a[Math.min(a.length - 1, Math.max(0, Math.ceil(f * a.length) - 1))];
+  return {
+    samples: a.length,
+    mean: Number((sum / a.length).toFixed(4)),
+    p50: Number(q(0.5).toFixed(4)),
+    p95: Number(q(0.95).toFixed(4)),
+    min: Number(a[0].toFixed(4)),
+    max: Number(a[a.length - 1].toFixed(4))
+  };
+}
+
+function glbResources() {
+  let files = 0;
+  let bytes = 0;
+  try {
+    const entries = performance.getEntriesByType ? performance.getEntriesByType('resource') : [];
+    for (const e of entries) {
+      if (!/\.glb(\?|$)/.test(e.name)) continue;
+      files += 1;
+      bytes += e.encodedBodySize || e.transferSize || 0;
+    }
+  } catch (_) {}
+  return { glbFiles: files, glbBytes: bytes };
+}
+
+function perfSnapshot() {
+  const npc = S.npcCast ? S.npcCast.getStats() : null;
+  const pl = S.visual ? S.visual.getStats() : null;
+  const glbs = glbResources();
+  return {
+    version: 1,
+    perfMode: PERF_MODE,
+    frames: S.frames,
+    fps: S.fps,
+    firstFrameMs: S.perf.firstFrameMs,
+    bridgeMs: perfStats(S.perf.bridge),
+    simMs: perfStats(S.perf.sim),
+    renderMs: perfStats(S.perf.render),
+    drawCalls: S.drawCalls,
+    triangles: S.perf.lastTriangles,
+    canvas: S.canvas ? [S.canvas.width, S.canvas.height] : null,
+    bridgeQueries: S.bridge ? S.bridge.getStats() : null,
+    assets: {
+      glbFiles: glbs.glbFiles,
+      glbBytes: glbs.glbBytes,
+      npcLevelsLoaded: npc ? npc.loadedLevels : 0,
+      npcLevelsTotal: npc ? npc.count * npc.lodsPerNpc : 0
+    },
+    npcs: npc ? {
+      count: npc.count,
+      visibleTriangles: npc.visibleTriangles,
+      loadedLevels: npc.loadedLevels,
+      pendingLoads: npc.pendingLoads,
+      failedLevels: npc.failedLevels,
+      lods: (npc.perNpc || []).map((x) => x.lod)
+    } : null,
+    player: pl ? {
+      triangles: pl.triangles,
+      vertices: pl.vertices,
+      activeClip: pl.activeClip,
+      wrapperPosition: pl.wrapperPosition
+    } : null,
+    note: 'Character render pass + bridge/controller/sim samples (last 300 frames). City pass timing is the engine its own; fps is device/software dependent.'
+  };
+}
+
+function updatePerfPanel() {
+  if (!S.perfPanel) return;
+  const p = perfSnapshot();
+  S.perfPanel.innerHTML =
+    '<b>perf</b> fps ' + p.fps + ' · frames ' + p.frames +
+    '<br>first frame ' + (p.firstFrameMs === null ? '-' : Math.round(p.firstFrameMs) + ' ms') +
+    '<br>bridge ' + (p.bridgeMs.mean === null ? '-' : p.bridgeMs.mean + ' ms (p95 ' + p.bridgeMs.p95 + ')') +
+    '<br>render ' + (p.renderMs.mean === null ? '-' : p.renderMs.mean + ' ms') +
+    ' · draws ' + p.drawCalls + ' · tris ' + p.triangles +
+    '<br>GLB ' + p.assets.glbFiles + ' files / ' + (p.assets.glbBytes / 1048576).toFixed(1) + ' MB' +
+    ' · LOD ' + (p.npcs ? p.npcs.loadedLevels + '/' + p.assets.npcLevelsTotal : '-');
+}
 
 function fail(message, error) {
   S.error = message;
@@ -342,6 +447,19 @@ function installHud() {
   `;
   document.head.appendChild(css);
 
+  if (PERF_MODE) {
+    const css2 = document.createElement('style');
+    css2.textContent = '#sanaa005-perf { position: fixed; top: 64px; left: 10px; z-index: 27; direction: ltr; text-align: left;'
+      + ' font: 11px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: #f2f5f8; background: rgba(12, 16, 22, 0.72);'
+      + ' border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; padding: 6px 8px; pointer-events: none; white-space: nowrap; }';
+    document.head.appendChild(css2);
+    const panel = document.createElement('div');
+    panel.id = 'sanaa005-perf';
+    document.body.appendChild(panel);
+    S.perfPanel = panel;
+    setInterval(updatePerfPanel, 500);
+  }
+
   const hud = document.createElement('div');
   hud.id = 'sanaa005-hud';
   hud.innerHTML = '<b>SANAA-005</b> · لاعب v8 + 10 شخصيات · WASD/الأسهم للحركة · Shift جري · Space قفز · اسحب للدوران';
@@ -419,10 +537,12 @@ function stepSim(rawDt, input) {
   const n = S.bridge.time.getSubsteps();
   const sub = S.bridge.time.getSubStepDt();
   let result = null;
+  const b0 = performance.now();
   for (let i = 0; i < n; i += 1) {
     result = S.controller.step(sub, input);
     if (!result) break;
   }
+  S.perf.lastBridgeMs = performance.now() - b0;
   if (!result) return S.lastSnapshot;
 
   if (result.ok && result.moved > 1e-9) {
@@ -505,15 +625,32 @@ function renderCharacters(ctx) {
   cam.lookAt(S.camTarget[0], S.camTarget[1], S.camTarget[2]);
   cam.updateMatrixWorld(true);
 
+  const r0 = performance.now();
   try {
     S.renderer.resetState();
     S.renderer.render(S.scene, cam);
     S.drawCalls = S.renderer.info.render.calls;
+    S.perf.lastTriangles = S.renderer.info.render.triangles;
   } catch (err) {
     if (!S.renderErrorLogged) {
       S.renderErrorLogged = true;
       fail('character render failed: ' + (err && err.message ? err.message : String(err)), err);
     }
+  }
+  const rms = performance.now() - r0;
+  S.perf.lastRenderMs = rms;
+  pushPerfSample(S.perf.render, rms);
+  if (S.perf.firstFrameMs === null) {
+    S.perf.firstFrameMs = Math.round(performance.now());
+    if (window.__perf) window.__perf.firstFrameMs = S.perf.firstFrameMs;
+  }
+  if (window.__perf) {
+    window.__perf.frames = S.frames;
+    window.__perf.fps = S.fps;
+    window.__perf.drawCalls = S.drawCalls;
+    window.__perf.triangles = S.perf.lastTriangles;
+    window.__perf.bridgeMsLast = Number(S.perf.lastBridgeMs.toFixed(4));
+    window.__perf.renderMsLast = Number(rms.toFixed(4));
   }
   logFrameStats(ctx.now);
 }
@@ -644,8 +781,13 @@ async function init() {
   SANAA.on('update', (dt) => {
     if (!S.ready) return;
     if (S.autoStep) {
+      const t0 = performance.now();
       stepSim(dt, activeInput());
       S.jumpPulse = false;
+      const ms = performance.now() - t0;
+      S.perf.lastSimMs = ms;
+      pushPerfSample(S.perf.sim, ms);
+      pushPerfSample(S.perf.bridge, S.perf.lastBridgeMs);
     }
   });
   SANAA.on('draw', (ctx) => renderCharacters(ctx));
@@ -929,6 +1071,18 @@ window.__SANAA005 = {
     const v = new THREE.Vector3(x, y, z).project(S.camera);
     return { x: (v.x * 0.5 + 0.5) * S.canvas.width, y: (1 - (v.y * 0.5 + 0.5)) * S.canvas.height, z: v.z };
   }
+};
+
+window.__perf = {
+  version: 1,
+  frames: 0,
+  fps: 0,
+  drawCalls: 0,
+  triangles: 0,
+  bridgeMsLast: 0,
+  renderMsLast: 0,
+  firstFrameMs: null,
+  get: perfSnapshot
 };
 
 window.addEventListener('error', (ev) => {

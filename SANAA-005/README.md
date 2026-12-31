@@ -17,6 +17,14 @@ Open the printed URL in a WebGL2 browser (Chrome). On a phone on the same Wi-Fi 
 the printed LAN URL. Controls: on-screen ▲▼◀▶ / جري / قفز, `WASD`/arrows, `Shift`,
 `Space`, drag to orbit, wheel to zoom. Short Arabic instructions: `city/README-AR.md`.
 
+## Performance surface (for Instinct)
+
+Open `index.html?perf=1` for the on-screen perf panel, or read the same numbers from
+`window.__perf.get()` (last 300 samples: `bridgeMs`, `simMs`, `renderMs` mean/p50/p95,
+`drawCalls`, `triangles`, `assets.glbFiles/glbBytes`, `npcLevelsLoaded`, `firstFrameMs`,
+`fps`, `frames`). `window.__perf` also keeps the live fields `frames`, `fps`,
+`drawCalls`, `triangles`, `bridgeMsLast`, `renderMsLast`, `firstFrameMs`.
+
 ## Verify (headless Chrome, WebGL2/SwiftShader)
 
 ```sh
@@ -24,7 +32,7 @@ python3 SANAA-005/tests/city-integration-verify.py
 ```
 
 Writes `evidence/city-integration-results.json` and the evidence PNGs; exit code 0
-means all checks passed (last run: 84/84).
+means all checks passed (last run: 86/86).
 
 ## Layout
 

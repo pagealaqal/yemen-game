@@ -609,6 +609,17 @@ async def runtime_checks():
         results["perf"]["note"] = "SwiftShader CPU rasterizer in the sandbox; NOT phone GPU performance"
         check("live render loop advancing on SwiftShader", st_perf["frames"] - f0 >= 1, {"frames": st_perf["frames"] - f0, "fps": fps_live})
 
+        # --- Instinct perf surface: window.__perf (+ ?perf=1 panel) ---
+        perf_api = await page.evaluate("(() => { const p = window.__perf; return p ? p.get() : null; })()")
+        results["perf"]["windowPerf"] = perf_api
+        check("window.__perf present with bridge/render samples, assets, first frame",
+              isinstance(perf_api, dict) and perf_api["bridgeMs"]["samples"] > 0 and perf_api["renderMs"]["samples"] > 0
+              and perf_api["assets"]["glbFiles"] >= 10 and isinstance(perf_api["firstFrameMs"], (int, float))
+              and perf_api["drawCalls"] >= 1,
+              perf_api)
+        check("window.__perf assets: GLB bytes reported (>= 16 MB at spawn)", perf_api and perf_api["assets"]["glbBytes"] > 16 * 1024 * 1024,
+              {"glbFiles": perf_api["assets"]["glbFiles"], "glbBytes": perf_api["assets"]["glbBytes"]})
+
         # --- Errors ---
         benign = [e for e in console_errors if "favicon" in e["text"].lower() or "404" in e["text"]]
         real_console = [e for e in console_errors if e not in benign]
