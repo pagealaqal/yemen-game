@@ -46,5 +46,5 @@ means all checks passed (last run: 86/86).
 
 ## Trial bundle
 
-`SANAA-005-city-integration.zip` (37,145,984 B, sha256 `b949ce8d…cfc743`) is the
+`SANAA-005-city-integration.zip` (37,147,710 B, sha256 `8bdf3807…770859`) is the
 same `city/` folder ready for the S23 Ultra (`python3 serve.py` or static hosting).
