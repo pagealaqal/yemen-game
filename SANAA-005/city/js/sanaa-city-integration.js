@@ -23,6 +23,7 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from './loaders/GLTFLoader.js';
+import { MeshoptDecoder } from './utils/meshopt_decoder.module.js';
 import { ASSET_CONFIG } from './sanaa-asset-config.js';
 import { createPlayerVisual } from './sanaa-player-visual.js';
 import { applyMaterialProtection, createNpcCast } from './sanaa-npc-cast-lazy.js';
@@ -956,7 +957,9 @@ async function init() {
   SANAA.on('draw', (ctx) => renderCharacters(ctx));
 
   // Player v8 GLB through the approved trial visual adapter.
+  await MeshoptDecoder.ready;
   const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
   const tLoad = performance.now();
   const [gltf, npcResult] = await Promise.all([
     new Promise((resolve, reject) => loader.load(ASSET_CONFIG.glbPath, resolve, undefined, reject)),
@@ -972,6 +975,7 @@ async function init() {
           THREE,
           loader,
           entries,
+          assetDir: ASSET_CONFIG.npcAssetDir,
           lodDistances: ASSET_CONFIG.npcLodDistances,
           cameraStart: start,
           onProgress: () => {}
@@ -1020,6 +1024,11 @@ async function init() {
     canvas: [S.canvas.width, S.canvas.height],
     bridgeVersion: bridge.version,
     glbPath: ASSET_CONFIG.glbPath,
+    compressedAssets: {
+      meshoptDecoderReady: true,
+      player: ASSET_CONFIG.glbPath,
+      npcDirectory: ASSET_CONFIG.npcAssetDir
+    },
     loadMs: Math.round(performance.now() - tLoad),
     world: S.worldSummary,
     player: visual.getStats(),

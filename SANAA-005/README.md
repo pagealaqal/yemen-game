@@ -1,10 +1,19 @@
 # SANAA-005 — city WebGL2 integration (SANAA-004 bridge + v8 player + NPCs)
 
-Development branch `sanaa-005-city-integration-opencode` (off
-`sanaa-004-bridge-opencode` @ `1c813e9`). Adds only `SANAA-005/`; `main`,
+Work branch `manus1/sanaa-005-pressure-controls` (from
+`sanaa-005-city-integration-opencode` @ `9e6c997`). Adds only `SANAA-005/`; `main`,
 approved trial bundles, `SANAA-004/`, closed modules and `SANAA-LIFE-REVIEW` are
 untouched. Read `REPORT.md` for the wiring description, verification numbers,
 evidence and limits.
+
+## Compressed character assets
+
+The city loads the separate optimized player at `city/assets/compressed/player-webp2048.glb`
+and the optimized NPC LODs from `city/assets/compressed/npc/`. The approved player and
+original NPC GLBs remain unchanged at their original paths. `city/js/sanaa-city-integration.js`
+waits for the vendored Three.js r160 `MeshoptDecoder` and calls `GLTFLoader.setMeshoptDecoder()`
+before loading; GLTFLoader r160 handles the player's `EXT_texture_webp` textures. The two
+delivered kit manifests are kept beside the compressed files for integrity checks.
 
 ## Run locally
 
@@ -32,7 +41,7 @@ python3 SANAA-005/tests/city-integration-verify.py
 ```
 
 Writes `evidence/city-integration-results.json` and the evidence PNGs; exit code 0
-means all checks passed (last run: 86/86).
+means all checks passed (latest run: 94/94, including compressed-asset checks).
 
 Touch controls on a phone viewport (390×844, touch emulation, real touch events):
 
@@ -51,8 +60,9 @@ hidden at ≤600 px.
 ## Layout
 
 - `city/` — the city page (copy of the SANAA-LIFE-REVIEW P0 dev page + wiring
-  patches), the SANAA-004 bridge copy + loader, vendored closed modules, player v8
-  and 30 NPC LOD GLBs, the integration module (`js/sanaa-city-integration.js`).
+  patches), the SANAA-004 bridge copy + loader, vendored closed modules, original
+  and separately optimized player/NPC GLBs, the meshopt decoder, and the integration
+  module (`js/sanaa-city-integration.js`).
 - `tests/city-integration-verify.py` — static scope/byte-identity checks + runtime
   verification + rendering pixel proof + evidence.
 - `tests/touch-pad-verify.py` — 390×844 touch viewport: pad anchoring, elementFromPoint

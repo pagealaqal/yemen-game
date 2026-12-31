@@ -29,7 +29,7 @@ Checks (all measured, nothing assumed):
  11. Evidence: screenshots + metrics JSON.
 
 Usage: python3 SANAA-005/tests/city-integration-verify.py
-Requires: playwright (python), PIL, google-chrome at /usr/bin/google-chrome.
+Requires: playwright (python), PIL, and Chrome/Chromium; set SANAA_CHROME to override its path.
 """
 import asyncio
 import base64
@@ -41,6 +41,7 @@ import json
 import os
 import subprocess
 import sys
+import struct
 import threading
 import time
 from pathlib import Path
@@ -55,10 +56,13 @@ CITY = BRANCH_DIR / "city"
 EVIDENCE = BRANCH_DIR / "evidence"
 EVIDENCE.mkdir(exist_ok=True)
 
-CHROME = "/usr/bin/google-chrome"
+CHROME = os.environ.get("SANAA_CHROME") or ("/usr/bin/google-chrome" if Path("/usr/bin/google-chrome").is_file() else "/usr/bin/chromium")
 BASE_COMMIT = "1c813e9a7db53a5cecb95c0879ec2ffeb53f2454"
-PLAYER_SHA = "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1"
-PLAYER_BYTES = 9965840
+PLAYER_SOURCE_SHA = "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1"
+PLAYER_SOURCE_BYTES = 9965840
+PLAYER_SHA = "8759156db89a71f9d6dd31b831422b3acd1dc03f290dd61627b06deaa62e5f9e"
+PLAYER_BYTES = 1985008
+MESHOPT_DECODER_SHA = "01f48524f4bac6141eaba07e94cc36e7ee56f311796fa6117c159842941b0468"
 VIEW = (1280, 720)
 
 checks = []
@@ -106,6 +110,15 @@ def sha256_file(path):
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def glb_json(path):
+    with open(path, "rb") as fh:
+        magic, version, total = struct.unpack("<4sII", fh.read(12))
+        chunk_bytes, chunk_type = struct.unpack("<I4s", fh.read(8))
+        if magic != b"glTF" or version != 2 or chunk_type != b"JSON" or total < 20 + chunk_bytes:
+            raise ValueError(f"invalid GLB header: {path}")
+        return json.loads(fh.read(chunk_bytes).decode("utf-8").rstrip(" \t\r\n\0"))
 
 
 def static_checks():
@@ -166,10 +179,51 @@ def static_checks():
     # three.module.js copy vs repo root
     check("three.module.js copy identical to repo root", git_blob(CITY / "js" / "three.module.js") == git_blob(ROOT / "three.module.js"))
 
-    # Player GLB hash/size
+    # The source player and all source NPCs remain byte-identical; compressed copies are separate.
     p = CITY / "assets" / "sanaa-003-player-rigged-v8.glb"
-    check("player v8 GLB sha256 + size", sha256_file(p) == PLAYER_SHA and p.stat().st_size == PLAYER_BYTES,
+    check("approved player v8 GLB sha256 + size unchanged",
+          sha256_file(p) == PLAYER_SOURCE_SHA and p.stat().st_size == PLAYER_SOURCE_BYTES,
           {"sha": sha256_file(p), "bytes": p.stat().st_size})
+    compressed_player = CITY / "assets" / "compressed" / "player-webp2048.glb"
+    check("compressed player GLB sha256 + size match kit manifest",
+          sha256_file(compressed_player) == PLAYER_SHA and compressed_player.stat().st_size == PLAYER_BYTES,
+          {"sha": sha256_file(compressed_player), "bytes": compressed_player.stat().st_size})
+    decoder = CITY / "js" / "utils" / "meshopt_decoder.module.js"
+    check("vendored Three.js r160 meshopt decoder hash", sha256_file(decoder) == MESHOPT_DECODER_SHA,
+          {"sha": sha256_file(decoder), "bytes": decoder.stat().st_size})
+
+    manifest_rows = {}
+    for manifest in (CITY / "assets" / "compressed" / "MANIFEST-kit-a.txt",
+                     CITY / "assets" / "compressed" / "MANIFEST-kit-b.txt"):
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            fields = line.split("\t")
+            if len(fields) == 3 and fields[0].endswith(".glb"):
+                manifest_rows[fields[0]] = (int(fields[1]), fields[2])
+    compressed_npcs = sorted((CITY / "assets" / "compressed" / "npc").glob("*.glb"))
+    compressed_bad = []
+    compressed_extensions_ok = []
+    for f in compressed_npcs:
+        expected = manifest_rows.get(f.name)
+        if not expected or (f.stat().st_size, sha256_file(f)) != expected:
+            compressed_bad.append(f.name)
+        doc = glb_json(f)
+        exts = set(doc.get("extensionsUsed", [])) | set(doc.get("extensionsRequired", []))
+        clips = {a.get("name") for a in doc.get("animations", [])}
+        compressed_extensions_ok.append(
+            "EXT_meshopt_compression" in exts and "KHR_mesh_quantization" in exts
+            and {"walk", "run"}.issubset(clips)
+        )
+    check("30 compressed NPC GLBs match delivered manifests", len(compressed_npcs) == 30 and not compressed_bad,
+          {"count": len(compressed_npcs), "bad": compressed_bad[:5]})
+    check("compressed NPCs require meshopt + quantization and retain walk/run",
+          len(compressed_extensions_ok) == 30 and all(compressed_extensions_ok),
+          {"valid": sum(compressed_extensions_ok), "total": len(compressed_extensions_ok)})
+    player_doc = glb_json(compressed_player)
+    player_exts = set(player_doc.get("extensionsUsed", [])) | set(player_doc.get("extensionsRequired", []))
+    check("compressed player declares WebP + quantization and retains 26 clips",
+          "EXT_texture_webp" in player_exts and "KHR_mesh_quantization" in player_exts
+          and len(player_doc.get("animations", [])) == 26,
+          {"extensions": sorted(player_exts), "animations": len(player_doc.get("animations", []))})
 
     # 3) Page wiring markers present.
     html = (CITY / "index.html").read_text(encoding="utf-8")
@@ -189,6 +243,8 @@ def static_checks():
         "outsideScope": outside,
         "playerSha256": sha256_file(p),
         "npcGlbCount": len(npc_files),
+        "compressedNpcGlbCount": len(compressed_npcs),
+        "compressedGlbBytes": sum(f.stat().st_size for f in compressed_npcs) + compressed_player.stat().st_size,
         "cityHtmlBytes": (CITY / "index.html").stat().st_size,
         "oldBridgeSha256": sha256_file(CITY / "js" / "sanaa-bridge.js"),
     }
@@ -297,6 +353,18 @@ async def runtime_checks():
             srv.shutdown()
             return
 
+        compressed = info.get("compressedAssets", {})
+        check("meshopt decoder ready and compressed player/NPC paths active",
+              compressed.get("meshoptDecoderReady") is True
+              and compressed.get("player") == "assets/compressed/player-webp2048.glb"
+              and compressed.get("npcDirectory") == "assets/compressed/npc",
+              compressed)
+        initial_glbs = await page.evaluate("window.__perf.get().assets")
+        results["page"]["initialCompressedAssets"] = initial_glbs
+        check("initial compressed load fetches player + 10 spawn LODs under 9 MB",
+              initial_glbs["glbFiles"] == 11 and 7 * 1024 * 1024 < initial_glbs["glbBytes"] < 9 * 1024 * 1024,
+              initial_glbs)
+
         # --- Engine / rendering context ---
         gl = info["glRenderer"] or ""
         check("WebGL2 context active (three isWebGL2)", info["webgl2"] is True)
@@ -343,7 +411,7 @@ async def runtime_checks():
         check("player material protection clamped metalness", w["materialsProtection"]["clamped"] >= 1, w["materialsProtection"])
         glb_hash = await page.evaluate("window.__SANAA005.hashLoadedGlb()")
         results["player"]["servedGlb"] = glb_hash
-        check("served player GLB hash matches 980e7ee0", glb_hash["sha256"] == PLAYER_SHA and glb_hash["bytes"] == PLAYER_BYTES, glb_hash)
+        check("served compressed player GLB hash matches kit manifest", glb_hash["sha256"] == PLAYER_SHA and glb_hash["bytes"] == PLAYER_BYTES, glb_hash)
 
         # --- NPCs (lazy LOD) ---
         npc = info["npcs"]
@@ -356,6 +424,9 @@ async def runtime_checks():
             "entries": info["npcEntries"],
         }
         check("10 NPCs placed, 3 LOD levels each, lazy load", npc["count"] == 10 and npc["lodsPerNpc"] == 3 and npc["lazyLoad"] is True, results["npcs"])
+        check("spawn NPC files use compressed asset directory",
+              all(x["file"].startswith("assets/compressed/npc/") for x in npc["perNpc"]),
+              [x["file"] for x in npc["perNpc"]])
         check("lazy: only 10 spawn LOD files fetched initially (not 30)", npc["loadedLevels"] == 10 and npc["failedLevels"] == 0,
               {"loadedLevels": npc["loadedLevels"], "failedLevels": npc["failedLevels"]})
         check("LOD thresholds 8 m / 25 m", npc["lodDistances"]["near"] == 8 and npc["lodDistances"]["far"] == 25)
@@ -617,7 +688,9 @@ async def runtime_checks():
               and perf_api["assets"]["glbFiles"] >= 10 and isinstance(perf_api["firstFrameMs"], (int, float))
               and perf_api["drawCalls"] >= 1,
               perf_api)
-        check("window.__perf assets: GLB bytes reported (>= 16 MB at spawn)", perf_api and perf_api["assets"]["glbBytes"] > 16 * 1024 * 1024,
+        check("window.__perf reports all 31 compressed GLBs within expected byte budget",
+              perf_api and perf_api["assets"]["glbFiles"] >= 31
+              and 20 * 1024 * 1024 < perf_api["assets"]["glbBytes"] < 26 * 1024 * 1024,
               {"glbFiles": perf_api["assets"]["glbFiles"], "glbBytes": perf_api["assets"]["glbBytes"]})
 
         # --- Errors ---

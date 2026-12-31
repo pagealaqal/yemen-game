@@ -1,0 +1,16 @@
+SANAA-005 compression kit — build 480e8f9
+player: WebP 2048 textures, geometry unchanged (15,604 tris, 8 textures, 26 animations)
+npc: meshopt --level high, geometry unchanged
+activate: setMeshoptDecoder (~25 KB) + EXT_texture_webp support
+
+01-casual-man-lod1.glb	1051356	a6b2d8457c8de22284ca0ed7835c869b888826f8cfc62133797e6ca8d0a46307
+02-businessman-lod1.glb	1002144	6b431bdd3d4fb817ecc3d9c7784aae254642c9a7ee537f5f8912ce5e350e8757
+03-chef-lod1.glb	1142976	47c2ffcc564fcec138062a9fe77952b4777658a82c338d4eb84c0a52620b2105
+04-doctor-lod1.glb	1066972	6eb0a8b78fd64ceb31c4d5731e1b194a0fe0780bc858ce3697f05011c01ad134
+05-teacher-lod1.glb	296952	8ca2b4db178db3044dcb59b01b1f719d9894379318ce298dc6e6816b3ed175f1
+06-fisherman-lod1.glb	332812	38d9920b09ebc362187f9d2f355236648c24efa16d4aa1e1065fa21d2bbfef1e
+07-hiker-lod1.glb	340744	a741490b797412c61e714e0366f9b59cf5288b50bdb93cc6d9aca1e634ee6804
+08-boxer-lod1.glb	271360	010dd1b7a71c722a6efb7f6763f3b098a872dbbff4a2c8b1b66b20b4fc9a747c
+09-beekeeper-lod1.glb	337136	3c43d6cf73fde6804a3cab725354d4a5b7a18b5bc2977849929593e9968f4c53
+10-construction-worker-lod1.glb	411428	a88edd98ea4a6445ac8960cc9c22d2e1d968c51dd3326cb9f004e7a9e200abe2
+player-webp2048.glb	1985008	8759156db89a71f9d6dd31b831422b3acd1dc03f290dd61627b06deaa62e5f9e

@@ -58,10 +58,11 @@ function loadOne(loader, url) {
   });
 }
 
-export async function createNpcCast({ THREE, loader, entries, onProgress, lodDistances, cameraStart }) {
+export async function createNpcCast({ THREE, loader, entries, onProgress, lodDistances, cameraStart, assetDir }) {
   const near = lodDistances && Number.isFinite(lodDistances.near) ? lodDistances.near : 8;
   const far = lodDistances && Number.isFinite(lodDistances.far) ? lodDistances.far : 25;
   const start = cameraStart && Number.isFinite(cameraStart.x) ? cameraStart : { x: 0, z: 0 };
+  const assetRoot = typeof assetDir === 'string' && assetDir ? assetDir.replace(/\/$/, '') : 'assets/npc';
   const root = new THREE.Group();
   root.name = 'npcCast';
   const items = [];
@@ -147,7 +148,7 @@ export async function createNpcCast({ THREE, loader, entries, onProgress, lodDis
     for (let level = 0; level < LOD_COUNT; level += 1) {
       lods.push({
         level,
-        file: 'assets/npc/' + entry.stem + '-lod' + level + '.glb',
+        file: assetRoot + '/' + entry.stem + '-lod' + level + '.glb',
         object: null,
         mixer: null,
         action: null,

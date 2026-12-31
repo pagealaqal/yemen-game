@@ -4,12 +4,14 @@
     "outsideScope": [],
     "playerSha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1",
     "npcGlbCount": 30,
+    "compressedNpcGlbCount": 30,
+    "compressedGlbBytes": 24409320,
     "cityHtmlBytes": 453018,
     "oldBridgeSha256": "b9c0c811c45ed57c31f0c77bd1869777e440481a78ff205d43b31f57ce23b998"
   },
   "page": {
     "url": "SANAA-005/city/index.html",
-    "readySeconds": 9.1,
+    "readySeconds": 11.6,
     "ready": {
       "ready": true,
       "error": null
@@ -18,15 +20,20 @@
       "page": "SANAA-005/city/index.html",
       "threeRevision": "160",
       "webgl2": true,
-      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 16.0.0) (0x0000C0DE)), SwiftShader driver)",
       "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
       "canvas": [
         1280,
         720
       ],
       "bridgeVersion": "1.0.0",
-      "glbPath": "assets/sanaa-003-player-rigged-v8.glb",
-      "loadMs": 3987,
+      "glbPath": "assets/compressed/player-webp2048.glb",
+      "compressedAssets": {
+        "meshoptDecoderReady": true,
+        "player": "assets/compressed/player-webp2048.glb",
+        "npcDirectory": "assets/compressed/npc"
+      },
+      "loadMs": 2570,
       "world": {
         "obstacles": 2505,
         "surfaces": 82,
@@ -43,10 +50,10 @@
           "surfaceNodes": 2337,
           "largeObstacles": 0,
           "largeSurfaces": 2,
-          "buildMs": 2.899999998509884
+          "buildMs": 5.800000000046566
         },
-        "buildMs": 2.899999998509884,
-        "initMs": 6089,
+        "buildMs": 5.800000000046566,
+        "initMs": 9482,
         "spawn": {
           "x": 0,
           "y": 0.06,
@@ -244,16 +251,16 @@
         "materials": 10,
         "metalnessClamped": 0,
         "files": [
-          "assets/npc/01-casual-man-lod0.glb",
-          "assets/npc/02-businessman-lod0.glb",
-          "assets/npc/10-construction-worker-lod0.glb",
-          "assets/npc/03-chef-lod0.glb",
-          "assets/npc/04-doctor-lod0.glb",
-          "assets/npc/05-teacher-lod0.glb",
-          "assets/npc/06-fisherman-lod0.glb",
-          "assets/npc/07-hiker-lod0.glb",
-          "assets/npc/08-boxer-lod0.glb",
-          "assets/npc/09-beekeeper-lod0.glb"
+          "assets/compressed/npc/01-casual-man-lod0.glb",
+          "assets/compressed/npc/02-businessman-lod0.glb",
+          "assets/compressed/npc/10-construction-worker-lod0.glb",
+          "assets/compressed/npc/03-chef-lod0.glb",
+          "assets/compressed/npc/04-doctor-lod0.glb",
+          "assets/compressed/npc/05-teacher-lod0.glb",
+          "assets/compressed/npc/06-fisherman-lod0.glb",
+          "assets/compressed/npc/07-hiker-lod0.glb",
+          "assets/compressed/npc/08-boxer-lod0.glb",
+          "assets/compressed/npc/09-beekeeper-lod0.glb"
         ],
         "perNpc": [
           {
@@ -261,7 +268,7 @@
             "distance": 9.66,
             "lod": 1,
             "triangles": 61063,
-            "file": "assets/npc/01-casual-man-lod1.glb",
+            "file": "assets/compressed/npc/01-casual-man-lod1.glb",
             "attempts": 1,
             "failed": false
           },
@@ -270,7 +277,7 @@
             "distance": 9.95,
             "lod": 1,
             "triangles": 58272,
-            "file": "assets/npc/02-businessman-lod1.glb",
+            "file": "assets/compressed/npc/02-businessman-lod1.glb",
             "attempts": 1,
             "failed": false
           },
@@ -279,7 +286,7 @@
             "distance": 8.3,
             "lod": 1,
             "triangles": 10712,
-            "file": "assets/npc/10-construction-worker-lod1.glb",
+            "file": "assets/compressed/npc/10-construction-worker-lod1.glb",
             "attempts": 1,
             "failed": false
           },
@@ -288,7 +295,7 @@
             "distance": 11.8,
             "lod": 1,
             "triangles": 61291,
-            "file": "assets/npc/03-chef-lod1.glb",
+            "file": "assets/compressed/npc/03-chef-lod1.glb",
             "attempts": 1,
             "failed": false
           },
@@ -297,7 +304,7 @@
             "distance": 12.2,
             "lod": 1,
             "triangles": 60389,
-            "file": "assets/npc/04-doctor-lod1.glb",
+            "file": "assets/compressed/npc/04-doctor-lod1.glb",
             "attempts": 1,
             "failed": false
           },
@@ -306,7 +313,7 @@
             "distance": 8.95,
             "lod": 1,
             "triangles": 8998,
-            "file": "assets/npc/05-teacher-lod1.glb",
+            "file": "assets/compressed/npc/05-teacher-lod1.glb",
             "attempts": 1,
             "failed": false
           },
@@ -315,7 +322,7 @@
             "distance": 14.45,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/06-fisherman-lod1.glb",
+            "file": "assets/compressed/npc/06-fisherman-lod1.glb",
             "attempts": 1,
             "failed": false
           },
@@ -324,7 +331,7 @@
             "distance": 14.76,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/07-hiker-lod1.glb",
+            "file": "assets/compressed/npc/07-hiker-lod1.glb",
             "attempts": 1,
             "failed": false
           },
@@ -333,7 +340,7 @@
             "distance": 16.19,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/08-boxer-lod1.glb",
+            "file": "assets/compressed/npc/08-boxer-lod1.glb",
             "attempts": 1,
             "failed": false
           },
@@ -342,7 +349,7 @@
             "distance": 16.59,
             "lod": 1,
             "triangles": 9000,
-            "file": "assets/npc/09-beekeeper-lod1.glb",
+            "file": "assets/compressed/npc/09-beekeeper-lod1.glb",
             "attempts": 1,
             "failed": false
           }
@@ -430,6 +437,12 @@
           44
         ]
       }
+    },
+    "initialCompressedAssets": {
+      "glbFiles": 11,
+      "glbBytes": 8238888,
+      "npcLevelsLoaded": 10,
+      "npcLevelsTotal": 30
     }
   },
   "engine": {
@@ -445,8 +458,8 @@
     "surfaces": 82,
     "spawns": 263,
     "boxesRecorded": 2505,
-    "buildMs": 2.899999998509884,
-    "initMs": 6089,
+    "buildMs": 5.800000000046566,
+    "initMs": 9482,
     "spawn": {
       "x": 0,
       "y": 0.06,
@@ -474,23 +487,23 @@
       "clamped": 2
     },
     "servedGlb": {
-      "path": "assets/sanaa-003-player-rigged-v8.glb",
-      "bytes": 9965840,
-      "sha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1"
+      "path": "assets/compressed/player-webp2048.glb",
+      "bytes": 1985008,
+      "sha256": "8759156db89a71f9d6dd31b831422b3acd1dc03f290dd61627b06deaa62e5f9e"
     },
     "footStand": {
       "worldMin": [
-        -0.3717930775743018,
-        0.05999999470545747,
-        43.78955286616916
+        -0.3733129504031823,
+        0.05838348888866973,
+        43.78951601346719
       ],
       "worldMax": [
-        0.3706581439478964,
-        1.8034914481985393,
-        44.217886508201886
+        0.3690829834704855,
+        1.801892390907709,
+        44.2178476133272
       ]
     },
-    "footGapM": -0.0
+    "footGapM": -0.0016
   },
   "npcs": {
     "count": 10,
@@ -527,16 +540,16 @@
       16.59
     ],
     "spawnFiles": [
-      "assets/npc/01-casual-man-lod1.glb",
-      "assets/npc/02-businessman-lod1.glb",
-      "assets/npc/10-construction-worker-lod1.glb",
-      "assets/npc/03-chef-lod1.glb",
-      "assets/npc/04-doctor-lod1.glb",
-      "assets/npc/05-teacher-lod1.glb",
-      "assets/npc/06-fisherman-lod1.glb",
-      "assets/npc/07-hiker-lod1.glb",
-      "assets/npc/08-boxer-lod1.glb",
-      "assets/npc/09-beekeeper-lod1.glb"
+      "assets/compressed/npc/01-casual-man-lod1.glb",
+      "assets/compressed/npc/02-businessman-lod1.glb",
+      "assets/compressed/npc/10-construction-worker-lod1.glb",
+      "assets/compressed/npc/03-chef-lod1.glb",
+      "assets/compressed/npc/04-doctor-lod1.glb",
+      "assets/compressed/npc/05-teacher-lod1.glb",
+      "assets/compressed/npc/06-fisherman-lod1.glb",
+      "assets/compressed/npc/07-hiker-lod1.glb",
+      "assets/compressed/npc/08-boxer-lod1.glb",
+      "assets/compressed/npc/09-beekeeper-lod1.glb"
     ],
     "entries": [
       {
@@ -855,19 +868,19 @@
   },
   "render": {
     "playerBox": {
-      "minX": 521.537439699973,
-      "maxX": 756.8725787146959,
-      "minY": 256.16088438332366,
-      "maxY": 559.5161488393151,
+      "minX": 520.9099889167785,
+      "maxX": 758.367832724757,
+      "minY": 255.90840891410585,
+      "maxY": 559.8210544957611,
       "worldMin": [
-        -0.3677789235974928,
-        0.059999992396728596,
-        43.78558820787519
+        -0.36956465293200613,
+        0.05895542041598245,
+        43.787654276340696
       ],
       "worldMax": [
-        0.3628426659772635,
-        1.7988831017080937,
-        44.21386217187487
+        0.3673235615762046,
+        1.8005527186861796,
+        44.215900113022045
       ]
     },
     "npcBoxes": [
@@ -896,16 +909,16 @@
     ],
     "screenshotStats": {
       "mean": [
-        88.57,
-        66.02,
-        49.06
+        88.93,
+        66.35,
+        49.51
       ],
-      "std": 80.0,
-      "colors": 23919
+      "std": 81.68,
+      "colors": 24363
     },
-    "playerDiffPixels": 51995,
-    "playerBoxArea": 82365,
-    "npcDiffPixels": 8092,
+    "playerDiffPixels": 55875,
+    "playerBoxArea": 83592,
+    "npcDiffPixels": 8029,
     "npcBox": [
       236,
       211,
@@ -1027,11 +1040,11 @@
       "moved": 0,
       "dtUsed": 0.016666666666666666,
       "speed": 0,
-      "facingYaw": 0,
+      "facingYaw": 2.57610597594363,
       "cameraPosition": [
-        0,
-        2.267609811868403,
-        49.499223716656715
+        3.2269072662193863,
+        2.6837562838482345,
+        38.915207780937514
       ]
     },
     "during": {
@@ -1040,12 +1053,12 @@
       "position": {
         "x": 0,
         "y": 0.06,
-        "z": 43.099999999999966
+        "z": 43.47485000000006
       },
       "previousPosition": {
         "x": 0,
         "y": 0.06,
-        "z": 43.17499999999997
+        "z": 43.54985000000006
       },
       "grounded": true,
       "groundState": "grounded",
@@ -1057,7 +1070,7 @@
       "cameraPosition": [
         0,
         2.267609811868403,
-        48.59922371665668
+        48.974073716656775
       ]
     },
     "after": {
@@ -1066,12 +1079,12 @@
       "position": {
         "x": 0,
         "y": 0.06,
-        "z": 42.87499999999996
+        "z": 43.47485000000006
       },
       "previousPosition": {
         "x": 0,
         "y": 0.06,
-        "z": 42.87499999999996
+        "z": 43.47485000000006
       },
       "grounded": true,
       "groundState": "grounded",
@@ -1083,47 +1096,47 @@
       "cameraPosition": [
         0,
         2.267609811868403,
-        48.37422371665667
+        48.974073716656775
       ]
     },
-    "framesBefore": 192,
-    "framesDuring": 197,
-    "framesAfter": 201
+    "framesBefore": 100,
+    "framesDuring": 103,
+    "framesAfter": 106
   },
   "perf": {
-    "simStepMs": 0.118,
-    "swiftshaderFps": 0.41,
+    "simStepMs": 0.2198,
+    "swiftshaderFps": 0.61,
     "drawCalls": 12,
     "note": "SwiftShader CPU rasterizer in the sandbox; NOT phone GPU performance",
     "windowPerf": {
       "version": 1,
       "perfMode": false,
-      "frames": 211,
-      "fps": 0,
-      "firstFrameMs": 13749,
+      "frames": 117,
+      "fps": 1,
+      "firstFrameMs": 27380,
       "bridgeMs": {
-        "samples": 39,
-        "mean": 0.0282,
+        "samples": 18,
+        "mean": 0.0556,
         "p50": 0,
-        "p95": 0.1,
+        "p95": 0.5,
         "min": 0,
-        "max": 0.3
+        "max": 0.5
       },
       "simMs": {
-        "samples": 39,
-        "mean": 0.5385,
-        "p50": 0.4,
-        "p95": 2.3,
-        "min": 0.2,
-        "max": 2.4
+        "samples": 18,
+        "mean": 1.0222,
+        "p50": 0.6,
+        "p95": 2.8,
+        "min": 0.4,
+        "max": 2.8
       },
       "renderMs": {
-        "samples": 211,
-        "mean": 70.4739,
-        "p50": 0.8,
-        "p95": 3.9,
-        "min": 0.2,
-        "max": 2885.8
+        "samples": 117,
+        "mean": 67.5248,
+        "p50": 1.2,
+        "p95": 14.9,
+        "min": 0.3,
+        "max": 2023
       },
       "drawCalls": 12,
       "triangles": 312329,
@@ -1132,17 +1145,17 @@
         720
       ],
       "bridgeQueries": {
-        "blockedQueries": 3153,
-        "circleQueries": 983,
-        "rayQueries": 735,
-        "groundQueries": 824,
+        "blockedQueries": 3125,
+        "circleQueries": 976,
+        "rayQueries": 728,
+        "groundQueries": 817,
         "spawnCalls": 1,
-        "resolveCalls": 777,
-        "totalQueries": 5695
+        "resolveCalls": 770,
+        "totalQueries": 5646
       },
       "assets": {
         "glbFiles": 32,
-        "glbBytes": 68150328,
+        "glbBytes": 26394328,
         "npcLevelsLoaded": 30,
         "npcLevelsTotal": 30
       },
@@ -1305,11 +1318,54 @@
       "pass": true
     },
     {
-      "name": "player v8 GLB sha256 + size",
+      "name": "approved player v8 GLB sha256 + size unchanged",
       "pass": true,
       "details": {
         "sha": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1",
         "bytes": 9965840
+      }
+    },
+    {
+      "name": "compressed player GLB sha256 + size match kit manifest",
+      "pass": true,
+      "details": {
+        "sha": "8759156db89a71f9d6dd31b831422b3acd1dc03f290dd61627b06deaa62e5f9e",
+        "bytes": 1985008
+      }
+    },
+    {
+      "name": "vendored Three.js r160 meshopt decoder hash",
+      "pass": true,
+      "details": {
+        "sha": "01f48524f4bac6141eaba07e94cc36e7ee56f311796fa6117c159842941b0468",
+        "bytes": 24850
+      }
+    },
+    {
+      "name": "30 compressed NPC GLBs match delivered manifests",
+      "pass": true,
+      "details": {
+        "count": 30,
+        "bad": []
+      }
+    },
+    {
+      "name": "compressed NPCs require meshopt + quantization and retain walk/run",
+      "pass": true,
+      "details": {
+        "valid": 30,
+        "total": 30
+      }
+    },
+    {
+      "name": "compressed player declares WebP + quantization and retains 26 clips",
+      "pass": true,
+      "details": {
+        "extensions": [
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "animations": 26
       }
     },
     {
@@ -1333,13 +1389,32 @@
       }
     },
     {
+      "name": "meshopt decoder ready and compressed player/NPC paths active",
+      "pass": true,
+      "details": {
+        "meshoptDecoderReady": true,
+        "player": "assets/compressed/player-webp2048.glb",
+        "npcDirectory": "assets/compressed/npc"
+      }
+    },
+    {
+      "name": "initial compressed load fetches player + 10 spawn LODs under 9 MB",
+      "pass": true,
+      "details": {
+        "glbFiles": 11,
+        "glbBytes": 8238888,
+        "npcLevelsLoaded": 10,
+        "npcLevelsTotal": 30
+      }
+    },
+    {
       "name": "WebGL2 context active (three isWebGL2)",
       "pass": true
     },
     {
       "name": "SwiftShader software renderer (headless)",
       "pass": true,
-      "details": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      "details": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 16.0.0) (0x0000C0DE)), SwiftShader driver)"
     },
     {
       "name": "three revision 160",
@@ -1369,7 +1444,7 @@
     {
       "name": "bridge build under 100 ms",
       "pass": true,
-      "details": 2.899999998509884
+      "details": 5.800000000046566
     },
     {
       "name": "safe spawn on ground (Bab Al-Yemen spine)",
@@ -1407,23 +1482,23 @@
           "clamped": 2
         },
         "servedGlb": {
-          "path": "assets/sanaa-003-player-rigged-v8.glb",
-          "bytes": 9965840,
-          "sha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1"
+          "path": "assets/compressed/player-webp2048.glb",
+          "bytes": 1985008,
+          "sha256": "8759156db89a71f9d6dd31b831422b3acd1dc03f290dd61627b06deaa62e5f9e"
         },
         "footStand": {
           "worldMin": [
-            -0.3717930775743018,
-            0.05999999470545747,
-            43.78955286616916
+            -0.3733129504031823,
+            0.05838348888866973,
+            43.78951601346719
           ],
           "worldMax": [
-            0.3706581439478964,
-            1.8034914481985393,
-            44.217886508201886
+            0.3690829834704855,
+            1.801892390907709,
+            44.2178476133272
           ]
         },
-        "footGapM": -0.0
+        "footGapM": -0.0016
       }
     },
     {
@@ -1475,9 +1550,9 @@
       "name": "served player GLB hash matches 980e7ee0",
       "pass": true,
       "details": {
-        "path": "assets/sanaa-003-player-rigged-v8.glb",
-        "bytes": 9965840,
-        "sha256": "980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1"
+        "path": "assets/compressed/player-webp2048.glb",
+        "bytes": 1985008,
+        "sha256": "8759156db89a71f9d6dd31b831422b3acd1dc03f290dd61627b06deaa62e5f9e"
       }
     },
     {
@@ -1518,16 +1593,16 @@
           16.59
         ],
         "spawnFiles": [
-          "assets/npc/01-casual-man-lod1.glb",
-          "assets/npc/02-businessman-lod1.glb",
-          "assets/npc/10-construction-worker-lod1.glb",
-          "assets/npc/03-chef-lod1.glb",
-          "assets/npc/04-doctor-lod1.glb",
-          "assets/npc/05-teacher-lod1.glb",
-          "assets/npc/06-fisherman-lod1.glb",
-          "assets/npc/07-hiker-lod1.glb",
-          "assets/npc/08-boxer-lod1.glb",
-          "assets/npc/09-beekeeper-lod1.glb"
+          "assets/compressed/npc/01-casual-man-lod1.glb",
+          "assets/compressed/npc/02-businessman-lod1.glb",
+          "assets/compressed/npc/10-construction-worker-lod1.glb",
+          "assets/compressed/npc/03-chef-lod1.glb",
+          "assets/compressed/npc/04-doctor-lod1.glb",
+          "assets/compressed/npc/05-teacher-lod1.glb",
+          "assets/compressed/npc/06-fisherman-lod1.glb",
+          "assets/compressed/npc/07-hiker-lod1.glb",
+          "assets/compressed/npc/08-boxer-lod1.glb",
+          "assets/compressed/npc/09-beekeeper-lod1.glb"
         ],
         "entries": [
           {
@@ -1602,6 +1677,22 @@
           }
         ]
       }
+    },
+    {
+      "name": "spawn NPC files use compressed asset directory",
+      "pass": true,
+      "details": [
+        "assets/compressed/npc/01-casual-man-lod1.glb",
+        "assets/compressed/npc/02-businessman-lod1.glb",
+        "assets/compressed/npc/10-construction-worker-lod1.glb",
+        "assets/compressed/npc/03-chef-lod1.glb",
+        "assets/compressed/npc/04-doctor-lod1.glb",
+        "assets/compressed/npc/05-teacher-lod1.glb",
+        "assets/compressed/npc/06-fisherman-lod1.glb",
+        "assets/compressed/npc/07-hiker-lod1.glb",
+        "assets/compressed/npc/08-boxer-lod1.glb",
+        "assets/compressed/npc/09-beekeeper-lod1.glb"
+      ]
     },
     {
       "name": "lazy: only 10 spawn LOD files fetched initially (not 30)",
@@ -1711,19 +1802,19 @@
       "name": "player visibly projected inside viewport",
       "pass": true,
       "details": {
-        "minX": 521.537439699973,
-        "maxX": 756.8725787146959,
-        "minY": 256.16088438332366,
-        "maxY": 559.5161488393151,
+        "minX": 520.9099889167785,
+        "maxX": 758.367832724757,
+        "minY": 255.90840891410585,
+        "maxY": 559.8210544957611,
         "worldMin": [
-          -0.3677789235974928,
-          0.059999992396728596,
-          43.78558820787519
+          -0.36956465293200613,
+          0.05895542041598245,
+          43.787654276340696
         ],
         "worldMax": [
-          0.3628426659772635,
-          1.7988831017080937,
-          44.21386217187487
+          0.3673235615762046,
+          1.8005527186861796,
+          44.215900113022045
         ]
       }
     },
@@ -1732,33 +1823,33 @@
       "pass": true,
       "details": {
         "mean": [
-          88.57,
-          66.02,
-          49.06
+          88.93,
+          66.35,
+          49.51
         ],
-        "std": 80.0,
-        "colors": 23919
+        "std": 81.68,
+        "colors": 24363
       }
     },
     {
       "name": "pixel diff in player box proves v8 player is drawn",
       "pass": true,
       "details": {
-        "diffPixels": 51995,
+        "diffPixels": 55875,
         "box": [
-          511,
-          246,
-          766,
+          510,
+          245,
+          768,
           569
         ],
-        "area": 82365
+        "area": 83592
       }
     },
     {
       "name": "pixel diff in NPC box proves NPCs are drawn",
       "pass": true,
       "details": {
-        "diffPixels": 8092,
+        "diffPixels": 8029,
         "box": [
           236,
           211,
@@ -1889,13 +1980,13 @@
       "name": "idle foot contact within 5 cm of ground",
       "pass": true,
       "details": {
-        "gap": -5.294542526623758e-09
+        "gap": -0.0016165111113302655
       }
     },
     {
       "name": "player height ~1.75 m (skinned bounds)",
       "pass": true,
-      "details": 1.7434914534930819
+      "details": 1.7435089020190393
     },
     {
       "name": "walking into wall stops before obstacle edge (x ~ 2.55, obstacle at 3.0)",
@@ -2124,12 +2215,12 @@
         "position": {
           "x": 0,
           "y": 0.06,
-          "z": 43.099999999999966
+          "z": 43.47485000000006
         },
         "previousPosition": {
           "x": 0,
           "y": 0.06,
-          "z": 43.17499999999997
+          "z": 43.54985000000006
         },
         "grounded": true,
         "groundState": "grounded",
@@ -2141,7 +2232,7 @@
         "cameraPosition": [
           0,
           2.267609811868403,
-          48.59922371665668
+          48.974073716656775
         ]
       }
     },
@@ -2153,14 +2244,14 @@
     {
       "name": "sim step cost < 0.5 ms (JS controller+bridge+visual sync)",
       "pass": true,
-      "details": 0.11800000000124176
+      "details": 0.21983333333356617
     },
     {
       "name": "live render loop advancing on SwiftShader",
       "pass": true,
       "details": {
-        "frames": 4,
-        "fps": 0.41168279734773394
+        "frames": 5,
+        "fps": 0.6073355488131491
       }
     },
     {
@@ -2169,32 +2260,32 @@
       "details": {
         "version": 1,
         "perfMode": false,
-        "frames": 211,
-        "fps": 0,
-        "firstFrameMs": 13749,
+        "frames": 117,
+        "fps": 1,
+        "firstFrameMs": 27380,
         "bridgeMs": {
-          "samples": 39,
-          "mean": 0.0282,
+          "samples": 18,
+          "mean": 0.0556,
           "p50": 0,
-          "p95": 0.1,
+          "p95": 0.5,
           "min": 0,
-          "max": 0.3
+          "max": 0.5
         },
         "simMs": {
-          "samples": 39,
-          "mean": 0.5385,
-          "p50": 0.4,
-          "p95": 2.3,
-          "min": 0.2,
-          "max": 2.4
+          "samples": 18,
+          "mean": 1.0222,
+          "p50": 0.6,
+          "p95": 2.8,
+          "min": 0.4,
+          "max": 2.8
         },
         "renderMs": {
-          "samples": 211,
-          "mean": 70.4739,
-          "p50": 0.8,
-          "p95": 3.9,
-          "min": 0.2,
-          "max": 2885.8
+          "samples": 117,
+          "mean": 67.5248,
+          "p50": 1.2,
+          "p95": 14.9,
+          "min": 0.3,
+          "max": 2023
         },
         "drawCalls": 12,
         "triangles": 312329,
@@ -2203,17 +2294,17 @@
           720
         ],
         "bridgeQueries": {
-          "blockedQueries": 3153,
-          "circleQueries": 983,
-          "rayQueries": 735,
-          "groundQueries": 824,
+          "blockedQueries": 3125,
+          "circleQueries": 976,
+          "rayQueries": 728,
+          "groundQueries": 817,
           "spawnCalls": 1,
-          "resolveCalls": 777,
-          "totalQueries": 5695
+          "resolveCalls": 770,
+          "totalQueries": 5646
         },
         "assets": {
           "glbFiles": 32,
-          "glbBytes": 68150328,
+          "glbBytes": 26394328,
           "npcLevelsLoaded": 30,
           "npcLevelsTotal": 30
         },
@@ -2250,11 +2341,11 @@
       }
     },
     {
-      "name": "window.__perf assets: GLB bytes reported (>= 16 MB at spawn)",
+      "name": "window.__perf reports all 31 compressed GLBs within expected byte budget",
       "pass": true,
       "details": {
         "glbFiles": 32,
-        "glbBytes": 68150328
+        "glbBytes": 26394328
       }
     },
     {
@@ -2274,7 +2365,7 @@
     }
   ],
   "failures": [],
-  "passed": 86,
-  "total": 86,
-  "finishedAt": "2026-12-31T13:01:00Z"
+  "passed": 94,
+  "total": 94,
+  "finishedAt": "2026-12-31T13:27:57Z"
 }

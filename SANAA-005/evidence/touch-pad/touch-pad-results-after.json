@@ -8,7 +8,7 @@
   "deviceScaleFactor": 2,
   "isMobile": true,
   "hasTouch": true,
-  "loadSeconds": 12.8,
+  "loadSeconds": 27.2,
   "ready": {
    "ready": true,
    "error": null
@@ -222,9 +222,9 @@
      805
     ],
     "rect": {
-     "x": 306.4,
+     "x": 307.8,
      "y": 785,
-     "w": 64.6,
+     "w": 63.2,
      "h": 40,
      "right": 371,
      "bottom": 825
@@ -242,15 +242,15 @@
    {
     "label": "السور",
     "center": [
-     282,
+     284,
      805
     ],
     "rect": {
-     "x": 259.6,
+     "x": 262.4,
      "y": 785,
-     "w": 44.8,
+     "w": 43.4,
      "h": 40,
-     "right": 304.4,
+     "right": 305.8,
      "bottom": 825
     },
     "inDockView": true,
@@ -266,15 +266,15 @@
    {
     "label": "التحرير",
     "center": [
-     233,
+     237,
      805
     ],
     "rect": {
-     "x": 208.8,
+     "x": 212.8,
      "y": 785,
-     "w": 48.8,
+     "w": 47.6,
      "h": 40,
-     "right": 257.6,
+     "right": 260.4,
      "bottom": 825
     },
     "inDockView": true,
@@ -290,15 +290,15 @@
    {
     "label": "الجامعة",
     "center": [
-     181,
+     185,
      805
     ],
     "rect": {
-     "x": 154.3,
+     "x": 159.4,
      "y": 785,
-     "w": 52.6,
+     "w": 51.4,
      "h": 40,
-     "right": 206.8,
+     "right": 210.8,
      "bottom": 825
     },
     "inDockView": true,
@@ -314,15 +314,15 @@
    {
     "label": "المطار",
     "center": [
-     129,
+     135,
      805
     ],
     "rect": {
-     "x": 105.8,
+     "x": 111.8,
      "y": 785,
-     "w": 46.5,
+     "w": 45.5,
      "h": 40,
-     "right": 152.3,
+     "right": 157.4,
      "bottom": 825
     },
     "inDockView": true,
@@ -338,15 +338,15 @@
    {
     "label": "الثورة",
     "center": [
-     82,
+     89,
      805
     ],
     "rect": {
-     "x": 61,
+     "x": 68.2,
      "y": 785,
-     "w": 42.8,
+     "w": 41.7,
      "h": 40,
-     "right": 103.8,
+     "right": 109.8,
      "bottom": 825
     },
     "inDockView": true,
@@ -362,15 +362,15 @@
    {
     "label": "السبعين",
     "center": [
-     30,
+     38,
      805
     ],
     "rect": {
-     "x": 0.8,
+     "x": 9.8,
      "y": 785,
-     "w": 58.1,
+     "w": 56.4,
      "h": 40,
-     "right": 59,
+     "right": 66.2,
      "bottom": 825
     },
     "inDockView": false,
@@ -380,15 +380,15 @@
    {
     "label": "الصالح",
     "center": [
-     -26,
+     -16,
      805
     ],
     "rect": {
-     "x": -50.4,
+     "x": -40.2,
      "y": 785,
-     "w": 49.2,
+     "w": 48,
      "h": 40,
-     "right": -1.2,
+     "right": 7.8,
      "bottom": 825
     },
     "inDockView": false,
@@ -398,15 +398,15 @@
    {
     "label": "حدة",
     "center": [
-     -70,
+     -60,
      805
     ],
     "rect": {
-     "x": -87.8,
+     "x": -77,
      "y": 785,
-     "w": 35.4,
+     "w": 34.8,
      "h": 40,
-     "right": -52.4,
+     "right": -42.2,
      "bottom": 825
     },
     "inDockView": false,
@@ -416,15 +416,15 @@
    {
     "label": "دار الحجر",
     "center": [
-     -119,
+     -108,
      805
     ],
     "rect": {
-     "x": -148.5,
+     "x": -136.5,
      "y": 785,
-     "w": 58.7,
+     "w": 57.5,
      "h": 40,
-     "right": -89.8,
+     "right": -79,
      "bottom": 825
     },
     "inDockView": false,
@@ -434,15 +434,15 @@
    {
     "label": "جوي",
     "center": [
-     -170,
+     -158,
      805
     ],
     "rect": {
-     "x": -189.2,
+     "x": -176.6,
      "y": 785,
-     "w": 38.7,
+     "w": 38.1,
      "h": 40,
-     "right": -150.5,
+     "right": -138.5,
      "bottom": 825
     },
     "inDockView": false,
@@ -452,15 +452,15 @@
    {
     "label": "المسقط",
     "center": [
-     -219,
+     -206,
      805
     ],
     "rect": {
-     "x": -247.8,
+     "x": -233.8,
      "y": 785,
-     "w": 56.6,
+     "w": 55.2,
      "h": 40,
-     "right": -191.2,
+     "right": -178.6,
      "bottom": 825
     },
     "inDockView": false,
@@ -677,9 +677,9 @@
      805
     ],
     "rect": {
-     "x": 306.4,
+     "x": 307.8,
      "y": 785,
-     "w": 64.6,
+     "w": 63.2,
      "h": 40,
      "right": 371,
      "bottom": 825
@@ -697,15 +697,15 @@
    {
     "label": "السور",
     "center": [
-     282,
+     284,
      805
     ],
     "rect": {
-     "x": 259.6,
+     "x": 262.4,
      "y": 785,
-     "w": 44.8,
+     "w": 43.4,
      "h": 40,
-     "right": 304.4,
+     "right": 305.8,
      "bottom": 825
     },
     "inDockView": true,
@@ -721,15 +721,15 @@
    {
     "label": "التحرير",
     "center": [
-     233,
+     237,
      805
     ],
     "rect": {
-     "x": 208.8,
+     "x": 212.8,
      "y": 785,
-     "w": 48.8,
+     "w": 47.6,
      "h": 40,
-     "right": 257.6,
+     "right": 260.4,
      "bottom": 825
     },
     "inDockView": true,
@@ -745,15 +745,15 @@
    {
     "label": "الجامعة",
     "center": [
-     181,
+     185,
      805
     ],
     "rect": {
-     "x": 154.3,
+     "x": 159.4,
      "y": 785,
-     "w": 52.6,
+     "w": 51.4,
      "h": 40,
-     "right": 206.8,
+     "right": 210.8,
      "bottom": 825
     },
     "inDockView": true,
@@ -769,15 +769,15 @@
    {
     "label": "المطار",
     "center": [
-     129,
+     135,
      805
     ],
     "rect": {
-     "x": 105.8,
+     "x": 111.8,
      "y": 785,
-     "w": 46.5,
+     "w": 45.5,
      "h": 40,
-     "right": 152.3,
+     "right": 157.4,
      "bottom": 825
     },
     "inDockView": true,
@@ -793,15 +793,15 @@
    {
     "label": "الثورة",
     "center": [
-     82,
+     89,
      805
     ],
     "rect": {
-     "x": 61,
+     "x": 68.2,
      "y": 785,
-     "w": 42.8,
+     "w": 41.7,
      "h": 40,
-     "right": 103.8,
+     "right": 109.8,
      "bottom": 825
     },
     "inDockView": true,
@@ -817,15 +817,15 @@
    {
     "label": "السبعين",
     "center": [
-     30,
+     38,
      805
     ],
     "rect": {
-     "x": 0.8,
+     "x": 9.8,
      "y": 785,
-     "w": 58.1,
+     "w": 56.4,
      "h": 40,
-     "right": 59,
+     "right": 66.2,
      "bottom": 825
     },
     "inDockView": false,
@@ -835,15 +835,15 @@
    {
     "label": "الصالح",
     "center": [
-     -26,
+     -16,
      805
     ],
     "rect": {
-     "x": -50.4,
+     "x": -40.2,
      "y": 785,
-     "w": 49.2,
+     "w": 48,
      "h": 40,
-     "right": -1.2,
+     "right": 7.8,
      "bottom": 825
     },
     "inDockView": false,
@@ -853,15 +853,15 @@
    {
     "label": "حدة",
     "center": [
-     -70,
+     -60,
      805
     ],
     "rect": {
-     "x": -87.8,
+     "x": -77,
      "y": 785,
-     "w": 35.4,
+     "w": 34.8,
      "h": 40,
-     "right": -52.4,
+     "right": -42.2,
      "bottom": 825
     },
     "inDockView": false,
@@ -871,15 +871,15 @@
    {
     "label": "دار الحجر",
     "center": [
-     -119,
+     -108,
      805
     ],
     "rect": {
-     "x": -148.5,
+     "x": -136.5,
      "y": 785,
-     "w": 58.7,
+     "w": 57.5,
      "h": 40,
-     "right": -89.8,
+     "right": -79,
      "bottom": 825
     },
     "inDockView": false,
@@ -889,15 +889,15 @@
    {
     "label": "جوي",
     "center": [
-     -170,
+     -158,
      805
     ],
     "rect": {
-     "x": -189.2,
+     "x": -176.6,
      "y": 785,
-     "w": 38.7,
+     "w": 38.1,
      "h": 40,
-     "right": -150.5,
+     "right": -138.5,
      "bottom": 825
     },
     "inDockView": false,
@@ -907,15 +907,15 @@
    {
     "label": "المسقط",
     "center": [
-     -219,
+     -206,
      805
     ],
     "rect": {
-     "x": -247.8,
+     "x": -233.8,
      "y": 785,
-     "w": 56.6,
+     "w": 55.2,
      "h": 40,
-     "right": -191.2,
+     "right": -178.6,
      "bottom": 825
     },
     "inDockView": false,
@@ -1132,9 +1132,9 @@
      805
     ],
     "rect": {
-     "x": 306.4,
+     "x": 307.8,
      "y": 785,
-     "w": 64.6,
+     "w": 63.2,
      "h": 40,
      "right": 371,
      "bottom": 825
@@ -1152,15 +1152,15 @@
    {
     "label": "السور",
     "center": [
-     282,
+     284,
      805
     ],
     "rect": {
-     "x": 259.6,
+     "x": 262.4,
      "y": 785,
-     "w": 44.8,
+     "w": 43.4,
      "h": 40,
-     "right": 304.4,
+     "right": 305.8,
      "bottom": 825
     },
     "inDockView": true,
@@ -1176,15 +1176,15 @@
    {
     "label": "التحرير",
     "center": [
-     233,
+     237,
      805
     ],
     "rect": {
-     "x": 208.8,
+     "x": 212.8,
      "y": 785,
-     "w": 48.8,
+     "w": 47.6,
      "h": 40,
-     "right": 257.6,
+     "right": 260.4,
      "bottom": 825
     },
     "inDockView": true,
@@ -1200,15 +1200,15 @@
    {
     "label": "الجامعة",
     "center": [
-     181,
+     185,
      805
     ],
     "rect": {
-     "x": 154.3,
+     "x": 159.4,
      "y": 785,
-     "w": 52.6,
+     "w": 51.4,
      "h": 40,
-     "right": 206.8,
+     "right": 210.8,
      "bottom": 825
     },
     "inDockView": true,
@@ -1224,15 +1224,15 @@
    {
     "label": "المطار",
     "center": [
-     129,
+     135,
      805
     ],
     "rect": {
-     "x": 105.8,
+     "x": 111.8,
      "y": 785,
-     "w": 46.5,
+     "w": 45.5,
      "h": 40,
-     "right": 152.3,
+     "right": 157.4,
      "bottom": 825
     },
     "inDockView": true,
@@ -1248,15 +1248,15 @@
    {
     "label": "الثورة",
     "center": [
-     82,
+     89,
      805
     ],
     "rect": {
-     "x": 61,
+     "x": 68.2,
      "y": 785,
-     "w": 42.8,
+     "w": 41.7,
      "h": 40,
-     "right": 103.8,
+     "right": 109.8,
      "bottom": 825
     },
     "inDockView": true,
@@ -1272,15 +1272,15 @@
    {
     "label": "السبعين",
     "center": [
-     30,
+     38,
      805
     ],
     "rect": {
-     "x": 0.8,
+     "x": 9.8,
      "y": 785,
-     "w": 58.1,
+     "w": 56.4,
      "h": 40,
-     "right": 59,
+     "right": 66.2,
      "bottom": 825
     },
     "inDockView": false,
@@ -1290,15 +1290,15 @@
    {
     "label": "الصالح",
     "center": [
-     -26,
+     -16,
      805
     ],
     "rect": {
-     "x": -50.4,
+     "x": -40.2,
      "y": 785,
-     "w": 49.2,
+     "w": 48,
      "h": 40,
-     "right": -1.2,
+     "right": 7.8,
      "bottom": 825
     },
     "inDockView": false,
@@ -1308,15 +1308,15 @@
    {
     "label": "حدة",
     "center": [
-     -70,
+     -60,
      805
     ],
     "rect": {
-     "x": -87.8,
+     "x": -77,
      "y": 785,
-     "w": 35.4,
+     "w": 34.8,
      "h": 40,
-     "right": -52.4,
+     "right": -42.2,
      "bottom": 825
     },
     "inDockView": false,
@@ -1326,15 +1326,15 @@
    {
     "label": "دار الحجر",
     "center": [
-     -119,
+     -108,
      805
     ],
     "rect": {
-     "x": -148.5,
+     "x": -136.5,
      "y": 785,
-     "w": 58.7,
+     "w": 57.5,
      "h": 40,
-     "right": -89.8,
+     "right": -79,
      "bottom": 825
     },
     "inDockView": false,
@@ -1344,15 +1344,15 @@
    {
     "label": "جوي",
     "center": [
-     -170,
+     -158,
      805
     ],
     "rect": {
-     "x": -189.2,
+     "x": -176.6,
      "y": 785,
-     "w": 38.7,
+     "w": 38.1,
      "h": 40,
-     "right": -150.5,
+     "right": -138.5,
      "bottom": 825
     },
     "inDockView": false,
@@ -1362,15 +1362,15 @@
    {
     "label": "المسقط",
     "center": [
-     -219,
+     -206,
      805
     ],
     "rect": {
-     "x": -247.8,
+     "x": -233.8,
      "y": 785,
-     "w": 56.6,
+     "w": 55.2,
      "h": 40,
-     "right": -191.2,
+     "right": -178.6,
      "bottom": 825
     },
     "inDockView": false,
@@ -1422,68 +1422,68 @@
   ],
   "hasGet": true,
   "live": {
-   "frames": 232,
-   "fps": 0,
+   "frames": 192,
+   "fps": 1,
    "drawCalls": 12,
-   "triangles": 346619,
-   "bridgeMsLast": 0.1,
-   "renderMsLast": 0.6,
-   "firstFrameMs": 12758
+   "triangles": 328617,
+   "bridgeMsLast": 0,
+   "renderMsLast": 0.8,
+   "firstFrameMs": 27170
   },
   "messageReply": {
    "version": 1,
    "perfMode": false,
-   "frames": 234,
-   "fps": 0,
-   "firstFrameMs": 12758,
+   "frames": 193,
+   "fps": 1,
+   "firstFrameMs": 27170,
    "bridgeMs": {
-    "samples": 234,
-    "mean": 0.0521,
+    "samples": 193,
+    "mean": 0.129,
     "p50": 0,
-    "p95": 0.2,
+    "p95": 0.3,
     "min": 0,
-    "max": 1.2
+    "max": 5.1
    },
    "simMs": {
-    "samples": 234,
-    "mean": 0.6175,
-    "p50": 0.4,
-    "p95": 1.2,
-    "min": 0.2,
-    "max": 15
+    "samples": 193,
+    "mean": 1.1803,
+    "p50": 0.6,
+    "p95": 4,
+    "min": 0.4,
+    "max": 13
    },
    "renderMs": {
-    "samples": 234,
-    "mean": 34.0235,
-    "p50": 0.7,
-    "p95": 3.5,
-    "min": 0.4,
-    "max": 2767.2
+    "samples": 193,
+    "mean": 23.9083,
+    "p50": 1,
+    "p95": 5.6,
+    "min": 0.6,
+    "max": 1872.1
    },
    "drawCalls": 12,
-   "triangles": 346619,
+   "triangles": 328617,
    "canvas": [
     780,
     1688
    ],
    "bridgeQueries": {
-    "blockedQueries": 933,
-    "circleQueries": 226,
-    "rayQueries": 184,
-    "groundQueries": 253,
+    "blockedQueries": 837,
+    "circleQueries": 202,
+    "rayQueries": 160,
+    "groundQueries": 229,
     "spawnCalls": 1,
-    "resolveCalls": 226,
-    "totalQueries": 1596
+    "resolveCalls": 202,
+    "totalQueries": 1428
    },
    "assets": {
     "glbFiles": 16,
-    "glbBytes": 37419816,
+    "glbBytes": 14619528,
     "npcLevelsLoaded": 15,
     "npcLevelsTotal": 30
    },
    "npcs": {
     "count": 10,
-    "visibleTriangles": 331015,
+    "visibleTriangles": 313013,
     "loadedLevels": 15,
     "pendingLoads": 0,
     "failedLevels": 0,
@@ -1493,7 +1493,7 @@
      0,
      1,
      1,
-     0,
+     1,
      1,
      1,
      1,
@@ -1507,7 +1507,7 @@
     "wrapperPosition": [
      0,
      0.06,
-     42.64999999999995
+     43.54999999999998
     ]
    },
    "note": "Character render pass + bridge/controller/sim samples (last 300 frames). City pass timing is the engine its own; fps is device/software dependent."
@@ -1515,18 +1515,18 @@
   "snapshot": {
    "version": 1,
    "perfMode": false,
-   "frames": 233,
-   "fps": 0,
+   "frames": 193,
+   "fps": 1,
    "drawCalls": 12,
-   "triangles": 346619,
-   "firstFrameMs": 12758,
+   "triangles": 328617,
+   "firstFrameMs": 27170,
    "canvas": [
     780,
     1688
    ],
    "assets": {
     "glbFiles": 16,
-    "glbBytes": 37419816,
+    "glbBytes": 14619528,
     "npcLevelsLoaded": 15,
     "npcLevelsTotal": 30
    }
@@ -1536,9 +1536,9 @@
   "perf": {
    "x": 10,
    "y": 94,
-   "w": 296.2,
+   "w": 282.9,
    "h": 99.2,
-   "right": 306.2,
+   "right": 292.9,
    "bottom": 193.2
   },
   "canvas": {
@@ -1572,7 +1572,7 @@
   "passed": 51,
   "failed": 0,
   "failures": [],
-  "seconds": 663.6,
+  "seconds": 402.5,
   "quick": false
  },
  "check_log": [
@@ -1805,7 +1805,7 @@
     "groundState": "grounded",
     "animation": "idle",
     "moved": 0,
-    "dtUsed": 0.016666666666666666,
+    "dtUsed": 0.016650000000001455,
     "speed": 0,
     "facingYaw": 0,
     "cameraPosition": [
@@ -1902,11 +1902,11 @@
    "pass": true,
    "details": {
     "disp": {
-     "dx": 0.225,
+     "dx": 0.299,
      "dz": 0,
      "dy": 0.0
     },
-    "speed": 4.499999999999997
+    "speed": 4.500000000000002
    }
   },
   {
@@ -1961,7 +1961,7 @@
    "pass": true,
    "details": {
     "startY": 0.06,
-    "maxY": 1.3849999999999993,
+    "maxY": 1.2399999999999995,
     "airborne": true
    }
   },
@@ -2189,7 +2189,7 @@
     "position": {
      "x": 0,
      "y": 0.06,
-     "z": 43.54999999999998
+     "z": 43.77499999999999
     }
    }
   },
@@ -2274,7 +2274,7 @@
    "name": "window.__perf.get() returns a live snapshot (frames > 0, canvas set)",
    "pass": true,
    "details": {
-    "frames": 233,
+    "frames": 193,
     "canvas": [
      780,
      1688
@@ -2288,57 +2288,57 @@
     "reply": {
      "version": 1,
      "perfMode": false,
-     "frames": 234,
-     "fps": 0,
-     "firstFrameMs": 12758,
+     "frames": 193,
+     "fps": 1,
+     "firstFrameMs": 27170,
      "bridgeMs": {
-      "samples": 234,
-      "mean": 0.0521,
+      "samples": 193,
+      "mean": 0.129,
       "p50": 0,
-      "p95": 0.2,
+      "p95": 0.3,
       "min": 0,
-      "max": 1.2
+      "max": 5.1
      },
      "simMs": {
-      "samples": 234,
-      "mean": 0.6175,
-      "p50": 0.4,
-      "p95": 1.2,
-      "min": 0.2,
-      "max": 15
+      "samples": 193,
+      "mean": 1.1803,
+      "p50": 0.6,
+      "p95": 4,
+      "min": 0.4,
+      "max": 13
      },
      "renderMs": {
-      "samples": 234,
-      "mean": 34.0235,
-      "p50": 0.7,
-      "p95": 3.5,
-      "min": 0.4,
-      "max": 2767.2
+      "samples": 193,
+      "mean": 23.9083,
+      "p50": 1,
+      "p95": 5.6,
+      "min": 0.6,
+      "max": 1872.1
      },
      "drawCalls": 12,
-     "triangles": 346619,
+     "triangles": 328617,
      "canvas": [
       780,
       1688
      ],
      "bridgeQueries": {
-      "blockedQueries": 933,
-      "circleQueries": 226,
-      "rayQueries": 184,
-      "groundQueries": 253,
+      "blockedQueries": 837,
+      "circleQueries": 202,
+      "rayQueries": 160,
+      "groundQueries": 229,
       "spawnCalls": 1,
-      "resolveCalls": 226,
-      "totalQueries": 1596
+      "resolveCalls": 202,
+      "totalQueries": 1428
      },
      "assets": {
       "glbFiles": 16,
-      "glbBytes": 37419816,
+      "glbBytes": 14619528,
       "npcLevelsLoaded": 15,
       "npcLevelsTotal": 30
      },
      "npcs": {
       "count": 10,
-      "visibleTriangles": 331015,
+      "visibleTriangles": 313013,
       "loadedLevels": 15,
       "pendingLoads": 0,
       "failedLevels": 0,
@@ -2348,7 +2348,7 @@
        0,
        1,
        1,
-       0,
+       1,
        1,
        1,
        1,
@@ -2362,7 +2362,7 @@
       "wrapperPosition": [
        0,
        0.06,
-       42.64999999999995
+       43.54999999999998
       ]
      },
      "note": "Character render pass + bridge/controller/sim samples (last 300 frames). City pass timing is the engine its own; fps is device/software dependent."
@@ -2393,9 +2393,9 @@
     "panel": {
      "x": 10,
      "y": 94,
-     "w": 296.2,
+     "w": 282.9,
      "h": 99.2,
-     "right": 306.2,
+     "right": 292.9,
      "bottom": 193.2
     },
     "header": {

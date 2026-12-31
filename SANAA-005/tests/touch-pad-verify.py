@@ -51,6 +51,7 @@ import asyncio
 import functools
 import http.server
 import json
+import os
 import sys
 import threading
 import time
@@ -62,7 +63,7 @@ HERE = Path(__file__).resolve().parent
 BRANCH_DIR = HERE.parent
 ROOT = BRANCH_DIR.parent
 EVIDENCE = BRANCH_DIR / "evidence" / "touch-pad"
-CHROME = "/usr/bin/google-chrome"
+CHROME = os.environ.get("SANAA_CHROME") or ("/usr/bin/google-chrome" if Path("/usr/bin/google-chrome").is_file() else "/usr/bin/chromium")
 VIEW = (390, 844)
 PAGE_PATH = "/SANAA-005/city/index.html"
 CONTROL_KEYS = ["stick", "run", "jump"]

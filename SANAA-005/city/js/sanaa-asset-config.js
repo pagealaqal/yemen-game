@@ -3,8 +3,9 @@
 /*
  * SANAA-003 trial — asset constants for the approved rigged player GLB.
  *
- * The approved GLB is NEVER modified by this trial; only these wrapper
- * transforms are applied so the asset matches the controller convention
+ * The approved GLB is NEVER modified by this trial. A separately named
+ * delivery copy uses WebP/quantized compression; the source path/hash below
+ * remain pinned for audit. Only these wrapper transforms are applied so the asset matches the controller convention
  * (see SANAA-003/integration-plan-opencode/INTEGRATION-PLAN.md §3.2):
  *   scale  = 1.75 / 0.998046875 = 896 / 511
  *   yOffset = 0.4990234375 * scale = 0.875   (feet on y = 0)
@@ -22,10 +23,13 @@ export const ASSET_CONFIG = Object.freeze({
   // 0.95 s (360 deg roll) + Get Up. No clip and no byte is taken from the
   // base-character retargeted pack. Geometry, skins, materials and images are
   // byte-identical to v2/v6; only the animation data differs.
-  glbPath: 'assets/sanaa-003-player-rigged-v8.glb',
+  glbPath: 'assets/compressed/player-webp2048.glb',
   glbSha256:
-    '980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1',
-  glbBytes: 9965840,
+    '8759156db89a71f9d6dd31b831422b3acd1dc03f290dd61627b06deaa62e5f9e',
+  glbBytes: 1985008,
+  approvedGlbPath: 'assets/sanaa-003-player-rigged-v8.glb',
+  approvedGlbSha256: '980e7ee0cc3011fee65c6c32849ec5f31f6133425d56489f067236bb07e6f7a1',
+  approvedGlbBytes: 9965840,
   sourceHeightUnits: 0.998046875,
   targetHeightUnits: 1.75,
   scale: 896 / 511,
@@ -59,8 +63,9 @@ export const ASSET_CONFIG = Object.freeze({
   followHeight: 2.0,
   followTargetHeight: 1.05,
 
-  // Trial-only NPC cast: the ten optimised NPC characters (NPC pass 3 —
-  // 30 files: LOD0/1/2 per character, in assets/npc/<stem>-lod<0|1|2>.glb).
+  // Trial-only NPC cast: the ten NPC characters (30 approved originals remain
+  // under assets/npc; their compressed counterparts live in this separate dir).
+  npcAssetDir: 'assets/compressed/npc',
   // Distance switching uses the horizontal distance camera -> NPC:
   //   < npcLodDistances.near  -> LOD0   (81-86k tris for 01-04, 27k for 05-10)
   //   < npcLodDistances.far   -> LOD1   (58-61k / 9-10.7k)

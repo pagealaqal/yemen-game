@@ -334,3 +334,43 @@ same-origin access; the `?perf=1` panel is also inside the game frame.
 Re-run after the fix: `python3 SANAA-005/tests/city-integration-verify.py` → **86/86
 passed, 0 failed** (evidence refreshed); `python3 SANAA-005/tests/touch-pad-verify.py`
 → **51/51 passed** (before-fix capture: 15/35).
+
+## 9. Compression kit integration (Manus development branch)
+
+Work branch: `manus1/sanaa-005-pressure-controls`, created from
+`origin/sanaa-005-city-integration-opencode` at `9e6c997`. The integration stays
+inside `SANAA-005/`; `main`, the approved source player, and all 30 source NPC LOD
+files remain unchanged. The optimized files are separate copies under
+`city/assets/compressed/`, with both delivered kit manifests retained alongside them.
+
+The player path now selects `player-webp2048.glb` (1,985,008 B) while the approved
+source remains available and hash-pinned at its original path (9,965,840 B): an
+80.08% size reduction. The 30 optimized NPC LODs total 22,424,312 B versus
+48,218,648 B for their source counterparts (53.49% smaller). Across the player and
+all NPC levels, character assets decrease from 58,184,488 B to 24,409,320 B
+(58.05%). At spawn, the player plus ten LOD1 NPCs total 8,238,888 B instead of
+23,040,516 B (64.24% smaller). These are file-size comparisons; phone GPU
+performance has not been measured here.
+
+`sanaa-city-integration.js` waits for the vendored Three.js r160 `MeshoptDecoder`
+and calls `GLTFLoader.setMeshoptDecoder()` before the player and NPC requests. The
+existing r160 loader handles `EXT_texture_webp`. The optimized player retains all
+26 authored clips; each compressed NPC LOD retains `walk` and `run`. Regression
+checks compare all 31 optimized assets against the delivered manifests and verify
+the declared glTF extensions, while still checking byte identity of the original
+player and 30 NPC assets. The inherited owner-approved analogue stick and
+«جري/قفز» controls are unchanged on this branch.
+
+Verification on Chromium 156 / WebGL2 SwiftShader: `python3 SANAA-005/tests/city-integration-verify.py`
+→ **94/94 passed, 0 failed**. The page
+loaded the player and ten spawn LODs as 11 GLBs / 8,238,888 B; all 30 compressed
+NPC levels later parsed with 0 failures, the player kept all 26 clips, and the
+page/console error checks were clean. `window.__perf` measured the first character
+frame at 27,380 ms and 32 GLB resources / 26,394,328 B after all LODs loaded; the
+resource total includes one city-engine GLB in addition to the 31 compressed
+character GLBs. These are sandbox SwiftShader timings, not phone GPU measurements.
+
+Final touch-control regression re-run: `python3 SANAA-005/tests/touch-pad-verify.py`
+→ **51/51 passed, 0 failed** in 402.5 s (`evidence/touch-pad/touch-pad-results-after.json`).
+This is Chromium touch emulation at 390×844 with real CDP touch events, not a physical
+phone-device run.
