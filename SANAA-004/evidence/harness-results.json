@@ -5,78 +5,78 @@
  "results": {
   "groundHeightAt": {
    "n": 100000,
-   "mean": 0.06958568999997825,
+   "mean": 0.07807404999992422,
    "p50": 0.064,
-   "p95": 0.086,
-   "p99": 0.126,
-   "max": 28.393,
+   "p95": 0.084,
+   "p99": 0.226,
+   "max": 522.961,
    "bytesPerCall": 0.1804,
-   "stubP95": 0.153
+   "stubP95": 0.155
   },
   "isBlocked": {
    "n": 100000,
-   "mean": 0.13013064999999838,
+   "mean": 0.13093524000002635,
    "p50": 0.124,
-   "p95": 0.168,
-   "p99": 0.195,
-   "max": 37.396,
-   "bytesPerCall": 0.262,
-   "stubP95": 0.113
+   "p95": 0.169,
+   "p99": 0.217,
+   "max": 308.515,
+   "bytesPerCall": 0.1652,
+   "stubP95": 0.115
   },
   "queryCircle": {
    "n": 100000,
-   "mean": 0.12446890000003108,
-   "p50": 0.119,
-   "p95": 0.167,
-   "p99": 0.21,
-   "max": 27.7,
-   "bytesPerCall": 0.1732,
-   "stubP95": 0.112
+   "mean": 0.11982984000002067,
+   "p50": 0.114,
+   "p95": 0.155,
+   "p99": 0.232,
+   "max": 44.758,
+   "bytesPerCall": 0.012,
+   "stubP95": 0.113
   },
   "raycast2D": {
    "n": 100000,
-   "mean": 0.4850530399999867,
-   "p50": 0.156,
-   "p95": 1.847,
-   "p99": 3.182,
-   "max": 27.854,
+   "mean": 0.4923358299999966,
+   "p50": 0.159,
+   "p95": 1.88,
+   "p99": 3.19,
+   "max": 33.671,
    "bytesPerCall": 0.0112,
-   "stubP95": 1.19
+   "stubP95": 1.194
   }
  },
- "indexBuildMs": 7.067606,
+ "indexBuildMs": 7.863802,
  "hot": {
   "groundHeightAt": {
    "n": 50000,
-   "mean": 0.08444841999999844,
-   "p50": 0.082,
-   "p95": 0.085,
-   "p99": 0.114,
-   "max": 21.521
+   "mean": 0.08358481999999154,
+   "p50": 0.079,
+   "p95": 0.082,
+   "p99": 0.143,
+   "max": 37.224
   },
   "isBlocked": {
    "n": 50000,
-   "mean": 0.14728410000000997,
-   "p50": 0.144,
-   "p95": 0.156,
-   "p99": 0.183,
-   "max": 30.616
+   "mean": 0.1480061000000146,
+   "p50": 0.135,
+   "p95": 0.186,
+   "p99": 0.294,
+   "max": 51.01
   },
   "queryCircle": {
    "n": 50000,
-   "mean": 0.14842453999997968,
-   "p50": 0.144,
-   "p95": 0.15,
-   "p99": 0.213,
-   "max": 28.861
+   "mean": 0.14871992000001522,
+   "p50": 0.134,
+   "p95": 0.216,
+   "p99": 0.299,
+   "max": 57.535
   },
   "raycast2D": {
    "n": 50000,
-   "mean": 0.16489585999997916,
-   "p50": 0.149,
+   "mean": 0.16755278000002188,
+   "p50": 0.147,
    "p95": 0.204,
-   "p99": 0.206,
-   "max": 17.634
+   "p99": 0.261,
+   "max": 51.543
   }
  },
  "queriesPerFunctionPerFrame": 5,
@@ -84,12 +84,12 @@
   {
    "name": "groundHeightAt.p95<=25us",
    "ok": true,
-   "detail": "0.09us"
+   "detail": "0.08us"
   },
   {
    "name": "groundHeightAt.p99<=50us",
    "ok": true,
-   "detail": "0.13us"
+   "detail": "0.23us"
   },
   {
    "name": "groundHeightAt.noAllocation",
@@ -104,37 +104,37 @@
   {
    "name": "isBlocked.p99<=50us",
    "ok": true,
-   "detail": "0.20us"
+   "detail": "0.22us"
   },
   {
    "name": "isBlocked.noAllocation",
    "ok": true,
-   "detail": "0.3B/call"
+   "detail": "0.2B/call"
   },
   {
    "name": "queryCircle.p95<=25us",
    "ok": true,
-   "detail": "0.17us"
+   "detail": "0.15us"
   },
   {
    "name": "queryCircle.p99<=50us",
    "ok": true,
-   "detail": "0.21us"
+   "detail": "0.23us"
   },
   {
    "name": "queryCircle.noAllocation",
    "ok": true,
-   "detail": "0.2B/call"
+   "detail": "0.0B/call"
   },
   {
    "name": "raycast2D.p95<=150us",
    "ok": true,
-   "detail": "1.85us"
+   "detail": "1.88us"
   },
   {
    "name": "raycast2D.p99<=300us",
    "ok": true,
-   "detail": "3.18us"
+   "detail": "3.19us"
   },
   {
    "name": "raycast2D.noAllocation",
@@ -144,17 +144,17 @@
   {
    "name": "groundHeightAt.worstCase.p95<=25us",
    "ok": true,
-   "detail": "0.09us"
+   "detail": "0.08us"
   },
   {
    "name": "isBlocked.worstCase.p95<=25us",
    "ok": true,
-   "detail": "0.16us"
+   "detail": "0.19us"
   },
   {
    "name": "queryCircle.worstCase.p95<=25us",
    "ok": true,
-   "detail": "0.15us"
+   "detail": "0.22us"
   },
   {
    "name": "raycast2D.worstCase.p95<=150us",
@@ -169,7 +169,7 @@
   {
    "name": "indexBuild<=50ms",
    "ok": true,
-   "detail": "7.1ms"
+   "detail": "7.9ms"
   }
  ],
  "pass": true

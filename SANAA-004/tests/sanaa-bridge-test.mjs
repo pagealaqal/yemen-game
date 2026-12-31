@@ -214,6 +214,26 @@ test('groundHeightAt outside bounds is null (no invented floor at map edges)', (
   assert.equal(bridge.world.groundHeightAt(0, -1000, 0), null);
 });
 
+test('large surfaces never leak ground outside world.bounds (Manus 2 review #1408)', () => {
+  const overflow = createSanaaBridge({
+    bounds: { minX: -50, maxX: 50, minZ: -50, maxZ: 50 },
+    cellSize: 1,
+    obstacles: [],
+    surfaces: [{ type: 'floor', minX: -100, maxX: 100, minZ: -100, maxZ: 100, y: 0 }],
+    spawns: [{ x: 0, z: 0, y: 0, yaw: 0 }],
+  }, { collision: collisionModule });
+  assert.equal(overflow.world.counts.largeSurfaces, 1, 'fixture really classifies the floor as a large surface');
+  assert.equal(overflow.world.counts.surfaceNodes, 0, 'no grid nodes: this is the large-surface path');
+  assert.equal(overflow.world.groundHeightAt(0, 0, 1), 0, 'inside bounds the large floor still resolves');
+  assert.equal(overflow.world.groundHeightAt(50, 0, 1), 0, 'the boundary itself still resolves');
+  assert.equal(overflow.world.groundHeightAt(75, 0, 1), null, 'outside bounds: no ground even from a large surface');
+  assert.equal(overflow.world.groundHeightAt(0, -75, 1), null);
+  assert.equal(overflow.world.groundHeightAt(50.5, 0, 1), null);
+  assert.equal(overflow.collision.isBlocked(75, 0, 0), true, 'collision still reads outside bounds as blocked');
+  assert.equal(overflow.collision.isBlocked(0, 0, 0), false, 'inside bounds, open ground is not blocked');
+  assert.equal(overflow.spawn.validatePlacement({ x: 75, y: 0, z: 0 }), false, 'placement outside bounds is rejected');
+});
+
 // ---------------------------------------------------------------------------
 // 3. collision.isBlocked / queryCircle
 // ---------------------------------------------------------------------------

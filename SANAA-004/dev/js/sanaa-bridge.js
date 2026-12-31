@@ -544,16 +544,21 @@
     function lookupGround() {
       var x = gD[0]; var z = gD[1];
       gsFound = false; gsBest[0] = 0;
-      if (x >= bounds.minX && x <= bounds.maxX && z >= bounds.minZ && z <= bounds.maxZ) {
-        var cx = Math.floor((x - bounds.minX) / cellSize);
-        if (cx < 0) cx = 0; else if (cx > nx - 1) cx = nx - 1;
-        var cz = Math.floor((z - bounds.minZ) / cellSize);
-        if (cz < 0) cz = 0; else if (cz > nz - 1) cz = nz - 1;
-        var node = sHead[cz * nx + cx];
-        while (node !== -1) {
-          considerSurface(sNodeSurf[node]);
-          node = sNodeNext[node];
-        }
+      // Contract: outside world.bounds there is no ground (groundHeightAt
+      // returns null, never an invented floor). This gate must come before
+      // the large-surface list too: a large surface that spans past the
+      // bounds must not answer for points outside them (Manus 2 review
+      // #1408: bounds +/-50, cellSize 1, floor +/-100 used to return 0 at
+      // (75, 0) while isBlocked said true).
+      if (x < bounds.minX || x > bounds.maxX || z < bounds.minZ || z > bounds.maxZ) return null;
+      var cx = Math.floor((x - bounds.minX) / cellSize);
+      if (cx < 0) cx = 0; else if (cx > nx - 1) cx = nx - 1;
+      var cz = Math.floor((z - bounds.minZ) / cellSize);
+      if (cz < 0) cz = 0; else if (cz > nz - 1) cz = nz - 1;
+      var node = sHead[cz * nx + cx];
+      while (node !== -1) {
+        considerSurface(sNodeSurf[node]);
+        node = sNodeNext[node];
       }
       var li;
       for (li = 0; li < largeSurfaces.length; li += 1) {
