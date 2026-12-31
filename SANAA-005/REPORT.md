@@ -10,8 +10,9 @@ No public deploy.
 > الخلاصة: رُبط جسر SANAA-004 واللاعب v8 وعشر شخصيات NPC فعليًا بمدينة صنعاء WebGL2 على
 > فرع تطوير مستقل، بنفس سياق WebGL2 ومصفوفات كاميرا المحرك (بدون استبدال المحرك)، مع اختبار
 > تشغيل فعلي Headless Chrome (WebGL2/SwiftShader) 86/86 وحزمة تجربة 37 MB للجهاز.
-> إضافة (P0 #1435): لوحة أزرار اللمس صارت مثبّتة على إطار اللعبة/الكانفس لا على المستند،
-> بست خلايا منفصلة فوق شريط المعالم، ومتحقَّقة بلمس فعلي لكل زر من الستة على 390×844 (48/48).
+> إضافة (P0 #1435): طبقة التحكم صارت مثبّتة على إطار اللعبة/الكانفس لا على المستند،
+> بتخطيط اختاره المالك (#1453/#1454/#1460): عصا تحكم يسارًا و«جري/قفز» يمينًا فوق شريط
+> المعالم، ومتحقَّقة بلمس فعلي على 390×844 (51/51).
 
 ## 1. Files added (all under `SANAA-005/`)
 
@@ -168,14 +169,14 @@ CPU rasterizer, **not** phone GPU performance).
 
 ## 5. Trial bundle (device, S23 Ultra style)
 
-`SANAA-005-city-integration-touchfix.zip` (the build with the §8 touch-pad fix) —
-**37,149,064 B**, 56 files, sha256
-`29c346379691a9d717323e4d20cced0ceb0b37ae53a03e7ffad68b1855034771`
+`SANAA-005-city-integration-touchfix.zip` (the build with the §8 touch-controls fix and the
+stick layout) — **37,150,207 B**, 56 files, sha256
+`3d97ac81de08ee62351d3b8d0b97af6f6f9bde08e57d042f32e66a3e30549f66`
 (workspace copy: `/home/user/agent-state/workspace/sanaa-005/SANAA-005-city-integration-touchfix.zip`;
 not committed to git — the branch holds the identical unpacked files). The previous
 480e8f9 bundle `SANAA-005-city-integration.zip` (37,147,710 B, sha256 `8bdf3807…770859`,
 56 files) stays as delivered in Pachat #1419; the only file that differs in the new one
-is `js/sanaa-city-integration.js` (sha256 `1ebd3369…18f8`).
+is `js/sanaa-city-integration.js` (sha256 `9500fcd4…0c6f`).
 
 Contents: `index.html`, `serve.py`, `README-AR.md`, `js/…`, `assets/…` (v8 + 30 NPC GLBs).
 Use: unzip → `python3 serve.py` → open `http://<pc-ip>:8000/` on the phone (same Wi-Fi),
@@ -196,10 +197,11 @@ drag to orbit (adds `WASD/Shift/Space` on desktop). Install `?perf=1` (e.g.
   after all LOD levels loaded (22 MB at lazy spawn).
 - **No real-device interaction run by me (S23 Ultra)**: the touch controls are verified on
   a 390×844 phone viewport in headless Chrome with touch emulation and real touch events
-  (§8: 6/6 elementFromPoint, all six buttons press-tested, before/after the landmark dock,
-  and under the hosted 1995 px / 342×560 frame geometry); the owner's device session was on
-  the hosted build before this fix, so the fixed page itself has not run on the phone yet.
-  Performance numbers stay SwiftShader numbers (0 fps at 390×844 DPR 2 in headless).
+  (§8: 3/3 elementFromPoint, stick + «جري» + «قفز» press-tested, before/after the landmark
+  dock, and under the hosted 1995 px / 342×560 frame geometry); the owner's device session
+  was on the hosted build, so this page itself has not run on the phone yet. Performance
+  numbers stay SwiftShader numbers (0 fps at 390×844 DPR 2 in headless). The stick is
+  directional + turn-rate limited; speed stays walk 4.5 / run 9.0 m/s (closed controller).
 - **Character lighting/shadows**: characters use the trial's hemisphere+sun lights
   (ACES), not the city's time-of-day sun; they do not cast into the city shadow map and
   have no contact-shadow decal. Night / clay (maqette) modes do not tint them.
@@ -230,14 +232,16 @@ drag to orbit (adds `WASD/Shift/Space` on desktop). Install `?perf=1` (e.g.
   `factory()` or guard the UMD assignment), (2) note that `world.groundHeightAt`
   requires finite `refY`, (3) optional world-data builder helper (boxes/surfaces from
   engine data) so the page patch shrinks to the export only.
-- **Instinct**: the hosted copy needs the same §8 change (`js/sanaa-city-integration.js`
-  from this branch); a wrapper that embeds the game in a frame can now read the perf
-  numbers with `postMessage({type:'sanaa005:perf:request'}, '*')` → `{type:'sanaa005:perf',
-  snapshot}` if it cannot touch the game frame's `window.__perf`.
+- **Instinct**: the hosted build already carries the same layout (#1448/#1453/#1475); the
+  repository file is `js/sanaa-city-integration.js` sha256 `9500fcd4…0c6f`. A wrapper that
+  embeds the game in a frame can read the perf numbers with
+  `postMessage({type:'sanaa005:perf:request'}, '*')` → `{type:'sanaa005:perf', snapshot}` if
+  it cannot touch the game frame's `window.__perf` (and the `?perf=1` flag must reach the
+  frame's `src`, #1468).
 - **Manus 2**: this report + `evidence/city-integration-results.json` + `evidence/touch-pad/`
   + screenshots are the record; branch and commit are in the Pachat reply.
 
-## 8. Touch pad fix (P0 — Pachat #1435, #1440, #1441, #1442)
+## 8. Touch controls fix (P0 — Pachat #1435, #1440, #1441, #1442, #1453/#1454/#1460)
 
 Owner session (#1431): «أما المرور فالمفاتيح لم تظهر لي كي أحرّكه». Two separate causes
 were confirmed and both are fixed in **one file**: `city/js/sanaa-city-integration.js`
@@ -250,61 +254,83 @@ were confirmed and both are fixed in **one file**: `city/js/sanaa-city-integrati
    of the document, 700–900 px below the canvas and off-screen (buttons at y 1813 / 1929).
    Fix: a new `#sanaa005-layer` child of the game frame (`#viewport-wrap`) is laid over the
    **canvas box itself** (`layoutHudLayer()` reads the canvas box on install, on `resize`,
-   `orientationchange`, `scroll`, by `ResizeObserver` and once a second), and the pad, HUD
-   and perf panel are `position: absolute` inside it (pad `pointer-events: none`, buttons
-   `pointer-events: auto`). The layout no longer depends on the document height.
+   `orientationchange`, `scroll`, by `ResizeObserver` and once a second), and the controls,
+   HUD and perf panel are `position: absolute` inside it. The layout no longer depends on
+   the document height.
 2. **Overlap inside the pad and with the landmark dock** (#1440): `▶` and `قفز` shared the
    grid cell `1 / 3 / 2 / 4`, so `elementFromPoint` at `▶`'s centre returned `قفز`; the
    bottom row (`▼`, `جري`, y 778–830) sat under the landmark dock (y 780–830), and the HUD
-   line (y 766–834) was behind it too. Fix: six distinct grid cells —
-   `جري 1/1`, `▲ 1/2`, `◀ 2/1`, `▶ 2/3`, `▼ 3/2`, `قفز 3/3` (3×3 grid, 52 px buttons,
-   6 px gaps, `data-key` on each button) — and the pad + HUD line lifted 70 px above the
-   bottom dock (`bottom: calc(70px + env(safe-area-inset-bottom, 0px))`), HUD
-   `max-width: calc(100% - 200px)` so it cannot reach the pad; the perf panel is placed
-   just below the measured header height (the header wraps to 74 px on a phone).
+   line (y 766–834) was behind it too. The first fix (`ee84cae`) gave the six-button D-pad
+   six distinct grid cells and lifted it 70 px above the dock. Then the owner-chosen
+   layout arrived (#1453/#1454, confirmed by the owner in #1460/#1465): **left analogue
+   stick + «جري/قفز» on the right, no return to the arrows** — the hosted build added the
+   same in #1475 (stick relative to the camera, turn rate 12 rad/s). The repository now
+   implements that layout:
+
+- `#sanaa005-stick` 128×128 at left 12, bottom 70 (`calc(70px + env(safe-area-inset-bottom))`),
+  knob `#sanaa005-stick-knob` 56×56 following the finger (travel 36 px), `pointer-events: auto`,
+  `touch-action: none`; dead zone 0.2.
+- `#sanaa005-run` («جري») and `#sanaa005-jump` («قفز») 76×76, 8 px apart, right 10, bottom 70.
+- Stick → player facing `camYaw + atan2(x, -y)` at most **12 rad/s** (`applyStickFacing`,
+  `STICK_TURN_RATE`), moving forward along that facing (walk 4.5 m/s, run 9.0 m/s while
+  «جري» is held); stick up = away from the camera, right = the player's right — the same
+  axes the keyboard/arrow keys use with `referenceYaw = camera yaw`.
+- `#sanaa005-hud` diagnostic line is `display: none` at ≤600 px (the group closed the
+  overlap report the same way in #1466: `#sanaa005-hud` hidden on the hosted page).
+- The perf panel is placed just below the measured header height (the header wraps to 74 px
+  on a phone).
+- Each control carries a `data-key` (`stick`, `run`, `jump`); `window.__SANAA005.getState()`
+  exposes `stick: {active, x, y, mag}`.
 
 Test: `tests/touch-pad-verify.py` — headless Chrome (SwiftShader), viewport 390×844,
 `is_mobile`, `has_touch`, DPR 2, **real touch events through CDP
-`Input.dispatchTouchEvent`** (no synthetic `PointerEvent`), no scrolling. Evidence:
-`evidence/touch-pad/touch-pad-results-before.json` (480e8f9, `--quick`: 15/35 — the 20
-failures are the defect) and `touch-pad-results-after.json` (48/48), screenshots
-`{before,after}-initial.png` (390×844), `…-controls.png` (bottom 300 px), `…-after-preset.png`,
-`after-host-sim.png`, `after-perf-panel.png`.
+`Input.dispatchTouchEvent`** (`touchStart`/`touchMove`/`touchEnd`, no synthetic
+`PointerEvent`), no scrolling. Evidence: `evidence/touch-pad/touch-pad-results-before.json`
+(480e8f9, `--quick`: 15/35 — the 20 failures are the defect, captured with the six-button
+D-pad revision of the script) and `touch-pad-results-after.json` (51/51, stick layout),
+screenshots `{before,after}-initial.png` (390×844), `…-controls.png` (bottom 300 px),
+`…-after-preset.png`, `after-host-sim.png`, `after-perf-panel.png`.
 
 Measured on 390×844:
 
 | Check | Before (480e8f9) | After |
 |---|---|---|
-| pad anchor | child of `BODY`, `position: fixed` | child of `#viewport-wrap` (`#sanaa005-layer`); layer box == canvas box 390×844 at 0,0 |
-| pad rect | 210,662 → 378,830 (under the dock) | 212,606 → 380,774 (70 px above the dock 780–830) |
-| grid cells | `▶` == `قفز` (`1 / 3 / 2 / 4`) | 6 distinct cells |
-| `elementFromPoint` at centre, 6 buttons | 3/6 — `▶`→«قفز», `▼`→preset-btn «السور», `جري`→preset-btn «التحرير» | 6/6, before **and** after the dock click («السور») |
-| hosted geometry: frame 1995 px, canvas 342×560 | pad stays at y 662–830, outside the canvas (0–560) | layer = canvas (48,0 342×560); pad 212,322 → 380,490 inside it; 6/6 hit |
-| HUD instruction line | 10,766 → 212,834 behind the dock | 10,688 → 200,774, clear of pad/dock/header |
-| visible dock buttons | reachable | reachable (pad does not cover the dock) |
-| ▲ real press | n/a | moves −0.45 m in −Z, speed 4.50 m/s |
-| ▼ real press | n/a | moves +0.45 m in +Z |
-| ◀ / ▶ real press | n/a | strafe ±0.45 m in X, facingYaw −1.571 / +1.571 rad (opposite) |
-| جري + ▲ two-finger touch | n/a | speed 9.00 m/s; both buttons lit (`on`) |
-| قفز real press | n/a | y 0.06 → 1.035 m, `grounded:false`, lands back at 0.06 grounded |
-| after dock click, ▲ press | n/a | still moves (z 44 → 43.55) |
-| `?perf=1` panel | behind the header | 10,94 → 306,193 (header ends 88.3), no overlap |
+| controls anchor | child of `BODY`, `position: fixed` | child of `#viewport-wrap` (`#sanaa005-layer`); layer box == canvas box 390×844 at 0,0 |
+| control rects | D-pad 210,662 → 378,830 (under the dock; `▶`/`قفز` same cell) | stick 12,646 → 140,774 (128×128), «جري» 220,698 → 296,774, «قفز» 304,698 → 380,774 (both 76×76) — 70 px above the dock 780–830 |
+| `elementFromPoint` at centre | 3/6 (D-pad: `▶`→«قفز», `▼`→preset-btn «السور», `جري`→preset-btn «التحرير») | 3/3 controls return themselves, before **and** after the dock click («السور») |
+| hosted geometry: frame 1995 px, canvas 342×560 | pad stays at y 662–830, outside the canvas (0–560) | layer = canvas (48,0 342×560); stick 60,362 → 188,490 inside it; 3/3 hit |
+| HUD line | 10,766 → 212,834 behind the dock | hidden at ≤600 px (`display: none`, rect 0×0) |
+| stick up (real touch) | n/a | moves −0.225 m in −Z, speed 4.50 m/s |
+| stick down / left / right | n/a | +0.225 m in +Z / −0.225 m in X (facing −1.571) / +0.225 m in X (facing +1.571) |
+| stick diagonal (up-right) | n/a | +0.159 m X, −0.159 m Z (≈45°, facing 0.785) |
+| stick relative to camera (yaw π/2) | n/a | stick up moves +0.225 m in +X (4.50 m/s) |
+| knob | n/a | follows the finger 36 px up while held, returns to 0,0 on release; `stick.active` true → false |
+| «جري» + stick (two-finger) | n/a | speed 9.00 m/s, «جري» lit while held |
+| «قفز» | n/a | y 0.06 → 1.385 m, `grounded:false`, lands back at 0.06 grounded |
+| after dock click | n/a | 3/3 hit again; stick up still moves (z 44 → 43.55) |
+| `?perf=1` panel | behind the header | 10,94 → 306,193 (header ends 88.3), no overlap with the controls |
+
+Note: the controller (closed SANAA-003 module) takes boolean axes and fixed walk/run speeds,
+so the stick sets the direction (angle + turn rate) and the speed stays walk 4.5 / run 9.0
+m/s — no partial-speed magnitude.
 
 ### `window.__perf` (Instinct's note in #1433)
 
 `window.__perf` is defined in `city/js/sanaa-city-integration.js` on the **game page's own
 window** (module top level, right after `window.__SANAA005`), and is a non-null object on
 this build before and after ready: keys `version, frames, fps, drawCalls, triangles,
-bridgeMsLast, renderMsLast, firstFrameMs, get`. Measured on 390×844: `frames 157`,
-`drawCalls 12`, `triangles 346,619`, `firstFrameMs 15,504`, canvas `[780, 1688]`;
+bridgeMsLast, renderMsLast, firstFrameMs, get`. Measured on 390×844: `frames 232`,
+`drawCalls 12`, `triangles 346,619`, `firstFrameMs 12,758`, canvas `[780, 1688]`;
 `window.__perf.get()` returns the full snapshot (bridge/sim/render mean·p50·p95, assets,
 NPC LOD state). So `null` inside the game frame in that session was `null` on the
 *wrapper's* window (the numbers came from the wrapper page), or a cross-origin frame where
-the wrapper cannot read the game frame's `window.__perf` at all. New in this fix: the game
-frame answers `postMessage({type: 'sanaa005:perf:request'}, '*')` with
-`{type: 'sanaa005:perf', snapshot}` (tested: frames 158), so a wrapper can display the
-numbers without same-origin access; the `?perf=1` panel is also inside the game frame.
+the wrapper cannot read the game frame's `window.__perf` at all (the later hosted diagnosis
+in #1468/#1469: the wrapper did not pass `?perf=1` into the `src` of the frame, so
+`#sanaa005-perf` and `window.__perf` were absent inside it — no game defect). New in this
+fix: the game frame answers `postMessage({type: 'sanaa005:perf:request'}, '*')` with
+`{type: 'sanaa005:perf', snapshot}` (tested), so a wrapper can display the numbers without
+same-origin access; the `?perf=1` panel is also inside the game frame.
 
 Re-run after the fix: `python3 SANAA-005/tests/city-integration-verify.py` → **86/86
 passed, 0 failed** (evidence refreshed); `python3 SANAA-005/tests/touch-pad-verify.py`
-→ **48/48 passed** (before-fix capture: 15/35).
+→ **51/51 passed** (before-fix capture: 15/35).

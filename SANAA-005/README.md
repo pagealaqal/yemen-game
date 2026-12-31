@@ -14,8 +14,8 @@ python3 serve.py        # serves the city page at http://127.0.0.1:8000/
 ```
 
 Open the printed URL in a WebGL2 browser (Chrome). On a phone on the same Wi-Fi use
-the printed LAN URL. Controls: on-screen ▲▼◀▶ / جري / قفز, `WASD`/arrows, `Shift`,
-`Space`, drag to orbit, wheel to zoom. Short Arabic instructions: `city/README-AR.md`.
+the printed LAN URL. Controls: on-screen analogue stick (left) + جري / قفز (right), `WASD`/arrows,
+`Shift`, `Space`, drag to orbit, wheel to zoom. Short Arabic instructions: `city/README-AR.md`.
 
 ## Performance surface (for Instinct)
 
@@ -37,13 +37,16 @@ means all checks passed (last run: 86/86).
 Touch controls on a phone viewport (390×844, touch emulation, real touch events):
 
 ```sh
-python3 SANAA-005/tests/touch-pad-verify.py          # after-fix run: 48/48
+python3 SANAA-005/tests/touch-pad-verify.py          # after-fix run: 51/51
 python3 SANAA-005/tests/touch-pad-verify.py --quick --label before   # layout/hit checks only
 ```
 
 Writes `evidence/touch-pad/touch-pad-results-<label>.json` and the screenshots; exit
-code 0 means all checks passed. The pad is anchored to the game frame (`#viewport-wrap`)
-over the canvas box, six distinct grid cells, 70 px above the landmark dock.
+code 0 means all checks passed. Controls (owner-chosen layout): analogue stick on the
+left (`#sanaa005-stick`, relative to the camera yaw, turn rate 12 rad/s), «جري» and
+«قفز» on the right, all inside a layer anchored to the game frame (`#viewport-wrap`)
+over the canvas box and 70 px above the landmark dock; the HUD diagnostic line is
+hidden at ≤600 px.
 
 ## Layout
 
@@ -61,8 +64,8 @@ over the canvas box, six distinct grid cells, 70 px above the landmark dock.
 
 ## Trial bundle
 
-`SANAA-005-city-integration-touchfix.zip` (37,149,064 B, sha256 `29c34637…034771`, 56
-files) is the same `city/` folder with the touch-pad fix (§8 of `REPORT.md`), ready for
-the S23 Ultra (`python3 serve.py` or static hosting). The earlier 480e8f9 bundle
+`SANAA-005-city-integration-touchfix.zip` (37,150,207 B, sha256 `3d97ac81…30549f66`, 56
+files) is the same `city/` folder with the touch-controls fix and stick layout (§8 of `REPORT.md`),
+ready for the S23 Ultra (`python3 serve.py` or static hosting). The earlier 480e8f9 bundle
 `SANAA-005-city-integration.zip` (37,147,710 B, sha256 `8bdf3807…770859`) differs only
-in `js/sanaa-city-integration.js`.
+in `js/sanaa-city-integration.js` (sha256 `9500fcd4…0c6f`).

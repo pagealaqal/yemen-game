@@ -8,7 +8,7 @@
   "deviceScaleFactor": 2,
   "isMobile": true,
   "hasTouch": true,
-  "loadSeconds": 13.0,
+  "loadSeconds": 12.8,
   "ready": {
    "ready": true,
    "error": null
@@ -57,29 +57,47 @@
    "bottom": 844
   },
   "layerEqualsCanvas": true,
-  "padParent": [
+  "controlsParent": [
+   "DIV#sanaa005-stick",
    "DIV#sanaa005-pad",
    "DIV#sanaa005-layer",
    "MAIN#viewport-wrap",
    "BODY"
   ],
-  "padInFrame": true,
+  "controlsInFrame": true,
   "pad": {
-   "x": 212,
-   "y": 606,
-   "w": 168,
-   "h": 168,
-   "right": 380,
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "stick": {
+   "x": 12,
+   "y": 646,
+   "w": 128,
+   "h": 128,
+   "right": 140,
    "bottom": 774
+  },
+  "knob": {
+   "x": 48,
+   "y": 682,
+   "w": 56,
+   "h": 56,
+   "right": 104,
+   "bottom": 738
   },
   "hud": {
-   "x": 10,
-   "y": 688,
-   "w": 190,
-   "h": 86,
-   "right": 200,
-   "bottom": 774
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "right": 0,
+   "bottom": 0
   },
+  "hudVisible": false,
   "perf": null,
   "dock": {
    "x": 70,
@@ -113,150 +131,54 @@
    "right": 64,
    "bottom": 830
   },
-  "btns": [
+  "controls": [
    {
-    "label": "▲",
-    "key": "forward",
-    "cls": "",
+    "key": "stick",
+    "label": "عصا",
+    "id": "sanaa005-stick",
     "rect": {
-     "x": 270,
-     "y": 606,
-     "w": 52,
-     "h": 52,
-     "right": 322,
-     "bottom": 658
-    },
-    "center": [
-     296,
-     632
-    ],
-    "gridRowStart": "1",
-    "gridColumnStart": "2",
-    "gridRowEnd": "2",
-    "gridColumnEnd": "3",
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "forward",
-     "text": "▲"
-    },
-    "hitIsSelf": true,
-    "inCanvas": true
-   },
-   {
-    "label": "◀",
-    "key": "left",
-    "cls": "",
-    "rect": {
-     "x": 212,
-     "y": 664,
-     "w": 52,
-     "h": 52,
-     "right": 264,
-     "bottom": 716
-    },
-    "center": [
-     238,
-     690
-    ],
-    "gridRowStart": "2",
-    "gridColumnStart": "1",
-    "gridRowEnd": "3",
-    "gridColumnEnd": "2",
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "left",
-     "text": "◀"
-    },
-    "hitIsSelf": true,
-    "inCanvas": true
-   },
-   {
-    "label": "▶",
-    "key": "right",
-    "cls": "",
-    "rect": {
-     "x": 328,
-     "y": 664,
-     "w": 52,
-     "h": 52,
-     "right": 380,
-     "bottom": 716
-    },
-    "center": [
-     354,
-     690
-    ],
-    "gridRowStart": "2",
-    "gridColumnStart": "3",
-    "gridRowEnd": "3",
-    "gridColumnEnd": "4",
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "right",
-     "text": "▶"
-    },
-    "hitIsSelf": true,
-    "inCanvas": true
-   },
-   {
-    "label": "▼",
-    "key": "back",
-    "cls": "",
-    "rect": {
-     "x": 270,
-     "y": 722,
-     "w": 52,
-     "h": 52,
-     "right": 322,
+     "x": 12,
+     "y": 646,
+     "w": 128,
+     "h": 128,
+     "right": 140,
      "bottom": 774
     },
     "center": [
-     296,
-     748
+     76,
+     710
     ],
-    "gridRowStart": "3",
-    "gridColumnStart": "2",
-    "gridRowEnd": "4",
-    "gridColumnEnd": "3",
+    "visible": true,
     "hit": {
-     "tag": "BUTTON",
-     "id": null,
+     "tag": "DIV",
+     "id": "sanaa005-stick",
      "cls": "",
-     "key": "back",
-     "text": "▼"
+     "key": "stick",
+     "text": ""
     },
     "hitIsSelf": true,
     "inCanvas": true
    },
    {
-    "label": "جري",
     "key": "run",
-    "cls": "run",
+    "label": "جري",
+    "id": "sanaa005-run",
     "rect": {
-     "x": 212,
-     "y": 606,
-     "w": 52,
-     "h": 52,
-     "right": 264,
-     "bottom": 658
+     "x": 220,
+     "y": 698,
+     "w": 76,
+     "h": 76,
+     "right": 296,
+     "bottom": 774
     },
     "center": [
-     238,
-     632
+     258,
+     736
     ],
-    "gridRowStart": "1",
-    "gridColumnStart": "1",
-    "gridRowEnd": "2",
-    "gridColumnEnd": "2",
+    "visible": true,
     "hit": {
      "tag": "BUTTON",
-     "id": null,
+     "id": "sanaa005-run",
      "cls": ".run",
      "key": "run",
      "text": "جري"
@@ -265,28 +187,25 @@
     "inCanvas": true
    },
    {
-    "label": "قفز",
     "key": "jump",
-    "cls": "jump",
+    "label": "قفز",
+    "id": "sanaa005-jump",
     "rect": {
-     "x": 328,
-     "y": 722,
-     "w": 52,
-     "h": 52,
+     "x": 304,
+     "y": 698,
+     "w": 76,
+     "h": 76,
      "right": 380,
      "bottom": 774
     },
     "center": [
-     354,
-     748
+     342,
+     736
     ],
-    "gridRowStart": "3",
-    "gridColumnStart": "3",
-    "gridRowEnd": "4",
-    "gridColumnEnd": "4",
+    "visible": true,
     "hit": {
      "tag": "BUTTON",
-     "id": null,
+     "id": "sanaa005-jump",
      "cls": ".jump",
      "key": "jump",
      "text": "قفز"
@@ -593,29 +512,47 @@
    "bottom": 844
   },
   "layerEqualsCanvas": true,
-  "padParent": [
+  "controlsParent": [
+   "DIV#sanaa005-stick",
    "DIV#sanaa005-pad",
    "DIV#sanaa005-layer",
    "MAIN#viewport-wrap",
    "BODY"
   ],
-  "padInFrame": true,
+  "controlsInFrame": true,
   "pad": {
-   "x": 212,
-   "y": 606,
-   "w": 168,
-   "h": 168,
-   "right": 380,
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "right": 390,
+   "bottom": 844
+  },
+  "stick": {
+   "x": 12,
+   "y": 646,
+   "w": 128,
+   "h": 128,
+   "right": 140,
    "bottom": 774
+  },
+  "knob": {
+   "x": 48,
+   "y": 682,
+   "w": 56,
+   "h": 56,
+   "right": 104,
+   "bottom": 738
   },
   "hud": {
-   "x": 10,
-   "y": 688,
-   "w": 190,
-   "h": 86,
-   "right": 200,
-   "bottom": 774
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "right": 0,
+   "bottom": 0
   },
+  "hudVisible": false,
   "perf": null,
   "dock": {
    "x": 70,
@@ -649,150 +586,54 @@
    "right": 64,
    "bottom": 830
   },
-  "btns": [
+  "controls": [
    {
-    "label": "▲",
-    "key": "forward",
-    "cls": "",
+    "key": "stick",
+    "label": "عصا",
+    "id": "sanaa005-stick",
     "rect": {
-     "x": 270,
-     "y": 606,
-     "w": 52,
-     "h": 52,
-     "right": 322,
-     "bottom": 658
-    },
-    "center": [
-     296,
-     632
-    ],
-    "gridRowStart": "1",
-    "gridColumnStart": "2",
-    "gridRowEnd": "2",
-    "gridColumnEnd": "3",
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "forward",
-     "text": "▲"
-    },
-    "hitIsSelf": true,
-    "inCanvas": true
-   },
-   {
-    "label": "◀",
-    "key": "left",
-    "cls": "",
-    "rect": {
-     "x": 212,
-     "y": 664,
-     "w": 52,
-     "h": 52,
-     "right": 264,
-     "bottom": 716
-    },
-    "center": [
-     238,
-     690
-    ],
-    "gridRowStart": "2",
-    "gridColumnStart": "1",
-    "gridRowEnd": "3",
-    "gridColumnEnd": "2",
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "left",
-     "text": "◀"
-    },
-    "hitIsSelf": true,
-    "inCanvas": true
-   },
-   {
-    "label": "▶",
-    "key": "right",
-    "cls": "",
-    "rect": {
-     "x": 328,
-     "y": 664,
-     "w": 52,
-     "h": 52,
-     "right": 380,
-     "bottom": 716
-    },
-    "center": [
-     354,
-     690
-    ],
-    "gridRowStart": "2",
-    "gridColumnStart": "3",
-    "gridRowEnd": "3",
-    "gridColumnEnd": "4",
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "right",
-     "text": "▶"
-    },
-    "hitIsSelf": true,
-    "inCanvas": true
-   },
-   {
-    "label": "▼",
-    "key": "back",
-    "cls": "",
-    "rect": {
-     "x": 270,
-     "y": 722,
-     "w": 52,
-     "h": 52,
-     "right": 322,
+     "x": 12,
+     "y": 646,
+     "w": 128,
+     "h": 128,
+     "right": 140,
      "bottom": 774
     },
     "center": [
-     296,
-     748
+     76,
+     710
     ],
-    "gridRowStart": "3",
-    "gridColumnStart": "2",
-    "gridRowEnd": "4",
-    "gridColumnEnd": "3",
+    "visible": true,
     "hit": {
-     "tag": "BUTTON",
-     "id": null,
+     "tag": "DIV",
+     "id": "sanaa005-stick",
      "cls": "",
-     "key": "back",
-     "text": "▼"
+     "key": "stick",
+     "text": ""
     },
     "hitIsSelf": true,
     "inCanvas": true
    },
    {
-    "label": "جري",
     "key": "run",
-    "cls": "run",
+    "label": "جري",
+    "id": "sanaa005-run",
     "rect": {
-     "x": 212,
-     "y": 606,
-     "w": 52,
-     "h": 52,
-     "right": 264,
-     "bottom": 658
+     "x": 220,
+     "y": 698,
+     "w": 76,
+     "h": 76,
+     "right": 296,
+     "bottom": 774
     },
     "center": [
-     238,
-     632
+     258,
+     736
     ],
-    "gridRowStart": "1",
-    "gridColumnStart": "1",
-    "gridRowEnd": "2",
-    "gridColumnEnd": "2",
+    "visible": true,
     "hit": {
      "tag": "BUTTON",
-     "id": null,
+     "id": "sanaa005-run",
      "cls": ".run",
      "key": "run",
      "text": "جري"
@@ -801,28 +642,25 @@
     "inCanvas": true
    },
    {
-    "label": "قفز",
     "key": "jump",
-    "cls": "jump",
+    "label": "قفز",
+    "id": "sanaa005-jump",
     "rect": {
-     "x": 328,
-     "y": 722,
-     "w": 52,
-     "h": 52,
+     "x": 304,
+     "y": 698,
+     "w": 76,
+     "h": 76,
      "right": 380,
      "bottom": 774
     },
     "center": [
-     354,
-     748
+     342,
+     736
     ],
-    "gridRowStart": "3",
-    "gridColumnStart": "3",
-    "gridRowEnd": "4",
-    "gridColumnEnd": "4",
+    "visible": true,
     "hit": {
      "tag": "BUTTON",
-     "id": null,
+     "id": "sanaa005-jump",
      "cls": ".jump",
      "key": "jump",
      "text": "قفز"
@@ -1129,29 +967,47 @@
    "bottom": 560
   },
   "layerEqualsCanvas": true,
-  "padParent": [
+  "controlsParent": [
+   "DIV#sanaa005-stick",
    "DIV#sanaa005-pad",
    "DIV#sanaa005-layer",
    "MAIN#viewport-wrap",
    "BODY"
   ],
-  "padInFrame": true,
+  "controlsInFrame": true,
   "pad": {
-   "x": 212,
-   "y": 322,
-   "w": 168,
-   "h": 168,
-   "right": 380,
+   "x": 48,
+   "y": 0,
+   "w": 342,
+   "h": 560,
+   "right": 390,
+   "bottom": 560
+  },
+  "stick": {
+   "x": 60,
+   "y": 362,
+   "w": 128,
+   "h": 128,
+   "right": 188,
    "bottom": 490
+  },
+  "knob": {
+   "x": 96,
+   "y": 398,
+   "w": 56,
+   "h": 56,
+   "right": 152,
+   "bottom": 454
   },
   "hud": {
-   "x": 58,
-   "y": 386,
-   "w": 142,
-   "h": 104,
-   "right": 200,
-   "bottom": 490
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "right": 0,
+   "bottom": 0
   },
+  "hudVisible": false,
   "perf": null,
   "dock": {
    "x": 70,
@@ -1185,150 +1041,54 @@
    "right": 64,
    "bottom": 830
   },
-  "btns": [
+  "controls": [
    {
-    "label": "▲",
-    "key": "forward",
-    "cls": "",
+    "key": "stick",
+    "label": "عصا",
+    "id": "sanaa005-stick",
     "rect": {
-     "x": 270,
-     "y": 322,
-     "w": 52,
-     "h": 52,
-     "right": 322,
-     "bottom": 374
-    },
-    "center": [
-     296,
-     348
-    ],
-    "gridRowStart": "1",
-    "gridColumnStart": "2",
-    "gridRowEnd": "2",
-    "gridColumnEnd": "3",
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "forward",
-     "text": "▲"
-    },
-    "hitIsSelf": true,
-    "inCanvas": true
-   },
-   {
-    "label": "◀",
-    "key": "left",
-    "cls": "",
-    "rect": {
-     "x": 212,
-     "y": 380,
-     "w": 52,
-     "h": 52,
-     "right": 264,
-     "bottom": 432
-    },
-    "center": [
-     238,
-     406
-    ],
-    "gridRowStart": "2",
-    "gridColumnStart": "1",
-    "gridRowEnd": "3",
-    "gridColumnEnd": "2",
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "left",
-     "text": "◀"
-    },
-    "hitIsSelf": true,
-    "inCanvas": true
-   },
-   {
-    "label": "▶",
-    "key": "right",
-    "cls": "",
-    "rect": {
-     "x": 328,
-     "y": 380,
-     "w": 52,
-     "h": 52,
-     "right": 380,
-     "bottom": 432
-    },
-    "center": [
-     354,
-     406
-    ],
-    "gridRowStart": "2",
-    "gridColumnStart": "3",
-    "gridRowEnd": "3",
-    "gridColumnEnd": "4",
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "right",
-     "text": "▶"
-    },
-    "hitIsSelf": true,
-    "inCanvas": true
-   },
-   {
-    "label": "▼",
-    "key": "back",
-    "cls": "",
-    "rect": {
-     "x": 270,
-     "y": 438,
-     "w": 52,
-     "h": 52,
-     "right": 322,
+     "x": 60,
+     "y": 362,
+     "w": 128,
+     "h": 128,
+     "right": 188,
      "bottom": 490
     },
     "center": [
-     296,
-     464
+     124,
+     426
     ],
-    "gridRowStart": "3",
-    "gridColumnStart": "2",
-    "gridRowEnd": "4",
-    "gridColumnEnd": "3",
+    "visible": true,
     "hit": {
-     "tag": "BUTTON",
-     "id": null,
+     "tag": "DIV",
+     "id": "sanaa005-stick",
      "cls": "",
-     "key": "back",
-     "text": "▼"
+     "key": "stick",
+     "text": ""
     },
     "hitIsSelf": true,
     "inCanvas": true
    },
    {
-    "label": "جري",
     "key": "run",
-    "cls": "run",
+    "label": "جري",
+    "id": "sanaa005-run",
     "rect": {
-     "x": 212,
-     "y": 322,
-     "w": 52,
-     "h": 52,
-     "right": 264,
-     "bottom": 374
+     "x": 220,
+     "y": 414,
+     "w": 76,
+     "h": 76,
+     "right": 296,
+     "bottom": 490
     },
     "center": [
-     238,
-     348
+     258,
+     452
     ],
-    "gridRowStart": "1",
-    "gridColumnStart": "1",
-    "gridRowEnd": "2",
-    "gridColumnEnd": "2",
+    "visible": true,
     "hit": {
      "tag": "BUTTON",
-     "id": null,
+     "id": "sanaa005-run",
      "cls": ".run",
      "key": "run",
      "text": "جري"
@@ -1337,28 +1097,25 @@
     "inCanvas": true
    },
    {
-    "label": "قفز",
     "key": "jump",
-    "cls": "jump",
+    "label": "قفز",
+    "id": "sanaa005-jump",
     "rect": {
-     "x": 328,
-     "y": 438,
-     "w": 52,
-     "h": 52,
+     "x": 304,
+     "y": 414,
+     "w": 76,
+     "h": 76,
      "right": 380,
      "bottom": 490
     },
     "center": [
-     354,
-     464
+     342,
+     452
     ],
-    "gridRowStart": "3",
-    "gridColumnStart": "3",
-    "gridRowEnd": "4",
-    "gridColumnEnd": "4",
+    "visible": true,
     "hit": {
      "tag": "BUTTON",
-     "id": null,
+     "id": "sanaa005-jump",
      "cls": ".jump",
      "key": "jump",
      "text": "قفز"
@@ -1640,12 +1397,12 @@
    "bottom": 844
   },
   "layerEqualsCanvas": true,
-  "pad": {
-   "x": 212,
-   "y": 606,
-   "w": 168,
-   "h": 168,
-   "right": 380,
+  "stick": {
+   "x": 12,
+   "y": 646,
+   "w": 128,
+   "h": 128,
+   "right": 140,
    "bottom": 774
   }
  },
@@ -1665,43 +1422,43 @@
   ],
   "hasGet": true,
   "live": {
-   "frames": 164,
+   "frames": 232,
    "fps": 0,
    "drawCalls": 12,
    "triangles": 346619,
    "bridgeMsLast": 0.1,
-   "renderMsLast": 0.7,
-   "firstFrameMs": 13011
+   "renderMsLast": 0.6,
+   "firstFrameMs": 12758
   },
   "messageReply": {
    "version": 1,
    "perfMode": false,
-   "frames": 166,
+   "frames": 234,
    "fps": 0,
-   "firstFrameMs": 13011,
+   "firstFrameMs": 12758,
    "bridgeMs": {
-    "samples": 166,
-    "mean": 0.0566,
+    "samples": 234,
+    "mean": 0.0521,
     "p50": 0,
     "p95": 0.2,
     "min": 0,
-    "max": 1.4
+    "max": 1.2
    },
    "simMs": {
-    "samples": 166,
-    "mean": 0.4855,
+    "samples": 234,
+    "mean": 0.6175,
     "p50": 0.4,
-    "p95": 0.8,
+    "p95": 1.2,
     "min": 0.2,
-    "max": 6.7
+    "max": 15
    },
    "renderMs": {
-    "samples": 166,
-    "mean": 29.0199,
+    "samples": 234,
+    "mean": 34.0235,
     "p50": 0.7,
-    "p95": 3.1,
+    "p95": 3.5,
     "min": 0.4,
-    "max": 2627.1
+    "max": 2767.2
    },
    "drawCalls": 12,
    "triangles": 346619,
@@ -1710,24 +1467,24 @@
     1688
    ],
    "bridgeQueries": {
-    "blockedQueries": 533,
-    "circleQueries": 127,
-    "rayQueries": 85,
-    "groundQueries": 150,
+    "blockedQueries": 933,
+    "circleQueries": 226,
+    "rayQueries": 184,
+    "groundQueries": 253,
     "spawnCalls": 1,
-    "resolveCalls": 127,
-    "totalQueries": 895
+    "resolveCalls": 226,
+    "totalQueries": 1596
    },
    "assets": {
-    "glbFiles": 14,
-    "glbBytes": 29676968,
-    "npcLevelsLoaded": 13,
+    "glbFiles": 16,
+    "glbBytes": 37419816,
+    "npcLevelsLoaded": 15,
     "npcLevelsTotal": 30
    },
    "npcs": {
     "count": 10,
     "visibleTriangles": 331015,
-    "loadedLevels": 13,
+    "loadedLevels": 15,
     "pendingLoads": 0,
     "failedLevels": 0,
     "lods": [
@@ -1750,7 +1507,7 @@
     "wrapperPosition": [
      0,
      0.06,
-     42.87499999999996
+     42.64999999999995
     ]
    },
    "note": "Character render pass + bridge/controller/sim samples (last 300 frames). City pass timing is the engine its own; fps is device/software dependent."
@@ -1758,19 +1515,19 @@
   "snapshot": {
    "version": 1,
    "perfMode": false,
-   "frames": 165,
+   "frames": 233,
    "fps": 0,
    "drawCalls": 12,
    "triangles": 346619,
-   "firstFrameMs": 13011,
+   "firstFrameMs": 12758,
    "canvas": [
     780,
     1688
    ],
    "assets": {
-    "glbFiles": 14,
-    "glbBytes": 29676968,
-    "npcLevelsLoaded": 13,
+    "glbFiles": 16,
+    "glbBytes": 37419816,
+    "npcLevelsLoaded": 15,
     "npcLevelsTotal": 30
    }
   }
@@ -1779,9 +1536,9 @@
   "perf": {
    "x": 10,
    "y": 94,
-   "w": 282.9,
+   "w": 296.2,
    "h": 99.2,
-   "right": 292.9,
+   "right": 306.2,
    "bottom": 193.2
   },
   "canvas": {
@@ -1800,30 +1557,22 @@
    "right": 376,
    "bottom": 88.3
   },
-  "pad": {
-   "x": 212,
-   "y": 606,
-   "w": 168,
-   "h": 168,
-   "right": 380,
-   "bottom": 774
-  },
-  "hud": {
-   "x": 10,
-   "y": 688,
-   "w": 190,
-   "h": 86,
-   "right": 200,
+  "stick": {
+   "x": 12,
+   "y": 646,
+   "w": 128,
+   "h": 128,
+   "right": 140,
    "bottom": 774
   }
  },
  "summary": {
   "label": "after",
-  "checks": 48,
-  "passed": 48,
+  "checks": 51,
+  "passed": 51,
   "failed": 0,
   "failures": [],
-  "seconds": 498.3,
+  "seconds": 663.6,
   "quick": false
  },
  "check_log": [
@@ -1836,24 +1585,25 @@
    }
   },
   {
-   "name": "[before-dock] six touch buttons present with distinct keys",
+   "name": "[before-dock] three touch controls present (stick + جري + قفز)",
    "pass": true,
    "details": {
-    "labels": [
-     "▲",
-     "◀",
-     "▶",
-     "▼",
-     "جري",
-     "قفز"
-    ],
-    "keys": [
-     "forward",
-     "left",
-     "right",
-     "back",
-     "run",
-     "jump"
+    "controls": [
+     [
+      "stick",
+      "عصا",
+      true
+     ],
+     [
+      "run",
+      "جري",
+      true
+     ],
+     [
+      "jump",
+      "قفز",
+      true
+     ]
     ]
    }
   },
@@ -1861,13 +1611,14 @@
    "name": "[before-dock] control layer is anchored inside the game frame (#viewport-wrap)",
    "pass": true,
    "details": {
-    "padParent": [
+    "parent": [
+     "DIV#sanaa005-stick",
      "DIV#sanaa005-pad",
      "DIV#sanaa005-layer",
      "MAIN#viewport-wrap",
      "BODY"
     ],
-    "padInFrame": true
+    "inFrame": true
    }
   },
   {
@@ -1913,80 +1664,54 @@
    ]
   },
   {
-   "name": "[before-dock] all six buttons lie inside the canvas / viewport",
+   "name": "[before-dock] all three controls lie inside the canvas / viewport",
    "pass": true,
    "details": {
     "outside": []
    }
   },
   {
-   "name": "[before-dock] every button is at least 44x44 px",
+   "name": "[before-dock] every control is at least 44x44 px",
    "pass": true,
    "details": {
     "small": []
    }
   },
   {
-   "name": "[before-dock] six distinct grid cells (no shared cell)",
+   "name": "[before-dock] stick is 128x128 and جري/قفز are 76x76",
    "pass": true,
    "details": {
-    "cells": [
-     [
-      "1",
-      "2",
-      "2",
-      "3"
-     ],
-     [
-      "2",
-      "1",
-      "3",
-      "2"
-     ],
-     [
-      "2",
-      "3",
-      "3",
-      "4"
-     ],
-     [
-      "3",
-      "2",
-      "4",
-      "3"
-     ],
-     [
-      "1",
-      "1",
-      "2",
-      "2"
-     ],
-     [
-      "3",
-      "3",
-      "4",
-      "4"
-     ]
+    "stick": [
+     128,
+     128
+    ],
+    "run": [
+     76,
+     76
+    ],
+    "jump": [
+     76,
+     76
     ]
    }
   },
   {
-   "name": "[before-dock] buttons do not overlap each other",
+   "name": "[before-dock] controls do not overlap each other",
    "pass": true,
    "details": {
     "overlaps": []
    }
   },
   {
-   "name": "[before-dock] pad does not overlap the landmark dock / bottom HUD / compass / header",
+   "name": "[before-dock] controls do not overlap the landmark dock / bottom HUD / compass / header",
    "pass": true,
    "details": {
-    "pad": {
-     "x": 212,
-     "y": 606,
-     "w": 168,
-     "h": 168,
-     "right": 380,
+    "stick": {
+     "x": 12,
+     "y": 646,
+     "w": 128,
+     "h": 128,
+     "right": 140,
      "bottom": 774
     },
     "dock": {
@@ -2024,37 +1749,22 @@
    }
   },
   {
-   "name": "[before-dock] HUD instruction line sits inside the canvas and clear of pad/dock/header",
+   "name": "[before-dock] HUD diagnostic line hidden on the phone width (no overlap with the controls)",
    "pass": true,
    "details": {
+    "hudVisible": false,
     "hud": {
-     "x": 10,
-     "y": 688,
-     "w": 190,
-     "h": 86,
-     "right": 200,
-     "bottom": 774
-    },
-    "pad": {
-     "x": 212,
-     "y": 606,
-     "w": 168,
-     "h": 168,
-     "right": 380,
-     "bottom": 774
-    },
-    "dock": {
-     "x": 70,
-     "y": 780,
-     "w": 306,
-     "h": 50,
-     "right": 376,
-     "bottom": 830
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0
     }
    }
   },
   {
-   "name": "[before-dock] elementFromPoint at each button centre returns that button (6/6)",
+   "name": "[before-dock] elementFromPoint at each control centre returns that control (3/3)",
    "pass": true,
    "details": {
     "misses": []
@@ -2106,97 +1816,69 @@
    }
   },
   {
-   "name": "[before-dock] ▲ (forward) touch moves the player forward (-Z) at walk speed",
+   "name": "[before-dock] stick up moves the player forward (-Z) at walk speed (≈4.5 m/s)",
    "pass": true,
    "details": {
     "disp": {
      "dx": 0,
-     "dz": -0.45,
+     "dz": -0.225,
      "dy": 0.0
     },
-    "speed": 4.5000000000001705,
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "forward",
-     "text": "▲"
-    }
+    "speed": 4.5000000000001705
    }
   },
   {
-   "name": "[before-dock] ▼ (back) touch moves the player backward (+Z)",
+   "name": "[before-dock] stick down moves the player backward (+Z)",
    "pass": true,
    "details": {
     "disp": {
-     "dx": 0,
-     "dz": 0.45,
+     "dx": 0.0,
+     "dz": 0.225,
      "dy": 0.0
     },
-    "speed": 4.5000000000001705,
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "back",
-     "text": "▼"
-    }
+    "speed": 4.5000000000001705
    }
   },
   {
-   "name": "[before-dock] ◀ (left) touch strafes and turns the player",
+   "name": "[before-dock] stick left strafes and turns the player (dx < 0)",
    "pass": true,
    "details": {
     "disp": {
-     "dx": -0.45,
-     "dz": 0,
+     "dx": -0.225,
+     "dz": 0.0,
      "dy": 0.0
     },
-    "deltaFacing": -1.571,
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "left",
-     "text": "◀"
-    }
+    "deltaFacing": -1.571
    }
   },
   {
-   "name": "[before-dock] ▶ (right) touch strafes and turns the player",
+   "name": "[before-dock] stick right strafes and turns the player (dx > 0)",
    "pass": true,
    "details": {
     "disp": {
-     "dx": 0.45,
-     "dz": 0,
+     "dx": 0.225,
+     "dz": 0.0,
      "dy": 0.0
     },
-    "deltaFacing": 1.571,
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": "",
-     "key": "right",
-     "text": "▶"
-    }
+    "deltaFacing": 1.571
    }
   },
   {
-   "name": "[before-dock] ◀ and ▶ turn in opposite directions",
+   "name": "[before-dock] stick left and right turn in opposite directions",
    "pass": true,
    "details": {
-    "◀": {
+    "left": {
      "disp": {
-      "dx": -0.45,
-      "dz": 0,
+      "dx": -0.225,
+      "dz": 0.0,
       "dy": 0.0
      },
      "deltaFacing": -1.571
     },
-    "▶": {
+    "right": {
      "disp": {
-      "dx": 0.45,
-      "dz": 0,
+      "dx": 0.225,
+      "dz": 0.0,
       "dy": 0.0
      },
      "deltaFacing": 1.571
@@ -2204,47 +1886,83 @@
    }
   },
   {
-   "name": "[before-dock] جري (run) held with ▲ raises the speed to run (≈9 m/s, > 6.5)",
+   "name": "[before-dock] stick diagonal (up-right) moves on both axes (≈45°)",
    "pass": true,
    "details": {
-    "speed": 9.00000000000021,
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": ".run",
-     "key": "run",
-     "text": "جري"
+    "disp": {
+     "dx": 0.159,
+     "dz": -0.159,
+     "dy": 0.0
     },
+    "facing": 0.7853975639701296
+   }
+  },
+  {
+   "name": "[before-dock] stick is relative to the camera (camera yaw π/2 → stick up moves +X)",
+   "pass": true,
+   "details": {
+    "disp": {
+     "dx": 0.225,
+     "dz": 0,
+     "dy": 0.0
+    },
+    "speed": 4.499999999999997
+   }
+  },
+  {
+   "name": "[before-dock] stick knob follows the finger (up) and returns to centre on release",
+   "pass": true,
+   "details": {
+    "during": {
+     "dx": 0,
+     "dy": -36,
+     "on": true
+    },
+    "after": {
+     "dx": 0,
+     "dy": 0,
+     "on": false
+    },
+    "stickDuring": {
+     "active": true,
+     "x": 0,
+     "y": -1,
+     "mag": 1
+    },
+    "stickAfter": {
+     "active": false,
+     "x": 0,
+     "y": 0,
+     "mag": 0
+    }
+   }
+  },
+  {
+   "name": "[before-dock] «جري» held with the stick raises the speed to run (≈9.0 m/s, > 6.5)",
+   "pass": true,
+   "details": {
+    "speed": 8.999999999999915,
     "onButtons": [
-     "▲",
      "جري"
     ]
    }
   },
   {
-   "name": "[before-dock] two-finger touch lights ▲ and جري together",
+   "name": "[before-dock] two-finger touch lights «جري» while the stick is held",
    "pass": true,
    "details": {
     "onButtons": [
-     "▲",
      "جري"
     ]
    }
   },
   {
-   "name": "[before-dock] قفز (jump) lifts the player off the ground (y rises ≥ 0.4 m, grounded false)",
+   "name": "[before-dock] «قفز» lifts the player off the ground (y rises ≥ 0.4 m, grounded false)",
    "pass": true,
    "details": {
     "startY": 0.06,
-    "maxY": 1.0349999999999997,
-    "airborne": true,
-    "hit": {
-     "tag": "BUTTON",
-     "id": null,
-     "cls": ".jump",
-     "key": "jump",
-     "text": "قفز"
-    }
+    "maxY": 1.3849999999999993,
+    "airborne": true
    }
   },
   {
@@ -2257,24 +1975,25 @@
    }
   },
   {
-   "name": "[after-dock] six touch buttons present with distinct keys",
+   "name": "[after-dock] three touch controls present (stick + جري + قفز)",
    "pass": true,
    "details": {
-    "labels": [
-     "▲",
-     "◀",
-     "▶",
-     "▼",
-     "جري",
-     "قفز"
-    ],
-    "keys": [
-     "forward",
-     "left",
-     "right",
-     "back",
-     "run",
-     "jump"
+    "controls": [
+     [
+      "stick",
+      "عصا",
+      true
+     ],
+     [
+      "run",
+      "جري",
+      true
+     ],
+     [
+      "jump",
+      "قفز",
+      true
+     ]
     ]
    }
   },
@@ -2282,13 +2001,14 @@
    "name": "[after-dock] control layer is anchored inside the game frame (#viewport-wrap)",
    "pass": true,
    "details": {
-    "padParent": [
+    "parent": [
+     "DIV#sanaa005-stick",
      "DIV#sanaa005-pad",
      "DIV#sanaa005-layer",
      "MAIN#viewport-wrap",
      "BODY"
     ],
-    "padInFrame": true
+    "inFrame": true
    }
   },
   {
@@ -2334,80 +2054,54 @@
    ]
   },
   {
-   "name": "[after-dock] all six buttons lie inside the canvas / viewport",
+   "name": "[after-dock] all three controls lie inside the canvas / viewport",
    "pass": true,
    "details": {
     "outside": []
    }
   },
   {
-   "name": "[after-dock] every button is at least 44x44 px",
+   "name": "[after-dock] every control is at least 44x44 px",
    "pass": true,
    "details": {
     "small": []
    }
   },
   {
-   "name": "[after-dock] six distinct grid cells (no shared cell)",
+   "name": "[after-dock] stick is 128x128 and جري/قفز are 76x76",
    "pass": true,
    "details": {
-    "cells": [
-     [
-      "1",
-      "2",
-      "2",
-      "3"
-     ],
-     [
-      "2",
-      "1",
-      "3",
-      "2"
-     ],
-     [
-      "2",
-      "3",
-      "3",
-      "4"
-     ],
-     [
-      "3",
-      "2",
-      "4",
-      "3"
-     ],
-     [
-      "1",
-      "1",
-      "2",
-      "2"
-     ],
-     [
-      "3",
-      "3",
-      "4",
-      "4"
-     ]
+    "stick": [
+     128,
+     128
+    ],
+    "run": [
+     76,
+     76
+    ],
+    "jump": [
+     76,
+     76
     ]
    }
   },
   {
-   "name": "[after-dock] buttons do not overlap each other",
+   "name": "[after-dock] controls do not overlap each other",
    "pass": true,
    "details": {
     "overlaps": []
    }
   },
   {
-   "name": "[after-dock] pad does not overlap the landmark dock / bottom HUD / compass / header",
+   "name": "[after-dock] controls do not overlap the landmark dock / bottom HUD / compass / header",
    "pass": true,
    "details": {
-    "pad": {
-     "x": 212,
-     "y": 606,
-     "w": 168,
-     "h": 168,
-     "right": 380,
+    "stick": {
+     "x": 12,
+     "y": 646,
+     "w": 128,
+     "h": 128,
+     "right": 140,
      "bottom": 774
     },
     "dock": {
@@ -2445,37 +2139,22 @@
    }
   },
   {
-   "name": "[after-dock] HUD instruction line sits inside the canvas and clear of pad/dock/header",
+   "name": "[after-dock] HUD diagnostic line hidden on the phone width (no overlap with the controls)",
    "pass": true,
    "details": {
+    "hudVisible": false,
     "hud": {
-     "x": 10,
-     "y": 688,
-     "w": 190,
-     "h": 86,
-     "right": 200,
-     "bottom": 774
-    },
-    "pad": {
-     "x": 212,
-     "y": 606,
-     "w": 168,
-     "h": 168,
-     "right": 380,
-     "bottom": 774
-    },
-    "dock": {
-     "x": 70,
-     "y": 780,
-     "w": 306,
-     "h": 50,
-     "right": 376,
-     "bottom": 830
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0,
+     "bottom": 0
     }
    }
   },
   {
-   "name": "[after-dock] elementFromPoint at each button centre returns that button (6/6)",
+   "name": "[after-dock] elementFromPoint at each control centre returns that control (3/3)",
    "pass": true,
    "details": {
     "misses": []
@@ -2504,10 +2183,10 @@
    }
   },
   {
-   "name": "after dock click: ▲ touch still moves the player",
+   "name": "after dock click: stick up still moves the player",
    "pass": true,
    "details": {
-    "disp": {
+    "position": {
      "x": 0,
      "y": 0.06,
      "z": 43.54999999999998
@@ -2515,7 +2194,7 @@
    }
   },
   {
-   "name": "host geometry (frame 1995 px, canvas 342x560): pad stays inside the canvas",
+   "name": "host geometry (frame 1995 px, canvas 342x560): controls stay inside the canvas",
    "pass": true,
    "details": {
     "canvas": {
@@ -2534,18 +2213,18 @@
      "right": 390,
      "bottom": 560
     },
-    "pad": {
-     "x": 212,
-     "y": 322,
-     "w": 168,
-     "h": 168,
-     "right": 380,
+    "stick": {
+     "x": 60,
+     "y": 362,
+     "w": 128,
+     "h": 128,
+     "right": 188,
      "bottom": 490
     }
    }
   },
   {
-   "name": "host geometry: elementFromPoint at all six centres still returns the button (6/6)",
+   "name": "host geometry: elementFromPoint at all three centres still returns the control (3/3)",
    "pass": true,
    "details": {
     "misses": []
@@ -2595,7 +2274,7 @@
    "name": "window.__perf.get() returns a live snapshot (frames > 0, canvas set)",
    "pass": true,
    "details": {
-    "frames": 165,
+    "frames": 233,
     "canvas": [
      780,
      1688
@@ -2609,32 +2288,32 @@
     "reply": {
      "version": 1,
      "perfMode": false,
-     "frames": 166,
+     "frames": 234,
      "fps": 0,
-     "firstFrameMs": 13011,
+     "firstFrameMs": 12758,
      "bridgeMs": {
-      "samples": 166,
-      "mean": 0.0566,
+      "samples": 234,
+      "mean": 0.0521,
       "p50": 0,
       "p95": 0.2,
       "min": 0,
-      "max": 1.4
+      "max": 1.2
      },
      "simMs": {
-      "samples": 166,
-      "mean": 0.4855,
+      "samples": 234,
+      "mean": 0.6175,
       "p50": 0.4,
-      "p95": 0.8,
+      "p95": 1.2,
       "min": 0.2,
-      "max": 6.7
+      "max": 15
      },
      "renderMs": {
-      "samples": 166,
-      "mean": 29.0199,
+      "samples": 234,
+      "mean": 34.0235,
       "p50": 0.7,
-      "p95": 3.1,
+      "p95": 3.5,
       "min": 0.4,
-      "max": 2627.1
+      "max": 2767.2
      },
      "drawCalls": 12,
      "triangles": 346619,
@@ -2643,24 +2322,24 @@
       1688
      ],
      "bridgeQueries": {
-      "blockedQueries": 533,
-      "circleQueries": 127,
-      "rayQueries": 85,
-      "groundQueries": 150,
+      "blockedQueries": 933,
+      "circleQueries": 226,
+      "rayQueries": 184,
+      "groundQueries": 253,
       "spawnCalls": 1,
-      "resolveCalls": 127,
-      "totalQueries": 895
+      "resolveCalls": 226,
+      "totalQueries": 1596
      },
      "assets": {
-      "glbFiles": 14,
-      "glbBytes": 29676968,
-      "npcLevelsLoaded": 13,
+      "glbFiles": 16,
+      "glbBytes": 37419816,
+      "npcLevelsLoaded": 15,
       "npcLevelsTotal": 30
      },
      "npcs": {
       "count": 10,
       "visibleTriangles": 331015,
-      "loadedLevels": 13,
+      "loadedLevels": 15,
       "pendingLoads": 0,
       "failedLevels": 0,
       "lods": [
@@ -2683,7 +2362,7 @@
       "wrapperPosition": [
        0,
        0.06,
-       42.87499999999996
+       42.64999999999995
       ]
      },
      "note": "Character render pass + bridge/controller/sim samples (last 300 frames). City pass timing is the engine its own; fps is device/software dependent."
@@ -2708,15 +2387,15 @@
    }
   },
   {
-   "name": "?perf=1 perf panel sits inside the canvas and overlaps pad/hud/header/dock/frame",
+   "name": "?perf=1 perf panel sits inside the canvas and overlaps stick/run/jump/header/dock",
    "pass": true,
    "details": {
     "panel": {
      "x": 10,
      "y": 94,
-     "w": 282.9,
+     "w": 296.2,
      "h": 99.2,
-     "right": 292.9,
+     "right": 306.2,
      "bottom": 193.2
     },
     "header": {
@@ -2727,20 +2406,12 @@
      "right": 376,
      "bottom": 88.3
     },
-    "pad": {
-     "x": 212,
-     "y": 606,
-     "w": 168,
-     "h": 168,
-     "right": 380,
-     "bottom": 774
-    },
-    "hud": {
-     "x": 10,
-     "y": 688,
-     "w": 190,
-     "h": 86,
-     "right": 200,
+    "stick": {
+     "x": 12,
+     "y": 646,
+     "w": 128,
+     "h": 128,
+     "right": 140,
      "bottom": 774
     }
    }

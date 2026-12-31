@@ -74,6 +74,7 @@ const S = {
   fpsStart: 0,
   npcCamera: { position: { x: 0, y: 2, z: 6 } },
   dragging: null,
+  stick: { active: false, pointerId: null, x: 0, y: 0, mag: 0 },
   worldSummary: null,
   viewport: null,
   perf: {
@@ -94,6 +95,13 @@ const PERF_MODE = (() => {
     return new URLSearchParams(location.search).get('perf') === '1';
   } catch (_) { return false; }
 })();
+
+// On-screen controls (Pachat #1453/#1454/#1460: owner-chosen layout — analogue
+// stick on the left, «جري» and «قفز» on the right; the arrow D-pad is gone).
+// The stick moves the player relative to the camera yaw and turns the facing
+// at most STICK_TURN_RATE rad/s (same behaviour as the hosted build #1475).
+const STICK_DEADZONE = 0.2;
+const STICK_TURN_RATE = 12; // rad/s
 
 function pushPerfSample(list, value) {
   list.push(value);
@@ -501,18 +509,27 @@ function installHud() {
   css.textContent = `
     #sanaa005-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 26;
       pointer-events: none; overflow: hidden; }
-    #sanaa005-hud { position: absolute; left: 10px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 25;
+    #sanaa005-hud { position: absolute; left: 10px; bottom: calc(208px + env(safe-area-inset-bottom, 0px)); z-index: 25;
       font: 12px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
       color: #f2f5f8; background: rgba(16, 20, 26, 0.58); border-radius: 10px; padding: 7px 10px;
       pointer-events: none; direction: rtl; max-width: calc(100% - 200px); }
     #sanaa005-hud b { color: #ffcf5c; }
-    #sanaa005-pad { position: absolute; right: 10px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 26;
-      display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px); gap: 6px;
-      direction: ltr; pointer-events: none; user-select: none; -webkit-user-select: none; touch-action: none; }
-    #sanaa005-pad button { pointer-events: auto; border: 1px solid rgba(255,255,255,0.22); background: rgba(16,20,26,0.55);
-      color: #f2f5f8; border-radius: 12px; font-size: 18px; touch-action: none; -webkit-tap-highlight-color: transparent; }
-    #sanaa005-pad button.on { background: rgba(255, 207, 92, 0.35); }
-    #sanaa005-pad .run, #sanaa005-pad .jump { font-size: 12px; font-weight: 600; }
+    @media (max-width: 600px) { #sanaa005-hud { display: none; } }
+    #sanaa005-pad { position: absolute; inset: 0; z-index: 26; pointer-events: none; }
+    #sanaa005-stick { position: absolute; left: 12px; bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+      width: 128px; height: 128px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(16,20,26,0.32); pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent; }
+    #sanaa005-stick.on { background: rgba(255, 207, 92, 0.16); }
+    #sanaa005-stick-knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px;
+      border-radius: 50%; background: rgba(242,245,248,0.38); border: 1px solid rgba(255,255,255,0.4);
+      pointer-events: none; will-change: transform; }
+    #sanaa005-actions { position: absolute; right: 10px; bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+      display: flex; gap: 8px; direction: ltr; pointer-events: none; }
+    #sanaa005-actions button { pointer-events: auto; width: 76px; height: 76px; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(16,20,26,0.55); color: #f2f5f8;
+      font: 600 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+      touch-action: none; -webkit-tap-highlight-color: transparent; }
+    #sanaa005-actions button.on { background: rgba(255, 207, 92, 0.35); }
   `;
   document.head.appendChild(css);
 
@@ -540,13 +557,67 @@ function installHud() {
 
   const pad = document.createElement('div');
   pad.id = 'sanaa005-pad';
-  const mk = (label, cls, key, gridArea) => {
+
+  // --- left: analogue stick (drag from the base centre; knob follows the finger) ---
+  const stick = document.createElement('div');
+  stick.id = 'sanaa005-stick';
+  stick.dataset.key = 'stick';
+  stick.setAttribute('role', 'application');
+  stick.setAttribute('aria-label', 'عصا التحكم بالحركة');
+  const knob = document.createElement('div');
+  knob.id = 'sanaa005-stick-knob';
+  stick.appendChild(knob);
+  const setStickFromPointer = (e) => {
+    const r = stick.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const travel = Math.max(1, r.width / 2 - 28); // keep the 56 px knob inside the base
+    let dx = (e.clientX - cx) / travel;
+    let dy = (e.clientY - cy) / travel;
+    const len = Math.hypot(dx, dy);
+    if (len > 1) { dx /= len; dy /= len; }
+    S.stick.active = true;
+    S.stick.x = dx;
+    S.stick.y = dy;
+    S.stick.mag = Math.min(1, len);
+    knob.style.transform = 'translate(' + (dx * travel).toFixed(1) + 'px, ' + (dy * travel).toFixed(1) + 'px)';
+  };
+  const releaseStick = (e) => {
+    if (e && e.pointerId !== undefined && S.stick.pointerId !== null && e.pointerId !== S.stick.pointerId) return;
+    S.stick.active = false;
+    S.stick.pointerId = null;
+    S.stick.x = 0;
+    S.stick.y = 0;
+    S.stick.mag = 0;
+    knob.style.transform = 'translate(0px, 0px)';
+    stick.classList.remove('on');
+  };
+  stick.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    S.stick.pointerId = e.pointerId;
+    stick.classList.add('on');
+    setStickFromPointer(e);
+    try { stick.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  stick.addEventListener('pointermove', (e) => {
+    if (!S.stick.active || e.pointerId !== S.stick.pointerId) return;
+    e.preventDefault();
+    setStickFromPointer(e);
+  });
+  stick.addEventListener('pointerup', (e) => { e.preventDefault(); releaseStick(e); });
+  stick.addEventListener('pointercancel', (e) => { releaseStick(e); });
+  pad.appendChild(stick);
+
+  // --- right: «جري» and «قفز» (76x76) ---
+  const actions = document.createElement('div');
+  actions.id = 'sanaa005-actions';
+  const mkAction = (label, cls, key) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = label;
     b.dataset.key = key;
+    b.id = 'sanaa005-' + key;
     if (cls) b.className = cls;
-    if (gridArea) b.style.gridArea = gridArea;
     b.setAttribute('aria-label', label);
     const down = (e) => {
       e.preventDefault();
@@ -565,20 +636,33 @@ function installHud() {
     b.addEventListener('pointerup', up);
     b.addEventListener('pointercancel', up);
     b.addEventListener('pointerleave', (e) => { if (e.buttons === 0) up(e); });
-    pad.appendChild(b);
+    actions.appendChild(b);
+    return b;
   };
-  // Six distinct cells of the 3x3 grid — no cell is shared by two buttons.
-  //   [جري] [ ▲ ] [   ]
-  //   [ ◀ ] [   ] [ ▶ ]
-  //   [   ] [ ▼ ] [قفز]
-  mk('▲', '', 'forward', '1 / 2 / 2 / 3');
-  mk('◀', '', 'left', '2 / 1 / 3 / 2');
-  mk('▶', '', 'right', '2 / 3 / 3 / 4');
-  mk('▼', '', 'back', '3 / 2 / 4 / 3');
-  mk('جري', 'run', 'run', '1 / 1 / 2 / 2');
-  mk('قفز', 'jump', 'jump', '3 / 3 / 4 / 4');
+  mkAction('جري', 'run', 'run');
+  mkAction('قفز', 'jump', 'jump');
+  pad.appendChild(actions);
+
   layer.appendChild(pad);
   S.pad = pad;
+}
+
+// Analogue stick → facing yaw relative to the camera, at most STICK_TURN_RATE
+// rad/s. Stick up = away from the camera, right = the player's right (the
+// same axes the keyboard/arrow keys used with referenceYaw = camera yaw).
+function applyStickFacing(dt) {
+  const st = S.stick;
+  if (!st || !st.active) return;
+  const mag = Math.hypot(st.x, st.y);
+  if (mag < STICK_DEADZONE) return;
+  const target = S.camYaw + Math.atan2(st.x, -st.y);
+  let diff = target - S.facingYaw;
+  while (diff > Math.PI) diff -= 2 * Math.PI;
+  while (diff < -Math.PI) diff += 2 * Math.PI;
+  const step = STICK_TURN_RATE * Math.max(0, Math.min(typeof dt === 'number' ? dt : 0, 0.1));
+  if (Math.abs(diff) <= step) S.facingYaw = target;
+  else S.facingYaw = S.facingYaw + Math.sign(diff) * step;
+  if (S.controller) S.controller.setFacingYaw(S.facingYaw);
 }
 
 function activeInput() {
@@ -593,8 +677,9 @@ function activeInput() {
     };
   }
   const p = S.physical;
+  const stickForward = S.stick.active && Math.hypot(S.stick.x, S.stick.y) >= STICK_DEADZONE;
   return {
-    forward: p.forward,
+    forward: p.forward || stickForward,
     back: p.back,
     left: p.left,
     right: p.right,
@@ -859,6 +944,7 @@ async function init() {
     if (!S.ready) return;
     if (S.autoStep) {
       const t0 = performance.now();
+      applyStickFacing(dt);
       stepSim(dt, activeInput());
       S.jumpPulse = false;
       const ms = performance.now() - t0;
@@ -993,6 +1079,7 @@ window.__SANAA005 = {
       frames: S.frames,
       fps: S.fps,
       autoStep: S.autoStep,
+      stick: { active: S.stick.active, x: S.stick.x, y: S.stick.y, mag: S.stick.mag },
       spawn: S.spawn,
       camera: {
         yaw: S.camYaw,

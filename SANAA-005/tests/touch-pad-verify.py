@@ -1,35 +1,40 @@
 #!/usr/bin/env python3
 """
-SANAA-005 — touch control pad verification on a phone viewport.
+SANAA-005 — touch controls verification on a phone viewport.
 
 Reproduces the owner's P0 defect ("المفاتيح لم تظهر لي كي أحرّكه", Pachat #1431)
 and verifies the fix on 390x844 in headless Chrome with touch emulation
 (is_mobile + has_touch + real CDP touch events, no synthetic PointerEvent).
+
+Controls verified (owner-chosen layout, Pachat #1453/#1454/#1460):
+  - left: analogue stick (#sanaa005-stick, 128x128, knob #sanaa005-stick-knob)
+    moving the player relative to the camera yaw (stick up = away from camera),
+  - right: «جري» (#sanaa005-run, 76x76) and «قفز» (#sanaa005-jump, 76x76).
 
 What it does and measures (nothing assumed):
 
   A. Layout / anchoring (390x844, before and after using the landmark dock):
      - the control layer is a child of the game frame (#viewport-wrap) and is
        laid over the canvas box itself, not the document;
-     - the six buttons (▲ ◀ ▶ ▼ جري قفز) exist, each in its own grid cell,
-       inside the canvas rect, no two overlapping, no button overlapping the
-       landmark dock / compass / header;
-     - document.elementFromPoint at each button's centre returns THAT button
+     - the three controls are inside the canvas rect, at least 44 px, no two
+       overlapping each other or the landmark dock / compass / header;
+     - document.elementFromPoint at each control's centre returns THAT control
        (before and after a landmark-dock click), and the dock's own preset
        buttons stay reachable too;
      - no page scroll is needed (window.scrollY stays 0);
      - host geometry simulation: the game frame stretched to 1995 px with a
        342x560 canvas (what a hosted wrapper did to this page, Pachat #1433) —
-       the pad must stay inside the canvas and every button must still hit.
-  B. Functional presses (real touchStart/touchEnd at the button centre):
-     each of the six buttons is pressed and must do what it owns:
-       ▲ / ▼ move the player (forward / back), ◀ / ▶ change facingYaw,
-       جري raises the speed (walk ≈4.5 m/s → run ≈9.0 m/s, two-finger touch),
-       قفز lifts the player off the ground (y rises, grounded false).
+       the controls must stay inside the canvas and every control must hit.
+  B. Functional presses (real touchStart / touchMove / touchEnd):
+       stick up/down/left/right move the player along the camera axes
+       (walk ≈4.5 m/s), diagonal moves on both axes, stick is relative to the
+       camera (camera yaw π/2 → stick up moves +X), «جري» + stick raises the
+       speed to run (≈9.0 m/s, two-finger touch), «قفز» lifts the player off
+       the ground (y rises, grounded false), knob follows the finger and
+       returns to centre on release.
   C. window.__perf (Instinct's note in #1433): exists on the game page window,
-     returns a snapshot via get(), is non-null on the game frame and answers a
-     `sanaa005:perf:request` postMessage; ?perf=1 panel sits inside the canvas
-     and overlaps nothing.
+     returns a snapshot via get(), answers a `sanaa005:perf:request`
+     postMessage; ?perf=1 panel sits inside the canvas and overlaps nothing.
 
 Usage:
   python3 SANAA-005/tests/touch-pad-verify.py [--label after] [--out DIR]
@@ -37,7 +42,7 @@ Usage:
 
     --quick   layout + hit tests + screenshots only (used to capture the
               "before" evidence on the unfixed page; functional presses are
-              skipped because the broken buttons cannot be pressed).
+              skipped because the broken controls cannot be pressed).
 Exit code 0 = all checks passed; also writes <out>/touch-pad-results.json and
 screenshots <label>-initial.png / <label>-after-preset.png / <label>-controls.png.
 """
@@ -51,7 +56,6 @@ import threading
 import time
 from pathlib import Path
 
-from PIL import Image
 from playwright.async_api import async_playwright
 
 HERE = Path(__file__).resolve().parent
@@ -61,8 +65,8 @@ EVIDENCE = BRANCH_DIR / "evidence" / "touch-pad"
 CHROME = "/usr/bin/google-chrome"
 VIEW = (390, 844)
 PAGE_PATH = "/SANAA-005/city/index.html"
-LABELS = ["▲", "◀", "▶", "▼", "جري", "قفز"]
-KEY_BY_LABEL = {"▲": "forward", "◀": "left", "▶": "right", "▼": "back", "جري": "run", "قفز": "jump"}
+CONTROL_KEYS = ["stick", "run", "jump"]
+CONTROL_LABELS = {"stick": "عصا", "run": "جري", "jump": "قفز"}
 
 checks = []
 failures = []
@@ -121,36 +125,49 @@ LAYOUT_JS = r"""
     return { tag: e.tagName, id: e.id || null, cls: cls, key: e.dataset ? (e.dataset.key || null) : null,
              text: (e.textContent || '').trim().slice(0, 12) };
   };
-  const wrap = document.getElementById('viewport-wrap');
   const canvas = document.getElementById('gl-canvas');
+  const canvasRect = canvas ? canvas.getBoundingClientRect() : null;
+  const visible = (el) => { if (!el) return false; const cs = getComputedStyle(el);
+    const b = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && b.width > 0 && b.height > 0; };
+  const item = (el, key, label) => {
+    if (!el) return null;
+    const bb = el.getBoundingClientRect();
+    const cx = Math.round((bb.left + bb.right) / 2);
+    const cy = Math.round((bb.top + bb.bottom) / 2);
+    const h = hitAt(cx, cy);
+    return {
+      key, label, id: el.id || null, rect: R(el), center: [cx, cy],
+      visible: visible(el), hit: h, hitIsSelf: document.elementFromPoint(cx, cy) === el,
+      inCanvas: !!canvasRect && bb.left >= canvasRect.left - 0.5 && bb.top >= canvasRect.top - 0.5 &&
+        bb.right <= canvasRect.right + 0.5 && bb.bottom <= canvasRect.bottom + 0.5 &&
+        bb.left >= 0 && bb.top >= 0 && bb.right <= window.innerWidth && bb.bottom <= window.innerHeight
+    };
+  };
+  const stick = document.getElementById('sanaa005-stick');
+  const knob = document.getElementById('sanaa005-stick-knob');
+  const run = document.getElementById('sanaa005-run');
+  const jump = document.getElementById('sanaa005-jump');
+  const controls = [item(stick, 'stick', 'عصا'), item(run, 'run', 'جري'), item(jump, 'jump', 'قفز')].filter(Boolean);
+
+  const wrap = document.getElementById('viewport-wrap');
   const layer = document.getElementById('sanaa005-layer');
-  const pad = document.getElementById('sanaa005-pad');
   const hud = document.getElementById('sanaa005-hud');
   const perf = document.getElementById('sanaa005-perf');
   const dock = document.querySelector('.preset-dock');
   const bottom = document.querySelector('.hud-bottom');
   const header = document.querySelector('.hud-header');
   const compass = document.querySelector('.compass-wrap');
-  const btns = pad ? [...pad.querySelectorAll('button')].map((b) => {
-    const bb = b.getBoundingClientRect();
-    const cx = Math.round((bb.left + bb.right) / 2);
-    const cy = Math.round((bb.top + bb.bottom) / 2);
-    const cs = getComputedStyle(b);
-    const h = hitAt(cx, cy);
-    return {
-      label: (b.textContent || '').trim(), key: b.dataset.key || null, cls: b.className || '',
-      rect: R(b), center: [cx, cy],
-      gridRowStart: cs.gridRowStart, gridColumnStart: cs.gridColumnStart,
-      gridRowEnd: cs.gridRowEnd, gridColumnEnd: cs.gridColumnEnd,
-      hit: h,
-      hitIsSelf: document.elementFromPoint(cx, cy) === b,
-      inCanvas: !!canvas && bb.left >= canvas.getBoundingClientRect().left - 0.5 &&
-        bb.top >= canvas.getBoundingClientRect().top - 0.5 &&
-        bb.right <= canvas.getBoundingClientRect().right + 0.5 &&
-        bb.bottom <= canvas.getBoundingClientRect().bottom + 0.5 &&
-        bb.left >= 0 && bb.top >= 0 && bb.right <= window.innerWidth && bb.bottom <= window.innerHeight
-    };
-  }) : [];
+  const layerRect = R(layer);
+  const canvasBox = R(canvas);
+  const anchor = (el) => {
+    const chain = [];
+    let cur = el;
+    while (cur && cur !== document.documentElement) {
+      chain.push(cur.tagName + (cur.id ? '#' + cur.id : ''));
+      cur = cur.parentElement;
+    }
+    return chain;
+  };
   const dockRect = dock ? dock.getBoundingClientRect() : null;
   const presetHits = [...document.querySelectorAll('.preset-btn')].map((b) => {
     const bb = b.getBoundingClientRect();
@@ -164,32 +181,22 @@ LAYOUT_JS = r"""
     return { label: (b.textContent || '').trim(), center: [cx, cy], rect: R(b), inDockView,
              hit: h, hitIsSelf: inDockView ? (document.elementFromPoint(cx, cy) === b) : null };
   });
-  const layerRect = R(layer);
-  const canvasRect = R(canvas);
-  const anchor = (el) => {
-    const chain = [];
-    let cur = el;
-    while (cur && cur !== document.documentElement) {
-      chain.push(cur.tagName + (cur.id ? '#' + cur.id : ''));
-      cur = cur.parentElement;
-    }
-    return chain;
-  };
   return {
     viewport: [window.innerWidth, window.innerHeight],
     dpr: window.devicePixelRatio,
     scroll: [window.scrollX, window.scrollY],
     docScroll: [document.documentElement.scrollWidth, document.documentElement.scrollHeight],
-    canvas: canvasRect, canvasBuffer: canvas ? [canvas.width, canvas.height] : null,
+    canvas: canvasBox, canvasBuffer: canvas ? [canvas.width, canvas.height] : null,
     wrap: R(wrap), layer: layerRect,
-    layerEqualsCanvas: !!layerRect && !!canvasRect &&
-      Math.abs(layerRect.x - canvasRect.x) <= 1 && Math.abs(layerRect.y - canvasRect.y) <= 1 &&
-      Math.abs(layerRect.w - canvasRect.w) <= 1 && Math.abs(layerRect.h - canvasRect.h) <= 1,
-    padParent: pad ? anchor(pad) : null,
-    padInFrame: !!(pad && wrap && wrap.contains(pad)),
-    pad: R(pad), hud: R(hud), perf: R(perf),
+    layerEqualsCanvas: !!layerRect && !!canvasBox &&
+      Math.abs(layerRect.x - canvasBox.x) <= 1 && Math.abs(layerRect.y - canvasBox.y) <= 1 &&
+      Math.abs(layerRect.w - canvasBox.w) <= 1 && Math.abs(layerRect.h - canvasBox.h) <= 1,
+    controlsParent: stick ? anchor(stick) : null,
+    controlsInFrame: !!(stick && wrap && wrap.contains(stick)),
+    pad: R(document.getElementById('sanaa005-pad')), stick: R(stick), knob: R(knob),
+    hud: R(hud), hudVisible: visible(hud), perf: R(perf),
     dock: R(dock), bottom: R(bottom), header: R(header), compass: R(compass),
-    btns, presetHits
+    controls, presetHits
   };
 })()
 """
@@ -235,15 +242,17 @@ PERF_JS = r"""
   };
   try { out.snapshot = p.get(); } catch (e) { out.snapshotError = String(e); }
   const reply = await new Promise((resolve) => {
-    const t = setTimeout(() => resolve(null), 1500);
-    window.addEventListener('message', function onMsg(ev) {
-      if (ev.data && ev.data.type === 'sanaa005:perf') {
-        clearTimeout(t);
-        window.removeEventListener('message', onMsg);
-        resolve(ev.data.snapshot || null);
-      }
-    });
-    window.postMessage({ type: 'sanaa005:perf:request' }, '*');
+    let done = false;
+    let tries = 0;
+    const finish = (v) => { if (done) return; done = true; clearInterval(tick); clearTimeout(deadline); window.removeEventListener('message', onMsg); resolve(v); };
+    const onMsg = (ev) => { if (ev.data && ev.data.type === 'sanaa005:perf') finish(ev.data.snapshot || null); };
+    window.addEventListener('message', onMsg);
+    const ask = () => window.postMessage({ type: 'sanaa005:perf:request' }, '*');
+    ask();
+    // the game frame is busy rendering under SwiftShader: re-ask every 1.5 s,
+    // give up after 12 s
+    const tick = setInterval(() => { tries += 1; if (tries <= 8) ask(); }, 1500);
+    const deadline = setTimeout(() => finish(null), 12000);
   });
   out.messageReply = reply;
   return out;
@@ -258,14 +267,14 @@ def rects_overlap(a, b):
 
 
 def layout_checks(snap, tag):
-    btns = snap.get("btns") or []
-    check(f"[{tag}] six touch buttons present with distinct keys",
-          len(btns) == 6 and sorted((b.get("label") or "") for b in btns) == sorted(LABELS) and
-          sorted((b.get("key") or "") for b in btns) == sorted(KEY_BY_LABEL.values()),
-          {"labels": [b.get("label") for b in btns], "keys": [b.get("key") for b in btns]})
+    controls = snap.get("controls") or []
+    keys = sorted((c.get("key") or "") for c in controls)
+    check(f"[{tag}] three touch controls present (stick + جري + قفز)",
+          len(controls) == 3 and keys == sorted(CONTROL_KEYS) and all(c.get("visible") for c in controls),
+          {"controls": [(c.get("key"), c.get("label"), c.get("visible")) for c in controls]})
     check(f"[{tag}] control layer is anchored inside the game frame (#viewport-wrap)",
-          snap.get("padInFrame") is True and "MAIN#viewport-wrap" in (snap.get("padParent") or []),
-          {"padParent": snap.get("padParent"), "padInFrame": snap.get("padInFrame")})
+          snap.get("controlsInFrame") is True and "MAIN#viewport-wrap" in (snap.get("controlsParent") or []),
+          {"parent": snap.get("controlsParent"), "inFrame": snap.get("controlsInFrame")})
     check(f"[{tag}] layer box equals canvas box", snap.get("layerEqualsCanvas") is True,
           {"layer": snap.get("layer"), "canvas": snap.get("canvas")})
     canvas = snap.get("canvas")
@@ -274,45 +283,45 @@ def layout_checks(snap, tag):
           abs(canvas["w"] - VIEW[0]) <= 1 and abs(canvas["h"] - VIEW[1]) <= 1, canvas)
     check(f"[{tag}] no page scroll", snap.get("scroll") == [0, 0], snap.get("scroll"))
 
-    # button geometry
-    inside = [b["label"] for b in btns if not b.get("inCanvas")]
-    check(f"[{tag}] all six buttons lie inside the canvas / viewport", len(btns) == 6 and not inside, {"outside": inside})
-    small = [b["label"] for b in btns if b["rect"]["w"] < 44 or b["rect"]["h"] < 44]
-    check(f"[{tag}] every button is at least 44x44 px", not small, {"small": small})
-    cells = [(b.get("gridRowStart"), b.get("gridColumnStart"), b.get("gridRowEnd"), b.get("gridColumnEnd")) for b in btns]
-    check(f"[{tag}] six distinct grid cells (no shared cell)", len(btns) == 6 and len(set(cells)) == 6, {"cells": cells})
+    outside = [c["key"] for c in controls if not c.get("inCanvas")]
+    check(f"[{tag}] all three controls lie inside the canvas / viewport", len(controls) == 3 and not outside, {"outside": outside})
+    small = [c["key"] for c in controls if c["rect"]["w"] < 44 or c["rect"]["h"] < 44]
+    check(f"[{tag}] every control is at least 44x44 px", not small, {"small": small})
+    sizes = {c["key"]: [c["rect"]["w"], c["rect"]["h"]] for c in controls}
+    check(f"[{tag}] stick is 128x128 and جري/قفز are 76x76",
+          sizes.get("stick") == [128, 128] and sizes.get("run") == [76, 76] and sizes.get("jump") == [76, 76], sizes)
 
     overlaps = []
-    for i in range(len(btns)):
-        for j in range(i + 1, len(btns)):
-            if rects_overlap(btns[i]["rect"], btns[j]["rect"]):
-                overlaps.append([btns[i]["label"], btns[j]["label"]])
-    check(f"[{tag}] buttons do not overlap each other", not overlaps, {"overlaps": overlaps})
+    for i in range(len(controls)):
+        for j in range(i + 1, len(controls)):
+            if rects_overlap(controls[i]["rect"], controls[j]["rect"]):
+                overlaps.append([controls[i]["key"], controls[j]["key"]])
+    check(f"[{tag}] controls do not overlap each other", not overlaps, {"overlaps": overlaps})
 
     pad = snap.get("pad")
-    hud = snap.get("hud")
+    stick = snap.get("stick")
     dock = snap.get("dock")
     bottom = snap.get("bottom")
     header = snap.get("header")
     compass = snap.get("compass")
-    check(f"[{tag}] pad does not overlap the landmark dock / bottom HUD / compass / header",
-          not any(rects_overlap(pad, other) for other in (dock, bottom, compass, header)) and
-          not any(rects_overlap(b["rect"], dock) for b in btns),
-          {"pad": pad, "dock": dock, "bottom": bottom, "header": header, "compass": compass})
-    check(f"[{tag}] HUD instruction line sits inside the canvas and clear of pad/dock/header",
-          bool(hud) and not any(rects_overlap(hud, other) for other in (pad, dock, bottom, compass, header)) and
-          hud["x"] >= 0 and hud["y"] >= 0 and hud["right"] <= VIEW[0] + 0.5 and hud["bottom"] <= VIEW[1] + 0.5,
-          {"hud": hud, "pad": pad, "dock": dock})
+    check(f"[{tag}] controls do not overlap the landmark dock / bottom HUD / compass / header",
+          not any(rects_overlap(stick, other) for other in (dock, bottom, compass, header)) and
+          not any(rects_overlap(c["rect"], dock) for c in controls),
+          {"stick": stick, "dock": dock, "bottom": bottom, "header": header, "compass": compass})
+    hud = snap.get("hud")
+    check(f"[{tag}] HUD diagnostic line hidden on the phone width (no overlap with the controls)",
+          snap.get("hudVisible") is False and (snap.get("hud") is None or hud["w"] == 0),
+          {"hudVisible": snap.get("hudVisible"), "hud": hud})
 
-    bad = [(b["label"], b.get("hit")) for b in btns if not b.get("hitIsSelf")]
-    check(f"[{tag}] elementFromPoint at each button centre returns that button (6/6)",
-          len(btns) == 6 and not bad, {"misses": bad})
+    bad = [(c["key"], c.get("hit")) for c in controls if not c.get("hitIsSelf")]
+    check(f"[{tag}] elementFromPoint at each control centre returns that control (3/3)",
+          len(controls) == 3 and not bad, {"misses": bad})
     visible_dock = [p for p in (snap.get("presetHits") or []) if p.get("inDockView")]
     dock_bad = [(p["label"], p.get("hit")) for p in visible_dock if not p.get("hitIsSelf")]
     check(f"[{tag}] visible landmark dock buttons stay reachable (elementFromPoint)",
           len(visible_dock) > 0 and not dock_bad,
           {"visible": [p["label"] for p in visible_dock], "misses": dock_bad})
-    return btns
+    return controls
 
 
 async def state(page):
@@ -334,116 +343,180 @@ async def touch_start(cdp, points):
     await cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": points})
 
 
+async def touch_move(cdp, points):
+    await cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": points})
+
+
 async def touch_end(cdp):
     await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
 
 
-async def hold_until_moved(page, cdp, center, min_frames=1, max_s=18.0, delta=0.05):
-    """Press at centre, wait until the player moved (or timeout), release."""
+def stick_point(snap, dx, dy, travel=36.0):
+    c = snap["stick"]
+    return {"x": c["x"] + c["w"] / 2 + dx * travel, "y": c["y"] + c["h"] / 2 + dy * travel, "id": 1}
+
+
+def angle_diff(a, b):
+    import math
+    return abs(math.atan2(math.sin(a - b), math.cos(a - b)))
+
+
+async def stick_hold(page, cdp, snap, dx, dy, max_s=18.0, extra_points=None, min_speed=None, delta=0.05,
+                     expect_facing=None, facing_tol=0.2):
+    """Put a finger on the stick at (dx, dy) of full travel.
+
+    The stick steers the facing towards camYaw + stick angle at a limited turn
+    rate (12 rad/s), so when the requested direction differs from the current
+    facing the player turns first and only then moves along that direction.
+    With `expect_facing`, the baseline is re-taken once the facing has reached
+    the target (within facing_tol radians) and the displacement is measured from
+    there. Button `on` classes are sampled while the touch is still down.
+    """
     before = (await state(page))["last"]
-    p0 = before["position"] if before else None
-    f0 = (await state(page))["frames"]
-    await touch_start(cdp, [{"x": center[0], "y": center[1], "id": 1}])
+    pt = stick_point(snap, dx, dy)
+    pts = [pt] + (extra_points or [])
+    await touch_start(cdp, pts)
     t0 = time.time()
+    baseline = before
+    if expect_facing is not None:
+        while time.time() - t0 < max_s:
+            await asyncio.sleep(0.15)
+            st = await state(page)
+            last = st.get("last")
+            if last and angle_diff(last.get("facingYaw", 0), expect_facing) <= facing_tol:
+                baseline = last
+                break
+    p0 = baseline["position"] if baseline else None
     moved = None
     while time.time() - t0 < max_s:
         await asyncio.sleep(0.15)
         st = await state(page)
         last = st.get("last")
-        if last and p0:
-            d = ((last["position"]["x"] - p0["x"]) ** 2 + (last["position"]["z"] - p0["z"]) ** 2) ** 0.5
-            if d > delta and st["frames"] >= f0 + min_frames:
+        if not last or not p0:
+            continue
+        if min_speed is not None:
+            if last.get("speed", 0) > min_speed:
                 moved = st
                 break
+            continue
+        d = ((last["position"]["x"] - p0["x"]) ** 2 + (last["position"]["z"] - p0["z"]) ** 2) ** 0.5
+        if d > delta:
+            moved = st
+            break
+    on_classes = await page.evaluate(
+        "[...document.querySelectorAll('#sanaa005-actions button')].filter(b => b.classList.contains('on')).map(b => b.textContent.trim())")
     await touch_end(cdp)
     await asyncio.sleep(0.4)
     after = await state(page)
-    return {"before": before, "movedState": moved, "after": after}
+    return {"before": baseline, "movedState": moved, "after": after, "onButtons": on_classes,
+            "initialFacing": before.get("facingYaw"),
+            "facingAtMove": (moved["last"].get("facingYaw") if moved else None)}
+
+
+def disp(a, b):
+    return {"dx": round(b["position"]["x"] - a["position"]["x"], 3),
+            "dz": round(b["position"]["z"] - a["position"]["z"], 3),
+            "dy": round(b["position"]["y"] - a["position"]["y"], 3)}
+
+
+async def reset(page, cam_yaw=0.0):
+    await page.evaluate("window.__SANAA005.respawn(); window.__SANAA005.setCamera(%s, 0.19, 5.6);" % cam_yaw)
+    await wait_frames(page, 2)
 
 
 async def functional_checks(page, cdp, snap, tag):
-    btns = {b["label"]: b for b in snap["btns"]}
-    # determinism: back to spawn, camera yaw 0 (spawn faces -Z)
-    await page.evaluate("window.__SANAA005.respawn(); window.__SANAA005.setCamera(0, 0.19, 5.6);")
-    await wait_frames(page, 2)
+    ctl = {c["key"]: c for c in snap["controls"]}
+    await reset(page)
     base = (await state(page))["last"]
     check(f"[{tag}] baseline snapshot at spawn available", bool(base), base)
     y0 = base["position"]["y"]
     print("baseline", json.dumps({"pos": base["position"], "facing": base.get("facingYaw"), "grounded": base.get("grounded")}, ensure_ascii=False), flush=True)
 
-    def disp(a, b):
-        return {"dx": round(b["position"]["x"] - a["position"]["x"], 3),
-                "dz": round(b["position"]["z"] - a["position"]["z"], 3),
-                "dy": round(b["position"]["y"] - a["position"]["y"], 3)}
-
-    # ▲ forward
-    await page.evaluate("window.__SANAA005.respawn(); window.__SANAA005.setCamera(0, 0.19, 5.6);")
-    await wait_frames(page, 2)
-    r = await hold_until_moved(page, cdp, btns["▲"]["center"])
+    # stick up = forward (away from camera): -Z at camera yaw 0
+    await reset(page)
+    r = await stick_hold(page, cdp, snap, 0.0, -1.0, expect_facing=0.0)
     fwd = r["movedState"]["last"] if r["movedState"] else None
     d = disp(r["before"], fwd) if fwd else None
-    check(f"[{tag}] ▲ (forward) touch moves the player forward (-Z) at walk speed",
+    check(f"[{tag}] stick up moves the player forward (-Z) at walk speed (≈4.5 m/s)",
           bool(fwd) and d["dz"] < -0.05 and abs(d["dx"]) < 0.15 and 4.0 <= fwd.get("speed", 0) <= 5.2,
-          {"disp": d, "speed": fwd.get("speed") if fwd else None, "hit": btns["▲"]["hit"]})
+          {"disp": d, "speed": fwd.get("speed") if fwd else None})
 
-    # ▼ back
-    await page.evaluate("window.__SANAA005.respawn(); window.__SANAA005.setCamera(0, 0.19, 5.6);")
-    await wait_frames(page, 2)
-    r = await hold_until_moved(page, cdp, btns["▼"]["center"])
+    # stick down = back
+    await reset(page)
+    r = await stick_hold(page, cdp, snap, 0.0, 1.0, expect_facing=3.141592653589793)
     back = r["movedState"]["last"] if r["movedState"] else None
     d = disp(r["before"], back) if back else None
-    check(f"[{tag}] ▼ (back) touch moves the player backward (+Z)",
+    check(f"[{tag}] stick down moves the player backward (+Z)",
           bool(back) and d["dz"] > 0.05 and abs(d["dx"]) < 0.15,
-          {"disp": d, "speed": back.get("speed") if back else None, "hit": btns["▼"]["hit"]})
+          {"disp": d, "speed": back.get("speed") if back else None})
 
-    # ◀ and ▶ change direction (facingYaw)
+    # stick left / right: strafe and turn
     facings = {}
-    for label, sign in (("◀", -1), ("▶", 1)):
-        await page.evaluate("window.__SANAA005.respawn(); window.__SANAA005.setCamera(0, 0.19, 5.6);")
-        await wait_frames(page, 2)
-        r = await hold_until_moved(page, cdp, btns[label]["center"])
+    for sign, name, exp in ((-1.0, "left", "dx < 0"), (1.0, "right", "dx > 0")):
+        await reset(page)
+        r = await stick_hold(page, cdp, snap, sign, 0.0, expect_facing=sign * 1.5707963267948966)
         st = r["movedState"]["last"] if r["movedState"] else None
         d = disp(r["before"], st) if st else None
-        df = (st.get("facingYaw") - r["before"].get("facingYaw")) if st else None
-        facings[label] = {"disp": d, "deltaFacing": round(df, 3) if df is not None else None}
-        check(f"[{tag}] {label} ({'left' if sign < 0 else 'right'}) touch strafes and turns the player",
-              bool(st) and abs(d["dx"]) > 0.05 and abs(df) > 0.2,
-              {"disp": d, "deltaFacing": facings[label]["deltaFacing"], "hit": btns[label]["hit"]})
-    if facings.get("◀", {}).get("deltaFacing") is not None and facings.get("▶", {}).get("deltaFacing") is not None:
-        check(f"[{tag}] ◀ and ▶ turn in opposite directions",
-              facings["◀"]["deltaFacing"] * facings["▶"]["deltaFacing"] < 0, facings)
+        df = (st.get("facingYaw") - r["initialFacing"]) if st else None
+        facings[name] = {"disp": d, "deltaFacing": round(df, 3) if df is not None else None}
+        ok = bool(st) and ((d["dx"] < -0.05) if sign < 0 else (d["dx"] > 0.05)) and abs(df) > 0.2
+        check(f"[{tag}] stick {name} strafes and turns the player ({exp})", ok,
+              {"disp": d, "deltaFacing": facings[name]["deltaFacing"]})
+    if facings.get("left", {}).get("deltaFacing") is not None and facings.get("right", {}).get("deltaFacing") is not None:
+        check(f"[{tag}] stick left and right turn in opposite directions",
+              facings["left"]["deltaFacing"] * facings["right"]["deltaFacing"] < 0, facings)
 
-    # جري: two-finger hold ▲ + جري → run speed ≈ 9 m/s
-    await page.evaluate("window.__SANAA005.respawn(); window.__SANAA005.setCamera(0, 0.19, 5.6);")
-    await wait_frames(page, 2)
-    b0 = (await state(page))["last"]
-    await touch_start(cdp, [{"x": btns["▲"]["center"][0], "y": btns["▲"]["center"][1], "id": 1},
-                            {"x": btns["جري"]["center"][0], "y": btns["جري"]["center"][1], "id": 2}])
-    await asyncio.sleep(0.4)
-    on_classes = await page.evaluate(
-        "[...document.querySelectorAll('#sanaa005-pad button')].filter(b => b.classList.contains('on')).map(b => b.textContent.trim())")
-    t0 = time.time()
-    run_state = None
-    while time.time() - t0 < 18:
-        await asyncio.sleep(0.15)
-        st = await state(page)
-        last = st.get("last")
-        if last and last.get("speed", 0) > 6.0:
-            run_state = last
-            break
+    # diagonal (up-right): both axes move
+    await reset(page)
+    r = await stick_hold(page, cdp, snap, 0.7071, -0.7071, expect_facing=0.7853981633974483)
+    diag = r["movedState"]["last"] if r["movedState"] else None
+    d = disp(r["before"], diag) if diag else None
+    check(f"[{tag}] stick diagonal (up-right) moves on both axes (≈45°)",
+          bool(diag) and d["dx"] > 0.03 and d["dz"] < -0.03,
+          {"disp": d, "facing": diag.get("facingYaw") if diag else None})
+
+    # stick is relative to the camera: rotate the camera to yaw π/2 → stick up moves +X
+    await reset(page, cam_yaw=1.5707963267948966)
+    r = await stick_hold(page, cdp, snap, 0.0, -1.0, expect_facing=1.5707963267948966)
+    rel = r["movedState"]["last"] if r["movedState"] else None
+    d = disp(r["before"], rel) if rel else None
+    check(f"[{tag}] stick is relative to the camera (camera yaw π/2 → stick up moves +X)",
+          bool(rel) and d["dx"] > 0.05 and abs(d["dz"]) < 0.15,
+          {"disp": d, "speed": rel.get("speed") if rel else None})
+
+    # knob follows the finger, then returns to centre
+    await reset(page)
+    pt = stick_point(snap, 0.0, -1.0)
+    await touch_start(cdp, [pt])
+    await asyncio.sleep(0.5)
+    knob_during = await page.evaluate("(() => { const k = document.getElementById('sanaa005-stick-knob'); const s = document.getElementById('sanaa005-stick'); const kb = k.getBoundingClientRect(); const sb = s.getBoundingClientRect(); return { dx: Math.round((kb.left + kb.width/2) - (sb.left + sb.width/2)), dy: Math.round((kb.top + kb.height/2) - (sb.top + sb.height/2)), on: s.classList.contains('on') }; })()")
+    stick_state = await page.evaluate("window.__SANAA005.getState().stick")
     await touch_end(cdp)
-    await asyncio.sleep(0.4)
-    check(f"[{tag}] جري (run) held with ▲ raises the speed to run (≈9 m/s, > 6.5)",
+    await asyncio.sleep(0.5)
+    knob_after = await page.evaluate("(() => { const k = document.getElementById('sanaa005-stick-knob'); const s = document.getElementById('sanaa005-stick'); const kb = k.getBoundingClientRect(); const sb = s.getBoundingClientRect(); return { dx: Math.round((kb.left + kb.width/2) - (sb.left + sb.width/2)), dy: Math.round((kb.top + kb.height/2) - (sb.top + sb.height/2)), on: s.classList.contains('on') }; })()")
+    stick_after = await page.evaluate("window.__SANAA005.getState().stick")
+    check(f"[{tag}] stick knob follows the finger (up) and returns to centre on release",
+          knob_during["dy"] < -20 and abs(knob_during["dx"]) <= 3 and knob_during["on"] is True and
+          abs(knob_after["dx"]) <= 1 and abs(knob_after["dy"]) <= 1 and knob_after["on"] is False and
+          stick_state.get("active") is True and stick_after.get("active") is False,
+          {"during": knob_during, "after": knob_after, "stickDuring": stick_state, "stickAfter": stick_after})
+
+    # جري: two-finger — stick up + جري → run speed ≈ 9 m/s
+    await reset(page)
+    r = await stick_hold(page, cdp, snap, 0.0, -1.0, min_speed=6.0, expect_facing=0.0,
+                         extra_points=[{"x": ctl["run"]["center"][0], "y": ctl["run"]["center"][1], "id": 2}])
+    run_state = r["movedState"]["last"] if r["movedState"] else None
+    on_classes = r["onButtons"]
+    check(f"[{tag}] «جري» held with the stick raises the speed to run (≈9.0 m/s, > 6.5)",
           bool(run_state) and run_state.get("speed", 0) > 6.5,
-          {"speed": run_state.get("speed") if run_state else None, "hit": btns["جري"]["hit"], "onButtons": on_classes})
-    check(f"[{tag}] two-finger touch lights ▲ and جري together",
-          sorted(on_classes) == sorted(["▲", "جري"]), {"onButtons": on_classes})
+          {"speed": run_state.get("speed") if run_state else None, "onButtons": on_classes})
+    check(f"[{tag}] two-finger touch lights «جري» while the stick is held",
+          "جري" in on_classes, {"onButtons": on_classes})
 
     # قفز: lifts the player off the ground
-    await page.evaluate("window.__SANAA005.respawn(); window.__SANAA005.setCamera(0, 0.19, 5.6);")
-    await wait_frames(page, 2)
+    await reset(page)
     await page.evaluate("""
-      window.__jumpProbe = { maxY: -1e9, airborne: false, t0: performance.now() };
+      window.__jumpProbe = { maxY: -1e9, airborne: false };
       clearInterval(window.__jumpProbeTimer);
       window.__jumpProbeTimer = setInterval(() => {
         const s = window.__SANAA005.getState();
@@ -454,7 +527,8 @@ async def functional_checks(page, cdp, snap, tag):
       }, 20);
     """)
     st0 = (await state(page))["last"]
-    await touch_start(cdp, [{"x": btns["قفز"]["center"][0], "y": btns["قفز"]["center"][1], "id": 1}])
+    jump_pt = {"x": ctl["jump"]["center"][0], "y": ctl["jump"]["center"][1], "id": 1}
+    await touch_start(cdp, [jump_pt])
     await asyncio.sleep(0.25)
     await touch_end(cdp)
     t0 = time.time()
@@ -464,9 +538,9 @@ async def functional_checks(page, cdp, snap, tag):
         if pr["airborne"] and pr["maxY"] - st0["position"]["y"] > 0.4:
             break
     pr = await page.evaluate("clearInterval(window.__jumpProbeTimer); window.__jumpProbe")
-    check(f"[{tag}] قفز (jump) lifts the player off the ground (y rises ≥ 0.4 m, grounded false)",
+    check(f"[{tag}] «قفز» lifts the player off the ground (y rises ≥ 0.4 m, grounded false)",
           pr["airborne"] and (pr["maxY"] - st0["position"]["y"]) >= 0.4,
-          {"startY": st0["position"]["y"], "maxY": pr["maxY"], "airborne": pr["airborne"], "hit": btns["قفز"]["hit"]})
+          {"startY": st0["position"]["y"], "maxY": pr["maxY"], "airborne": pr["airborne"]})
 
     # after landing: back on the ground (sim time advances slowly under SwiftShader:
     # dt is clamped to 0.05 s per frame, so poll real time until landed)
@@ -558,31 +632,33 @@ async def run(args):
         pressed = await page.evaluate("!!document.querySelector('.preset-btn[aria-pressed=\"true\"]') && document.querySelector('.preset-btn[aria-pressed=\"true\"]').textContent.trim()")
         check("landmark dock click registered (preset button pressed)", pressed == "السور", {"pressed": pressed})
         if not args.quick:
-            r = await hold_until_moved(page, cdp, {b["label"]: b for b in snap2["btns"]}["▲"]["center"])
-            after = r["after"]["last"]
-            check("after dock click: ▲ touch still moves the player",
-                  bool(r["movedState"]) and bool(after), {"disp": None if not r["movedState"] else r["movedState"]["last"]["position"]})
+            await reset(page)
+            r = await stick_hold(page, cdp, snap2, 0.0, -1.0, expect_facing=None)
+            after = r["movedState"]["last"] if r["movedState"] else None
+            check("after dock click: stick up still moves the player",
+                  bool(after), {"position": after["position"] if after else None})
 
         # ---- host geometry simulation (Pachat #1433: frame 1995 px, canvas 342x560) ----
         await page.evaluate(HOST_SIM_JS)
         await asyncio.sleep(1.6)
         sim = await page.evaluate(LAYOUT_JS)
         results["layout_host_sim"] = sim
-        sim_btns = sim.get("btns") or []
-        sim_bad = [(b["label"], b.get("hit")) for b in sim_btns if not b.get("hitIsSelf") or not b.get("inCanvas")]
-        check("host geometry (frame 1995 px, canvas 342x560): pad stays inside the canvas",
+        sim_controls = sim.get("controls") or []
+        sim_bad = [(c["key"], c.get("hit")) for c in sim_controls if not c.get("hitIsSelf") or not c.get("inCanvas")]
+        check("host geometry (frame 1995 px, canvas 342x560): controls stay inside the canvas",
               bool(sim.get("canvas")) and sim["canvas"]["w"] == 342 and sim["canvas"]["h"] == 560 and
               sim.get("layerEqualsCanvas") is True and
-              bool(sim.get("pad")) and sim["pad"]["bottom"] <= sim["canvas"]["bottom"] + 0.5 and
-              sim["pad"]["y"] >= sim["canvas"]["y"] - 0.5,
-              {"canvas": sim.get("canvas"), "layer": sim.get("layer"), "pad": sim.get("pad")})
-        check("host geometry: elementFromPoint at all six centres still returns the button (6/6)",
-              len(sim_btns) == 6 and not sim_bad, {"misses": sim_bad})
+              bool(sim.get("stick")) and sim["stick"]["bottom"] <= sim["canvas"]["bottom"] + 0.5 and
+              sim["stick"]["y"] >= sim["canvas"]["y"] - 0.5 and
+              bool(sim.get("controls")) and not [c["key"] for c in sim_controls if not c.get("inCanvas")],
+              {"canvas": sim.get("canvas"), "layer": sim.get("layer"), "stick": sim.get("stick")})
+        check("host geometry: elementFromPoint at all three centres still returns the control (3/3)",
+              len(sim_controls) == 3 and not sim_bad, {"misses": sim_bad})
         await shot(page, out_dir / f"{args.label}-host-sim.png")
         await page.evaluate(RESTORE_JS)
         await asyncio.sleep(1.4)
         back = await page.evaluate(LAYOUT_JS)
-        results["layout_restored"] = {k: back.get(k) for k in ("layer", "canvas", "layerEqualsCanvas", "pad")}
+        results["layout_restored"] = {k: back.get(k) for k in ("layer", "canvas", "layerEqualsCanvas", "stick")}
         check("host geometry removed: layer returns to the full canvas box", back.get("layerEqualsCanvas") is True,
               {"layer": back.get("layer"), "canvas": back.get("canvas")})
 
@@ -622,13 +698,14 @@ async def run(args):
                 await wait_frames(page2, 2)
                 snap3 = await page2.evaluate(LAYOUT_JS)
                 results["perf_panel"] = {"perf": snap3.get("perf"), "canvas": snap3.get("canvas"),
-                                         "header": snap3.get("header"), "pad": snap3.get("pad"), "hud": snap3.get("hud")}
+                                         "header": snap3.get("header"), "stick": snap3.get("stick")}
                 panel = snap3.get("perf")
-                check("?perf=1 perf panel sits inside the canvas and overlaps pad/hud/header/dock/frame",
+                check("?perf=1 perf panel sits inside the canvas and overlaps stick/run/jump/header/dock",
                       bool(panel) and panel["x"] >= 0 and panel["y"] >= 0 and
                       panel["right"] <= VIEW[0] + 0.5 and panel["bottom"] <= VIEW[1] + 0.5 and
-                      not any(rects_overlap(panel, other) for other in (snap3.get("pad"), snap3.get("hud"), snap3.get("header"), snap3.get("dock"))),
-                      {"panel": panel, "header": snap3.get("header"), "pad": snap3.get("pad"), "hud": snap3.get("hud")})
+                      not any(rects_overlap(panel, other) for other in (snap3.get("stick"), snap3.get("header"), snap3.get("dock"), snap3.get("bottom"))) and
+                      not any(rects_overlap(panel, c.get("rect")) for c in (snap3.get("controls") or [])),
+                      {"panel": panel, "header": snap3.get("header"), "stick": snap3.get("stick")})
                 await shot(page2, out_dir / f"{args.label}-perf-panel.png")
             await browser.close()
 
