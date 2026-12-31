@@ -27,7 +27,7 @@ not engine data.
 | `tests/sanaa-bridge-perf.mjs` | Performance gate, Node only (18 gates) + evidence writer |
 | `tests/sanaa-bridge-alloc-probe.mjs` | Allocation probe child process (GC-event counter) |
 | `tests/bridge-perf-adapter.mjs` | Small adapter for Instinct's approved harness (`createBridge`, `createStub`, `cases`, `worstCase`; no test logic) |
-| `tests/vendor/bridge-perf-harness.mjs` | Instinct's approved harness, byte-identical (sha256 `0ccf4aed…`, from Pachat #1378) |
+| `tests/vendor/bridge-perf-harness.mjs` | Instinct's approved harness, byte-identical (sha256 `f8230760…`, the 18-check build with `worstCase`; updated from the earlier 14-check `0ccf4aed…` build per Pachat #1389/#1391 without touching bridge code) |
 | `evidence/harness-results.json` | Full raw output of the harness run |
 | `tests/fixtures/city.mjs` | Deterministic synthetic city (2,000 boxes, 51 surfaces) |
 | `evidence/perf-results.json` | Raw measured results of the last perf run |
@@ -169,31 +169,39 @@ layers); determinism, result-object reuse, stats, 2,000-box fixture index.
 `node SANAA-004/tests/sanaa-bridge-perf.mjs` → **TOTAL: passed 18, failures 0**
 (writes `evidence/perf-results.json`; exits non-zero on any failed gate).
 
-## 7. Instinct's approved harness run (#1378 / #1379)
+## 7. Instinct's approved harness run (#1378 / #1379 / #1389 / #1391)
 
-`bridge-perf-harness.mjs` (sha256 `0ccf4aed4632c306581936d2e9a27f2408465dc0d1d5679855edee714b80b10a`,
-copied byte-identical to `tests/vendor/`) run with
-`BRIDGE_ADAPTER=$PWD/SANAA-004/tests/bridge-perf-adapter.mjs node SANAA-004/tests/vendor/bridge-perf-harness.mjs 100000`:
+`bridge-perf-harness.mjs` (sha256 `f8230760bef0ce8b3b20085096a2f6fbc562a19054c33b12ed22ba4abcd4e997`,
+Instinct's 18-check build including the `worstCase` gates; copied byte-identical
+to `tests/vendor/`) run with
+`BRIDGE_ADAPTER=$PWD/SANAA-004/tests/bridge-perf-adapter.mjs node SANAA-004/tests/vendor/bridge-perf-harness.mjs 100000`
+on the same bridge code as `a3947eb`:
 
-- **Result: `pass: true`, all 14 checks pass** (exit code 0). Raw output in
+- **Result: `pass: true`, all 18 checks pass** (exit code 0). Raw output in
   `evidence/harness-results.json`.
-- Index build: **8.27 ms** (limit 50 ms).
+- Index build: **7.07 ms** (limit 50 ms).
 - Per-query (100,000 calls after 10,000 warm-up, per-call `hrtime` timing):
 
 | case | mean | p95 | p99 | max | bytes/call (harness `heapUsed`, limit ≤32) | stub p95 |
 |---|---|---|---|---|---|---|
-| groundHeightAt | 0.072 µs | **0.087 µs** | 0.149 µs | 50.9 µs | 0.18 | 0.163 µs |
-| isBlocked | 0.134 µs | **0.176 µs** | 0.257 µs | 81.1 µs | 0.17 | 0.119 µs |
-| queryCircle | 0.128 µs | **0.172 µs** | 0.278 µs | 51.2 µs | 0.01 | 0.202 µs |
-| raycast2D | 0.515 µs | **2.061 µs** | 3.266 µs | 122.6 µs | 0.01 | 1.239 µs |
+| groundHeightAt | 0.070 µs | **0.086 µs** | 0.126 µs | 28.4 µs | 0.18 | 0.153 µs |
+| isBlocked | 0.130 µs | **0.168 µs** | 0.195 µs | 37.4 µs | 0.26 | 0.113 µs |
+| queryCircle | 0.124 µs | **0.167 µs** | 0.210 µs | 27.7 µs | 0.17 | 0.112 µs |
+| raycast2D | 0.485 µs | **1.847 µs** | 3.182 µs | 27.9 µs | 0.01 | 1.190 µs |
 
+- Worst case (`worstCase` points in the densest block, 50,000 calls each) p95:
+  groundHeightAt **0.085 µs**, isBlocked **0.156 µs**, queryCircle **0.150 µs**,
+  raycast2D **0.204 µs** — the four `worstCase` gates (added in the 18-check
+  harness) pass.
 - Frame budget check (5 queries per function per frame, p95-based):
-  **0.012 ms** (limit 1.0 ms).
-- The per-call `max` spikes (50–122 µs) are individual `hrtime`-timed outliers
+  **0.011 ms** (limit 1.0 ms).
+- The per-call `max` spikes (27–37 µs) are individual `hrtime`-timed outliers
   (timer jitter / OS scheduling); the gate is defined on p95/p99 and both are
   far below budget. The harness's allocation check (`heapUsed` delta without
-  GC between, threshold ≤32 B/call) shows 0.0–0.2 B/call here; the stricter
-  GC-event probe in §5 shows 0 GC events for 200,000 calls per path.
+  GC between, threshold ≤32 B/call) shows 0.0–0.3 B/call here; the GC-event
+  probe in §5 is diagnostic only (one run in four showed a single process-level
+  GC event at ~0 B/call — see Pachat #1387/#1388: the binding allocation gate is
+  bytes/call in the harness, the GC-event probe does not fail a gate alone).
 - No gate failed; no failure is hidden.
 
 ## 8. Limits — what is not verified

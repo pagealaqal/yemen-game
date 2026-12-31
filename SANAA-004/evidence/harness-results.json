@@ -5,46 +5,80 @@
  "results": {
   "groundHeightAt": {
    "n": 100000,
-   "mean": 0.07202361999999733,
-   "p50": 0.065,
-   "p95": 0.087,
-   "p99": 0.149,
-   "max": 50.944,
+   "mean": 0.06958568999997825,
+   "p50": 0.064,
+   "p95": 0.086,
+   "p99": 0.126,
+   "max": 28.393,
    "bytesPerCall": 0.1804,
-   "stubP95": 0.163
+   "stubP95": 0.153
   },
   "isBlocked": {
    "n": 100000,
-   "mean": 0.13419743000002318,
-   "p50": 0.127,
-   "p95": 0.176,
-   "p99": 0.257,
-   "max": 81.141,
-   "bytesPerCall": 0.1652,
-   "stubP95": 0.119
+   "mean": 0.13013064999999838,
+   "p50": 0.124,
+   "p95": 0.168,
+   "p99": 0.195,
+   "max": 37.396,
+   "bytesPerCall": 0.262,
+   "stubP95": 0.113
   },
   "queryCircle": {
    "n": 100000,
-   "mean": 0.12806627999998801,
-   "p50": 0.121,
-   "p95": 0.172,
-   "p99": 0.278,
-   "max": 51.205,
-   "bytesPerCall": 0.012,
-   "stubP95": 0.202
+   "mean": 0.12446890000003108,
+   "p50": 0.119,
+   "p95": 0.167,
+   "p99": 0.21,
+   "max": 27.7,
+   "bytesPerCall": 0.1732,
+   "stubP95": 0.112
   },
   "raycast2D": {
    "n": 100000,
-   "mean": 0.5146215900000002,
-   "p50": 0.163,
-   "p95": 2.061,
-   "p99": 3.266,
-   "max": 122.631,
+   "mean": 0.4850530399999867,
+   "p50": 0.156,
+   "p95": 1.847,
+   "p99": 3.182,
+   "max": 27.854,
    "bytesPerCall": 0.0112,
-   "stubP95": 1.239
+   "stubP95": 1.19
   }
  },
- "indexBuildMs": 8.268542,
+ "indexBuildMs": 7.067606,
+ "hot": {
+  "groundHeightAt": {
+   "n": 50000,
+   "mean": 0.08444841999999844,
+   "p50": 0.082,
+   "p95": 0.085,
+   "p99": 0.114,
+   "max": 21.521
+  },
+  "isBlocked": {
+   "n": 50000,
+   "mean": 0.14728410000000997,
+   "p50": 0.144,
+   "p95": 0.156,
+   "p99": 0.183,
+   "max": 30.616
+  },
+  "queryCircle": {
+   "n": 50000,
+   "mean": 0.14842453999997968,
+   "p50": 0.144,
+   "p95": 0.15,
+   "p99": 0.213,
+   "max": 28.861
+  },
+  "raycast2D": {
+   "n": 50000,
+   "mean": 0.16489585999997916,
+   "p50": 0.149,
+   "p95": 0.204,
+   "p99": 0.206,
+   "max": 17.634
+  }
+ },
  "queriesPerFunctionPerFrame": 5,
  "checks": [
   {
@@ -55,7 +89,7 @@
   {
    "name": "groundHeightAt.p99<=50us",
    "ok": true,
-   "detail": "0.15us"
+   "detail": "0.13us"
   },
   {
    "name": "groundHeightAt.noAllocation",
@@ -65,17 +99,17 @@
   {
    "name": "isBlocked.p95<=25us",
    "ok": true,
-   "detail": "0.18us"
+   "detail": "0.17us"
   },
   {
    "name": "isBlocked.p99<=50us",
    "ok": true,
-   "detail": "0.26us"
+   "detail": "0.20us"
   },
   {
    "name": "isBlocked.noAllocation",
    "ok": true,
-   "detail": "0.2B/call"
+   "detail": "0.3B/call"
   },
   {
    "name": "queryCircle.p95<=25us",
@@ -85,22 +119,22 @@
   {
    "name": "queryCircle.p99<=50us",
    "ok": true,
-   "detail": "0.28us"
+   "detail": "0.21us"
   },
   {
    "name": "queryCircle.noAllocation",
    "ok": true,
-   "detail": "0.0B/call"
+   "detail": "0.2B/call"
   },
   {
    "name": "raycast2D.p95<=150us",
    "ok": true,
-   "detail": "2.06us"
+   "detail": "1.85us"
   },
   {
    "name": "raycast2D.p99<=300us",
    "ok": true,
-   "detail": "3.27us"
+   "detail": "3.18us"
   },
   {
    "name": "raycast2D.noAllocation",
@@ -108,14 +142,34 @@
    "detail": "0.0B/call"
   },
   {
+   "name": "groundHeightAt.worstCase.p95<=25us",
+   "ok": true,
+   "detail": "0.09us"
+  },
+  {
+   "name": "isBlocked.worstCase.p95<=25us",
+   "ok": true,
+   "detail": "0.16us"
+  },
+  {
+   "name": "queryCircle.worstCase.p95<=25us",
+   "ok": true,
+   "detail": "0.15us"
+  },
+  {
+   "name": "raycast2D.worstCase.p95<=150us",
+   "ok": true,
+   "detail": "0.20us"
+  },
+  {
    "name": "frameBudget<=1.0ms",
    "ok": true,
-   "detail": "0.012ms (5 queries per function per frame, p95-based)"
+   "detail": "0.011ms (5 queries per function per frame, p95-based)"
   },
   {
    "name": "indexBuild<=50ms",
    "ok": true,
-   "detail": "8.3ms"
+   "detail": "7.1ms"
   }
  ],
  "pass": true

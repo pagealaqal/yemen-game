@@ -86,6 +86,20 @@ for (const [name, fn] of Object.entries(cases)) {
   out.results[name] = m;
 }
 
+if (typeof worstCase === 'function') {
+  const hot = {
+    groundHeightAt: (b, i) => { const p = worstCase(i); return b.world.groundHeightAt(p.x, p.z, 0.9); },
+    isBlocked: (b, i) => { const p = worstCase(i); return b.collision.isBlocked(p.x, p.z, 0.9); },
+    queryCircle: (b, i) => { const p = worstCase(i); return b.collision.queryCircle(p.x, p.z, 0.35, 0.9); },
+    raycast2D: (b, i) => { const p = worstCase(i); return b.collision.raycast2D(p.x, p.z, p.x + 6, p.z + 6, 0.9); }
+  };
+  out.hot = {};
+  for (const [name, fn] of Object.entries(hot)) {
+    for (let i = 0; i < WARMUP; i += 1) fn(bridge, i);
+    out.hot[name] = measure(fn, bridge, Math.min(CALLS, 50000));
+  }
+}
+
 const checks = [];
 const push = (name, ok, detail) => checks.push({ name, ok, detail });
 for (const [name, m] of Object.entries(out.results)) {
@@ -94,6 +108,12 @@ for (const [name, m] of Object.entries(out.results)) {
   push(`${name}.p95<=${p95Limit}us`, m.p95 <= p95Limit, `${m.p95.toFixed(2)}us`);
   push(`${name}.p99<=${p99Limit}us`, m.p99 <= p99Limit, `${m.p99.toFixed(2)}us`);
   push(`${name}.noAllocation`, Math.round(m.bytesPerCall) <= 32, `${m.bytesPerCall.toFixed(1)}B/call`);
+}
+if (out.hot) {
+  for (const [name, m] of Object.entries(out.hot)) {
+    const p95Limit = name === 'raycast2D' ? 150 : 25;
+    push(`${name}.worstCase.p95<=${p95Limit}us`, m.p95 <= p95Limit, `${m.p95.toFixed(2)}us`);
+  }
 }
 const names = Object.keys(out.results);
 const perFnPerFrame = QPF / names.length;      // 20 queries/frame spread evenly
