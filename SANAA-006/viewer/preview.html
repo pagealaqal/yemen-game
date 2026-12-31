@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>SANAA-006 roster preview</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;background:#8d99ab;overflow:hidden;font-family:system-ui,'Segoe UI',sans-serif}
+canvas{display:block}
+#labels{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.lab{position:absolute;transform:translate(-50%,0);color:#16202c;font-size:14px;font-weight:600;
+  text-align:center;background:rgba(255,255,255,.78);padding:3px 8px;border-radius:6px;white-space:nowrap}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head><body>
+<div id="labels"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './loaders/GLTFLoader.js';
+
+const P = new URLSearchParams(location.search);
+const mode = P.get('mode') || 'roster';
+const W = parseInt(P.get('w') || '1920'), H = parseInt(P.get('h') || '1080');
+const bg = P.get('bg') || '8d99ab';
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#' + bg);
+// soft studio environment
+const pm = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+const envGeo = new THREE.SphereGeometry(10, 16, 8);
+const envMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true });
+{
+  const g = envGeo; const cols = [];
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i) / 10;
+    const c = y > 0 ? 1.0 : 0.55 + 0.15 * y;
+    cols.push(c, c, c * 1.02);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+}
+envScene.add(new THREE.Mesh(envGeo, envMat));
+scene.environment = pm.fromScene(envScene, 0.02).texture;
+
+const camera = new THREE.PerspectiveCamera(24, W / H, 0.05, 100);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x8c8f96, 0.75); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff6ea, 2.1); key.position.set(2.2, 3.4, 3.0); scene.add(key);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.85); fill.position.set(-2.5, 1.6, 1.8); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 1.1); rim.position.set(-0.6, 2.2, -3.0); scene.add(rim);
+const top = new THREE.DirectionalLight(0xffffff, 0.5); top.position.set(0, 4, 0.5); scene.add(top);
+
+// ground
+const showGround = P.get('ground') !== '0';
+const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ color: 0x9aa4b3, roughness: 0.95 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = 0.0; if (showGround) scene.add(ground);
+const shadowBlob = new THREE.Mesh(new THREE.CircleGeometry(0.34, 32), new THREE.MeshBasicMaterial({ color: 0x1a2330, transparent: true, opacity: 0.20 }));
+shadowBlob.rotation.x = -Math.PI / 2; shadowBlob.position.y = 0.002; if (showGround) scene.add(shadowBlob);
+
+const labelsDiv = document.getElementById('labels');
+const loader = new GLTFLoader();
+const files = (P.get('files') || '').split(',').filter(Boolean);
+const poses = (P.get('poses') || '').split(',').filter(Boolean);   // "Clip:t"
+const labels = (P.get('labels') || '').split('|');
+
+function loadOne(file) {
+  return new Promise((res, rej) => loader.load(file, res, undefined, rej));
+}
+
+function applyPose(gltf, spec, idx) {
+  const poseSpec = (poses[idx] || poses[0] || 'Idle:0.4').split(':');
+  const clipName = poseSpec[0], t = parseFloat(poseSpec[1] || '0');
+  let clip = gltf.animations.find(a => a.name === clipName) || gltf.animations[0];
+  if (!clip) return null;
+  const mixer = new THREE.AnimationMixer(gltf.scene);
+  const act = mixer.clipAction(clip);
+  act.play(); act.time = Math.min(t, clip.duration - 1e-4); act.paused = true;
+  mixer.update(0);
+  return { mixer, clip };
+}
+
+window.__report = { files: [], ready: false };
+
+const run = async () => {
+  const view = P.get('view') || 'front';
+  if (mode === 'roster') {
+    const gap = parseFloat(P.get('gap') || '0.55');
+    const loaded = [];
+    for (let i = 0; i < files.length; i++) loaded.push(await loadOne(files[i]));
+    const n = loaded.length;
+    const totalW = (n - 1) * gap;
+    for (let i = 0; i < n; i++) {
+      const gltf = loaded[i];
+      const g = new THREE.Group();
+      g.position.x = -totalW / 2 + i * gap;
+      g.rotation.y = (P.get('yaw') ? parseFloat(P.get('yaw')) : 0) * Math.PI / 180;
+      g.add(gltf.scene);
+      scene.add(g);
+      const info = applyPose(gltf, null, i);
+      const box = new THREE.Box3().setFromObject(gltf.scene);
+      window.__report.files.push({
+        file: files[i], clips: gltf.animations.map(a => a.name + ':' + a.duration.toFixed(2)),
+        min: box.min.toArray(), max: box.max.toArray(),
+        meshes: (() => { let m = 0, tri = 0; gltf.scene.traverse(o => { if (o.isMesh) { m++; tri += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } }); return { meshes: m, tris: tri }; })()
+      });
+      const lab = document.createElement('div');
+      lab.className = 'lab';
+      lab.textContent = (labels[i] || files[i].split('/').pop());
+      labelsDiv.appendChild(lab);
+      lab.style.left = ((g.position.x / (totalW + 1.6) * 0.5 + 0.5) * 100) + '%';
+      lab.style.top = 'auto';
+      lab.style.bottom = '16px';
+    }
+    const halfW = totalW / 2 + 0.42;
+    const fov = camera.fov * Math.PI / 180;
+    const aspect = W / H;
+    const distH = 1.02 / Math.tan(fov / 2);            // fit 2.04 m vertically
+    const distW = (halfW / aspect) / Math.tan(fov / 2);
+    const dist = Math.max(distH, distW, 2.2);
+    camera.position.set(0, 1.02, dist);
+    camera.lookAt(0, 0.95, 0);
+  } else {
+    // single / close-up
+    const gltf = await loadOne(files[0]);
+    const g = new THREE.Group(); g.add(gltf.scene); scene.add(g);
+    applyPose(gltf, null, 0);
+    const yawDeg = parseFloat(P.get('yaw') || '0');
+    g.rotation.y = yawDeg * Math.PI / 180;
+    const target = (P.get('target') || '0,0.95,0').split(',').map(Number);
+    const campos = (P.get('cam') || `0,1.1,${view === 'face' ? 1.1 : 3.3}`).split(',').map(Number);
+    camera.position.set(...campos);
+    camera.lookAt(...target);
+    if (P.get('fov')) { camera.fov = parseFloat(P.get('fov')); camera.updateProjectionMatrix(); }
+    const box = new THREE.Box3().setFromObject(gltf.scene);
+    const meshInfo = (() => { let m = 0, tri = 0; gltf.scene.traverse(o => { if (o.isMesh) { m++; tri += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } }); return { meshes: m, tris: tri }; })();
+    window.__report.files.push({ file: files[0], clips: gltf.animations.map(a => a.name + ':' + a.duration.toFixed(2)),
+      min: box.min.toArray(), max: box.max.toArray(), meshes: meshInfo });
+  }
+  renderer.render(scene, camera);
+  window.__report.ready = true;
+};
+run().catch(e => { window.__report.error = String(e); window.__report.ready = true; });
+
+const loop = () => { requestAnimationFrame(loop); renderer.render(scene, camera); };
+loop();
+</script></body></html>

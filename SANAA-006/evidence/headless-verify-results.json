@@ -1,0 +1,594 @@
+{
+ "characters": {
+  "01-young-man-brown-blazer.glb": {
+   "clips": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   },
+   "min_y": 0.0,
+   "height": 1.796,
+   "meshes": 1,
+   "tris": 14296
+  },
+  "02-young-man-navy-blazer.glb": {
+   "clips": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   },
+   "min_y": -0.0,
+   "height": 1.762,
+   "meshes": 1,
+   "tris": 14296
+  },
+  "03-young-man-grey-blazer.glb": {
+   "clips": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   },
+   "min_y": 0.0,
+   "height": 1.797,
+   "meshes": 1,
+   "tris": 14268
+  },
+  "04-woman-hijab-abaya.glb": {
+   "clips": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   },
+   "min_y": -0.0,
+   "height": 1.631,
+   "meshes": 1,
+   "tris": 14506
+  },
+  "05-vendor-fruit-seller.glb": {
+   "clips": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   },
+   "min_y": -0.0,
+   "height": 1.749,
+   "meshes": 1,
+   "tris": 11300
+  },
+  "06-bus-driver.glb": {
+   "clips": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   },
+   "min_y": 0.0,
+   "height": 1.827,
+   "meshes": 1,
+   "tris": 9000
+  },
+  "07-soldier.glb": {
+   "clips": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   },
+   "min_y": 0.0,
+   "height": 1.803,
+   "meshes": 1,
+   "tris": 9632
+  },
+  "08-traffic-officer.glb": {
+   "clips": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   },
+   "min_y": -0.0,
+   "height": 1.818,
+   "meshes": 1,
+   "tris": 9594
+  }
+ },
+ "pose_diff": {
+  "01": {
+   "walk_t0_vs_t05": 0.1472,
+   "idle_vs_wave": 0.105
+  },
+  "06": {
+   "walk_t0_vs_t05": 0.2076,
+   "idle_vs_wave": 0.0826
+  }
+ },
+ "roster": {
+  "files": 8,
+  "clips": 40,
+  "meshes": 8
+ },
+ "pass": true,
+ "total": 54,
+ "failed": [],
+ "checks": [
+  {
+   "name": "01-young-man-brown-blazer.glb: loads in three.js with no page error",
+   "pass": true,
+   "details": {
+    "errors": []
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: single mesh",
+   "pass": true,
+   "details": {
+    "clips": {
+     "Idle": 2.0,
+     "Walk": 1.0,
+     "Run": 0.7,
+     "Sit": 2.0,
+     "Wave": 2.0
+    },
+    "min_y": 0.0,
+    "height": 1.796,
+    "meshes": 1,
+    "tris": 14296
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: 5 clips with expected durations",
+   "pass": true,
+   "details": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: feet on y=0",
+   "pass": true,
+   "details": {
+    "min_y": 4.4492249311001505e-07
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: height plausible (nominal 1.76 ± 0.15)",
+   "pass": true,
+   "details": {
+    "height": 1.7964140860317428
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: triangles 5k..40k",
+   "pass": true,
+   "details": 14296
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: loads in three.js with no page error",
+   "pass": true,
+   "details": {
+    "errors": []
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: single mesh",
+   "pass": true,
+   "details": {
+    "clips": {
+     "Idle": 2.0,
+     "Walk": 1.0,
+     "Run": 0.7,
+     "Sit": 2.0,
+     "Wave": 2.0
+    },
+    "min_y": -0.0,
+    "height": 1.762,
+    "meshes": 1,
+    "tris": 14296
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: 5 clips with expected durations",
+   "pass": true,
+   "details": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: feet on y=0",
+   "pass": true,
+   "details": {
+    "min_y": -4.460649208328065e-07
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: height plausible (nominal 1.74 ± 0.15)",
+   "pass": true,
+   "details": {
+    "height": 1.7624603711597109
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: triangles 5k..40k",
+   "pass": true,
+   "details": 14296
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: loads in three.js with no page error",
+   "pass": true,
+   "details": {
+    "errors": []
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: single mesh",
+   "pass": true,
+   "details": {
+    "clips": {
+     "Idle": 2.0,
+     "Walk": 1.0,
+     "Run": 0.7,
+     "Sit": 2.0,
+     "Wave": 2.0
+    },
+    "min_y": 0.0,
+    "height": 1.797,
+    "meshes": 1,
+    "tris": 14268
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: 5 clips with expected durations",
+   "pass": true,
+   "details": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: feet on y=0",
+   "pass": true,
+   "details": {
+    "min_y": 2.9209783702941287e-07
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: height plausible (nominal 1.78 ± 0.15)",
+   "pass": true,
+   "details": {
+    "height": 1.7973933372601034
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: triangles 5k..40k",
+   "pass": true,
+   "details": 14268
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: loads in three.js with no page error",
+   "pass": true,
+   "details": {
+    "errors": []
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: single mesh",
+   "pass": true,
+   "details": {
+    "clips": {
+     "Idle": 2.0,
+     "Walk": 1.0,
+     "Run": 0.7,
+     "Sit": 2.0,
+     "Wave": 2.0
+    },
+    "min_y": -0.0,
+    "height": 1.631,
+    "meshes": 1,
+    "tris": 14506
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: 5 clips with expected durations",
+   "pass": true,
+   "details": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: feet on y=0",
+   "pass": true,
+   "details": {
+    "min_y": -1.950711173741343e-07
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: height plausible (nominal 1.63 ± 0.15)",
+   "pass": true,
+   "details": {
+    "height": 1.6305736890194305
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: triangles 5k..40k",
+   "pass": true,
+   "details": 14506
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: loads in three.js with no page error",
+   "pass": true,
+   "details": {
+    "errors": []
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: single mesh",
+   "pass": true,
+   "details": {
+    "clips": {
+     "Idle": 2.0,
+     "Walk": 1.0,
+     "Run": 0.7,
+     "Sit": 2.0,
+     "Wave": 2.0
+    },
+    "min_y": -0.0,
+    "height": 1.749,
+    "meshes": 1,
+    "tris": 11300
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: 5 clips with expected durations",
+   "pass": true,
+   "details": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: feet on y=0",
+   "pass": true,
+   "details": {
+    "min_y": -1.9205000087310626e-07
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: height plausible (nominal 1.7 ± 0.15)",
+   "pass": true,
+   "details": {
+    "height": 1.7487633573543748
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: triangles 5k..40k",
+   "pass": true,
+   "details": 11300
+  },
+  {
+   "name": "06-bus-driver.glb: loads in three.js with no page error",
+   "pass": true,
+   "details": {
+    "errors": []
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: single mesh",
+   "pass": true,
+   "details": {
+    "clips": {
+     "Idle": 2.0,
+     "Walk": 1.0,
+     "Run": 0.7,
+     "Sit": 2.0,
+     "Wave": 2.0
+    },
+    "min_y": 0.0,
+    "height": 1.827,
+    "meshes": 1,
+    "tris": 9000
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: 5 clips with expected durations",
+   "pass": true,
+   "details": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: feet on y=0",
+   "pass": true,
+   "details": {
+    "min_y": 4.449225570651505e-07
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: height plausible (nominal 1.76 ± 0.15)",
+   "pass": true,
+   "details": {
+    "height": 1.8266222675049604
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: triangles 5k..40k",
+   "pass": true,
+   "details": 9000
+  },
+  {
+   "name": "07-soldier.glb: loads in three.js with no page error",
+   "pass": true,
+   "details": {
+    "errors": []
+   }
+  },
+  {
+   "name": "07-soldier.glb: single mesh",
+   "pass": true,
+   "details": {
+    "clips": {
+     "Idle": 2.0,
+     "Walk": 1.0,
+     "Run": 0.7,
+     "Sit": 2.0,
+     "Wave": 2.0
+    },
+    "min_y": 0.0,
+    "height": 1.803,
+    "meshes": 1,
+    "tris": 9632
+   }
+  },
+  {
+   "name": "07-soldier.glb: 5 clips with expected durations",
+   "pass": true,
+   "details": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   }
+  },
+  {
+   "name": "07-soldier.glb: feet on y=0",
+   "pass": true,
+   "details": {
+    "min_y": 2.881082989301831e-07
+   }
+  },
+  {
+   "name": "07-soldier.glb: height plausible (nominal 1.78 ± 0.15)",
+   "pass": true,
+   "details": {
+    "height": 1.8027273950709426
+   }
+  },
+  {
+   "name": "07-soldier.glb: triangles 5k..40k",
+   "pass": true,
+   "details": 9632
+  },
+  {
+   "name": "08-traffic-officer.glb: loads in three.js with no page error",
+   "pass": true,
+   "details": {
+    "errors": []
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: single mesh",
+   "pass": true,
+   "details": {
+    "clips": {
+     "Idle": 2.0,
+     "Walk": 1.0,
+     "Run": 0.7,
+     "Sit": 2.0,
+     "Wave": 2.0
+    },
+    "min_y": -0.0,
+    "height": 1.818,
+    "meshes": 1,
+    "tris": 9594
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: 5 clips with expected durations",
+   "pass": true,
+   "details": {
+    "Idle": 2.0,
+    "Walk": 1.0,
+    "Run": 0.7,
+    "Sit": 2.0,
+    "Wave": 2.0
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: feet on y=0",
+   "pass": true,
+   "details": {
+    "min_y": -2.934276872794746e-08
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: height plausible (nominal 1.75 ± 0.15)",
+   "pass": true,
+   "details": {
+    "height": 1.8178892710702566
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: triangles 5k..40k",
+   "pass": true,
+   "details": 9594
+  },
+  {
+   "name": "all 8 x 5 = 40 clips play in three.js without error",
+   "pass": true,
+   "details": {
+    "failures": []
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Walk pose changes t=0 -> t=0.5 (14.7% pixels)",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Wave differs visually from Idle (10.5% pixels)",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Walk pose changes t=0 -> t=0.5 (20.8% pixels)",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Wave differs visually from Idle (8.3% pixels)",
+   "pass": true
+  },
+  {
+   "name": "roster mode loads all 8 characters (8 meshes, 40 animations) in one three.js scene",
+   "pass": true,
+   "details": {
+    "files": 8,
+    "clips": 40,
+    "meshes": 8,
+    "errors": []
+   }
+  }
+ ],
+ "seconds": 91.3
+}

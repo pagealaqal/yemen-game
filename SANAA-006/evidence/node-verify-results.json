@@ -1,0 +1,2697 @@
+{
+ "pass": true,
+ "total": 376,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "01-young-man-brown-blazer.glb: glTF 2.0 GLB",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: single mesh / single primitive / 1 material",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: attributes POSITION/NORMAL/COLOR_0/JOINTS_0/WEIGHTS_0",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: feet on ground (min y ≈ 0)",
+   "pass": true,
+   "details": {
+    "minY": 0
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: height 1.55..1.92 m",
+   "pass": true,
+   "details": {
+    "height": 1.803
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: bbox x within ±0.75 m",
+   "pass": true,
+   "details": {
+    "minX": -0.32,
+    "maxX": 0.32
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: normals unit",
+   "pass": true,
+   "details": {
+    "badN": 0
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: vertex colours valid & varied",
+   "pass": true,
+   "details": {
+    "cmin": 0,
+    "cmax": 1,
+    "levels": 15
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: 24 joints in skin",
+   "pass": true,
+   "details": {
+    "nJ": 24
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: weights normalised (sum=1)",
+   "pass": true,
+   "details": {
+    "badW": 0
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: joint indices < 24",
+   "pass": true,
+   "details": {
+    "maxJ": 22
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: indices in range",
+   "pass": true,
+   "details": {
+    "nTri": 14296
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: triangle count 5k..40k",
+   "pass": true,
+   "details": {
+    "nTri": 14296
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: foot vertex groups found",
+   "pass": true,
+   "details": {
+    "footL": 366,
+    "footR": 366
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: clips Idle/Walk/Run/Sit/Wave present",
+   "pass": true,
+   "details": {
+    "animNames": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Sit",
+     "Wave"
+    ]
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Idle duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Idle keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Idle channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Idle loop closes",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Walk duration",
+   "pass": true,
+   "details": {
+    "duration": 1,
+    "expected": 1
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Walk keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Walk channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Walk loop closes",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Run duration",
+   "pass": true,
+   "details": {
+    "duration": 0.7,
+    "expected": 0.7
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Run keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Run channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Run loop closes",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Sit duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Sit keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Sit channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Sit loop closes",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Wave duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Wave keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Wave channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: rest sole at y=0",
+   "pass": true,
+   "details": {
+    "L": 0,
+    "R": 0
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Idle feet grounded",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Idle subtle hips motion",
+   "pass": true,
+   "details": {
+    "hipVar": 0.003
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Walk stance foot on ground",
+   "pass": true,
+   "details": {
+    "minSole": -0.0003
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Walk swing foot lifts",
+   "pass": true,
+   "details": {
+    "maxL": 0.085,
+    "maxR": 0.085
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Walk always one foot near ground",
+   "pass": true,
+   "details": {
+    "groundedFrames": 21
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Run no ground penetration",
+   "pass": true,
+   "details": {
+    "minSole": -0.0027
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Run high foot lift",
+   "pass": true,
+   "details": {
+    "maxL": 0.177,
+    "maxR": 0.18
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Run has flight frames",
+   "pass": true,
+   "details": {
+    "flight": 2
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Sit hips lowered to seat height",
+   "pass": true,
+   "details": {
+    "hipY": 0.548
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Sit feet flat on ground",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Wave raises right hand",
+   "pass": true,
+   "details": {
+    "rest": 0.87,
+    "raised": 1.747
+   }
+  },
+  {
+   "name": "01-young-man-brown-blazer.glb: Wave returns to rest pose",
+   "pass": true,
+   "details": {
+    "end": 0.886,
+    "rest": 0.87
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: glTF 2.0 GLB",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: single mesh / single primitive / 1 material",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: attributes POSITION/NORMAL/COLOR_0/JOINTS_0/WEIGHTS_0",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: feet on ground (min y ≈ 0)",
+   "pass": true,
+   "details": {
+    "minY": 0
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: height 1.55..1.92 m",
+   "pass": true,
+   "details": {
+    "height": 1.769
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: bbox x within ±0.75 m",
+   "pass": true,
+   "details": {
+    "minX": -0.32,
+    "maxX": 0.32
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: normals unit",
+   "pass": true,
+   "details": {
+    "badN": 0
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: vertex colours valid & varied",
+   "pass": true,
+   "details": {
+    "cmin": 0,
+    "cmax": 1,
+    "levels": 13
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: 24 joints in skin",
+   "pass": true,
+   "details": {
+    "nJ": 24
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: weights normalised (sum=1)",
+   "pass": true,
+   "details": {
+    "badW": 0
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: joint indices < 24",
+   "pass": true,
+   "details": {
+    "maxJ": 22
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: indices in range",
+   "pass": true,
+   "details": {
+    "nTri": 14296
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: triangle count 5k..40k",
+   "pass": true,
+   "details": {
+    "nTri": 14296
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: foot vertex groups found",
+   "pass": true,
+   "details": {
+    "footL": 366,
+    "footR": 366
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: clips Idle/Walk/Run/Sit/Wave present",
+   "pass": true,
+   "details": {
+    "animNames": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Sit",
+     "Wave"
+    ]
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Idle duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Idle keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Idle channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Idle loop closes",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Walk duration",
+   "pass": true,
+   "details": {
+    "duration": 1,
+    "expected": 1
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Walk keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Walk channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Walk loop closes",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Run duration",
+   "pass": true,
+   "details": {
+    "duration": 0.7,
+    "expected": 0.7
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Run keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Run channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Run loop closes",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Sit duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Sit keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Sit channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Sit loop closes",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Wave duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Wave keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Wave channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: rest sole at y=0",
+   "pass": true,
+   "details": {
+    "L": 0,
+    "R": 0
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Idle feet grounded",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Idle subtle hips motion",
+   "pass": true,
+   "details": {
+    "hipVar": 0.003
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Walk stance foot on ground",
+   "pass": true,
+   "details": {
+    "minSole": -0.0003
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Walk swing foot lifts",
+   "pass": true,
+   "details": {
+    "maxL": 0.085,
+    "maxR": 0.085
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Walk always one foot near ground",
+   "pass": true,
+   "details": {
+    "groundedFrames": 21
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Run no ground penetration",
+   "pass": true,
+   "details": {
+    "minSole": -0.0027
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Run high foot lift",
+   "pass": true,
+   "details": {
+    "maxL": 0.175,
+    "maxR": 0.178
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Run has flight frames",
+   "pass": true,
+   "details": {
+    "flight": 2
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Sit hips lowered to seat height",
+   "pass": true,
+   "details": {
+    "hipY": 0.542
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Sit feet flat on ground",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Wave raises right hand",
+   "pass": true,
+   "details": {
+    "rest": 0.86,
+    "raised": 1.728
+   }
+  },
+  {
+   "name": "02-young-man-navy-blazer.glb: Wave returns to rest pose",
+   "pass": true,
+   "details": {
+    "end": 0.876,
+    "rest": 0.86
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: glTF 2.0 GLB",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: single mesh / single primitive / 1 material",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: attributes POSITION/NORMAL/COLOR_0/JOINTS_0/WEIGHTS_0",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: feet on ground (min y ≈ 0)",
+   "pass": true,
+   "details": {
+    "minY": 0
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: height 1.55..1.92 m",
+   "pass": true,
+   "details": {
+    "height": 1.804
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: bbox x within ±0.75 m",
+   "pass": true,
+   "details": {
+    "minX": -0.33,
+    "maxX": 0.33
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: normals unit",
+   "pass": true,
+   "details": {
+    "badN": 0
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: vertex colours valid & varied",
+   "pass": true,
+   "details": {
+    "cmin": 0,
+    "cmax": 1,
+    "levels": 14
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: 24 joints in skin",
+   "pass": true,
+   "details": {
+    "nJ": 24
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: weights normalised (sum=1)",
+   "pass": true,
+   "details": {
+    "badW": 0
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: joint indices < 24",
+   "pass": true,
+   "details": {
+    "maxJ": 22
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: indices in range",
+   "pass": true,
+   "details": {
+    "nTri": 14268
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: triangle count 5k..40k",
+   "pass": true,
+   "details": {
+    "nTri": 14268
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: foot vertex groups found",
+   "pass": true,
+   "details": {
+    "footL": 366,
+    "footR": 366
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: clips Idle/Walk/Run/Sit/Wave present",
+   "pass": true,
+   "details": {
+    "animNames": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Sit",
+     "Wave"
+    ]
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Idle duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Idle keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Idle channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Idle loop closes",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Walk duration",
+   "pass": true,
+   "details": {
+    "duration": 1,
+    "expected": 1
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Walk keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Walk channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Walk loop closes",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Run duration",
+   "pass": true,
+   "details": {
+    "duration": 0.7,
+    "expected": 0.7
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Run keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Run channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Run loop closes",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Sit duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Sit keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Sit channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Sit loop closes",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Wave duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Wave keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Wave channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: rest sole at y=0",
+   "pass": true,
+   "details": {
+    "L": 0,
+    "R": 0
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Idle feet grounded",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Idle subtle hips motion",
+   "pass": true,
+   "details": {
+    "hipVar": 0.0031
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Walk stance foot on ground",
+   "pass": true,
+   "details": {
+    "minSole": -0.0004
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Walk swing foot lifts",
+   "pass": true,
+   "details": {
+    "maxL": 0.086,
+    "maxR": 0.086
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Walk always one foot near ground",
+   "pass": true,
+   "details": {
+    "groundedFrames": 21
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Run no ground penetration",
+   "pass": true,
+   "details": {
+    "minSole": -0.0027
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Run high foot lift",
+   "pass": true,
+   "details": {
+    "maxL": 0.179,
+    "maxR": 0.182
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Run has flight frames",
+   "pass": true,
+   "details": {
+    "flight": 2
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Sit hips lowered to seat height",
+   "pass": true,
+   "details": {
+    "hipY": 0.555
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Sit feet flat on ground",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Wave raises right hand",
+   "pass": true,
+   "details": {
+    "rest": 0.88,
+    "raised": 1.769
+   }
+  },
+  {
+   "name": "03-young-man-grey-blazer.glb: Wave returns to rest pose",
+   "pass": true,
+   "details": {
+    "end": 0.896,
+    "rest": 0.88
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: glTF 2.0 GLB",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: single mesh / single primitive / 1 material",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: attributes POSITION/NORMAL/COLOR_0/JOINTS_0/WEIGHTS_0",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: feet on ground (min y ≈ 0)",
+   "pass": true,
+   "details": {
+    "minY": 0
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: height 1.55..1.92 m",
+   "pass": true,
+   "details": {
+    "height": 1.637
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: bbox x within ±0.75 m",
+   "pass": true,
+   "details": {
+    "minX": -0.3,
+    "maxX": 0.3
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: normals unit",
+   "pass": true,
+   "details": {
+    "badN": 0
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: vertex colours valid & varied",
+   "pass": true,
+   "details": {
+    "cmin": 0,
+    "cmax": 1,
+    "levels": 10
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: 24 joints in skin",
+   "pass": true,
+   "details": {
+    "nJ": 24
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: weights normalised (sum=1)",
+   "pass": true,
+   "details": {
+    "badW": 0
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: joint indices < 24",
+   "pass": true,
+   "details": {
+    "maxJ": 22
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: indices in range",
+   "pass": true,
+   "details": {
+    "nTri": 14506
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: triangle count 5k..40k",
+   "pass": true,
+   "details": {
+    "nTri": 14506
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: foot vertex groups found",
+   "pass": true,
+   "details": {
+    "footL": 183,
+    "footR": 183
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: clips Idle/Walk/Run/Sit/Wave present",
+   "pass": true,
+   "details": {
+    "animNames": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Sit",
+     "Wave"
+    ]
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Idle duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Idle keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Idle channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Idle loop closes",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Walk duration",
+   "pass": true,
+   "details": {
+    "duration": 1,
+    "expected": 1
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Walk keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Walk channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Walk loop closes",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Run duration",
+   "pass": true,
+   "details": {
+    "duration": 0.7,
+    "expected": 0.7
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Run keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Run channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Run loop closes",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Sit duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Sit keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Sit channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Sit loop closes",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Wave duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Wave keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Wave channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: rest sole at y=0",
+   "pass": true,
+   "details": {
+    "L": 0,
+    "R": 0
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Idle feet grounded",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Idle subtle hips motion",
+   "pass": true,
+   "details": {
+    "hipVar": 0.0028
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Walk stance foot on ground",
+   "pass": true,
+   "details": {
+    "minSole": -0.0003
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Walk swing foot lifts",
+   "pass": true,
+   "details": {
+    "maxL": 0.079,
+    "maxR": 0.079
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Walk always one foot near ground",
+   "pass": true,
+   "details": {
+    "groundedFrames": 21
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Run no ground penetration",
+   "pass": true,
+   "details": {
+    "minSole": -0.0025
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Run high foot lift",
+   "pass": true,
+   "details": {
+    "maxL": 0.164,
+    "maxR": 0.166
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Run has flight frames",
+   "pass": true,
+   "details": {
+    "flight": 2
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Sit hips lowered to seat height",
+   "pass": true,
+   "details": {
+    "hipY": 0.508
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Sit feet flat on ground",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Wave raises right hand",
+   "pass": true,
+   "details": {
+    "rest": 0.806,
+    "raised": 1.609
+   }
+  },
+  {
+   "name": "04-woman-hijab-abaya.glb: Wave returns to rest pose",
+   "pass": true,
+   "details": {
+    "end": 0.82,
+    "rest": 0.806
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: glTF 2.0 GLB",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: single mesh / single primitive / 1 material",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: attributes POSITION/NORMAL/COLOR_0/JOINTS_0/WEIGHTS_0",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: feet on ground (min y ≈ 0)",
+   "pass": true,
+   "details": {
+    "minY": 0
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: height 1.55..1.92 m",
+   "pass": true,
+   "details": {
+    "height": 1.755
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: bbox x within ±0.75 m",
+   "pass": true,
+   "details": {
+    "minX": -0.31,
+    "maxX": 0.31
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: normals unit",
+   "pass": true,
+   "details": {
+    "badN": 0
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: vertex colours valid & varied",
+   "pass": true,
+   "details": {
+    "cmin": 0,
+    "cmax": 1,
+    "levels": 15
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: 24 joints in skin",
+   "pass": true,
+   "details": {
+    "nJ": 24
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: weights normalised (sum=1)",
+   "pass": true,
+   "details": {
+    "badW": 0
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: joint indices < 24",
+   "pass": true,
+   "details": {
+    "maxJ": 22
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: indices in range",
+   "pass": true,
+   "details": {
+    "nTri": 11300
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: triangle count 5k..40k",
+   "pass": true,
+   "details": {
+    "nTri": 11300
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: foot vertex groups found",
+   "pass": true,
+   "details": {
+    "footL": 362,
+    "footR": 362
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: clips Idle/Walk/Run/Sit/Wave present",
+   "pass": true,
+   "details": {
+    "animNames": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Sit",
+     "Wave"
+    ]
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Idle duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Idle keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Idle channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Idle loop closes",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Walk duration",
+   "pass": true,
+   "details": {
+    "duration": 1,
+    "expected": 1
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Walk keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Walk channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Walk loop closes",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Run duration",
+   "pass": true,
+   "details": {
+    "duration": 0.7,
+    "expected": 0.7
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Run keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Run channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Run loop closes",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Sit duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Sit keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Sit channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Sit loop closes",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Wave duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Wave keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Wave channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: rest sole at y=0",
+   "pass": true,
+   "details": {
+    "L": 0,
+    "R": 0
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Idle feet grounded",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Idle subtle hips motion",
+   "pass": true,
+   "details": {
+    "hipVar": 0.0029
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Walk stance foot on ground",
+   "pass": true,
+   "details": {
+    "minSole": -0.0003
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Walk swing foot lifts",
+   "pass": true,
+   "details": {
+    "maxL": 0.083,
+    "maxR": 0.083
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Walk always one foot near ground",
+   "pass": true,
+   "details": {
+    "groundedFrames": 21
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Run no ground penetration",
+   "pass": true,
+   "details": {
+    "minSole": -0.0026
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Run high foot lift",
+   "pass": true,
+   "details": {
+    "maxL": 0.171,
+    "maxR": 0.174
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Run has flight frames",
+   "pass": true,
+   "details": {
+    "flight": 2
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Sit hips lowered to seat height",
+   "pass": true,
+   "details": {
+    "hipY": 0.53
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Sit feet flat on ground",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Wave raises right hand",
+   "pass": true,
+   "details": {
+    "rest": 0.84,
+    "raised": 1.686
+   }
+  },
+  {
+   "name": "05-vendor-fruit-seller.glb: Wave returns to rest pose",
+   "pass": true,
+   "details": {
+    "end": 0.856,
+    "rest": 0.84
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: glTF 2.0 GLB",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: single mesh / single primitive / 1 material",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: attributes POSITION/NORMAL/COLOR_0/JOINTS_0/WEIGHTS_0",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: feet on ground (min y ≈ 0)",
+   "pass": true,
+   "details": {
+    "minY": 0
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: height 1.55..1.92 m",
+   "pass": true,
+   "details": {
+    "height": 1.831
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: bbox x within ±0.75 m",
+   "pass": true,
+   "details": {
+    "minX": -0.32,
+    "maxX": 0.32
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: normals unit",
+   "pass": true,
+   "details": {
+    "badN": 0
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: vertex colours valid & varied",
+   "pass": true,
+   "details": {
+    "cmin": 0,
+    "cmax": 1,
+    "levels": 10
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: 24 joints in skin",
+   "pass": true,
+   "details": {
+    "nJ": 24
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: weights normalised (sum=1)",
+   "pass": true,
+   "details": {
+    "badW": 0
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: joint indices < 24",
+   "pass": true,
+   "details": {
+    "maxJ": 22
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: indices in range",
+   "pass": true,
+   "details": {
+    "nTri": 9000
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: triangle count 5k..40k",
+   "pass": true,
+   "details": {
+    "nTri": 9000
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: foot vertex groups found",
+   "pass": true,
+   "details": {
+    "footL": 226,
+    "footR": 226
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: clips Idle/Walk/Run/Sit/Wave present",
+   "pass": true,
+   "details": {
+    "animNames": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Sit",
+     "Wave"
+    ]
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Idle duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Idle keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Idle channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Idle loop closes",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Walk duration",
+   "pass": true,
+   "details": {
+    "duration": 1,
+    "expected": 1
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Walk keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Walk channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Walk loop closes",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Run duration",
+   "pass": true,
+   "details": {
+    "duration": 0.7,
+    "expected": 0.7
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Run keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Run channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Run loop closes",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Sit duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Sit keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Sit channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Sit loop closes",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Wave duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Wave keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: Wave channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "06-bus-driver.glb: rest sole at y=0",
+   "pass": true,
+   "details": {
+    "L": 0,
+    "R": 0
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Idle feet grounded",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Idle subtle hips motion",
+   "pass": true,
+   "details": {
+    "hipVar": 0.003
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Walk stance foot on ground",
+   "pass": true,
+   "details": {
+    "minSole": -0.0004
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Walk swing foot lifts",
+   "pass": true,
+   "details": {
+    "maxL": 0.085,
+    "maxR": 0.085
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Walk always one foot near ground",
+   "pass": true,
+   "details": {
+    "groundedFrames": 21
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Run no ground penetration",
+   "pass": true,
+   "details": {
+    "minSole": -0.0028
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Run high foot lift",
+   "pass": true,
+   "details": {
+    "maxL": 0.177,
+    "maxR": 0.18
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Run has flight frames",
+   "pass": true,
+   "details": {
+    "flight": 2
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Sit hips lowered to seat height",
+   "pass": true,
+   "details": {
+    "hipY": 0.548
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Sit feet flat on ground",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Wave raises right hand",
+   "pass": true,
+   "details": {
+    "rest": 0.87,
+    "raised": 1.747
+   }
+  },
+  {
+   "name": "06-bus-driver.glb: Wave returns to rest pose",
+   "pass": true,
+   "details": {
+    "end": 0.886,
+    "rest": 0.87
+   }
+  },
+  {
+   "name": "07-soldier.glb: glTF 2.0 GLB",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: single mesh / single primitive / 1 material",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: attributes POSITION/NORMAL/COLOR_0/JOINTS_0/WEIGHTS_0",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: feet on ground (min y ≈ 0)",
+   "pass": true,
+   "details": {
+    "minY": 0
+   }
+  },
+  {
+   "name": "07-soldier.glb: height 1.55..1.92 m",
+   "pass": true,
+   "details": {
+    "height": 1.81
+   }
+  },
+  {
+   "name": "07-soldier.glb: bbox x within ±0.75 m",
+   "pass": true,
+   "details": {
+    "minX": -0.33,
+    "maxX": 0.33
+   }
+  },
+  {
+   "name": "07-soldier.glb: normals unit",
+   "pass": true,
+   "details": {
+    "badN": 0
+   }
+  },
+  {
+   "name": "07-soldier.glb: vertex colours valid & varied",
+   "pass": true,
+   "details": {
+    "cmin": 0,
+    "cmax": 1,
+    "levels": 11
+   }
+  },
+  {
+   "name": "07-soldier.glb: 24 joints in skin",
+   "pass": true,
+   "details": {
+    "nJ": 24
+   }
+  },
+  {
+   "name": "07-soldier.glb: weights normalised (sum=1)",
+   "pass": true,
+   "details": {
+    "badW": 0
+   }
+  },
+  {
+   "name": "07-soldier.glb: joint indices < 24",
+   "pass": true,
+   "details": {
+    "maxJ": 22
+   }
+  },
+  {
+   "name": "07-soldier.glb: indices in range",
+   "pass": true,
+   "details": {
+    "nTri": 9632
+   }
+  },
+  {
+   "name": "07-soldier.glb: triangle count 5k..40k",
+   "pass": true,
+   "details": {
+    "nTri": 9632
+   }
+  },
+  {
+   "name": "07-soldier.glb: foot vertex groups found",
+   "pass": true,
+   "details": {
+    "footL": 132,
+    "footR": 132
+   }
+  },
+  {
+   "name": "07-soldier.glb: clips Idle/Walk/Run/Sit/Wave present",
+   "pass": true,
+   "details": {
+    "animNames": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Sit",
+     "Wave"
+    ]
+   }
+  },
+  {
+   "name": "07-soldier.glb: Idle duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "07-soldier.glb: Idle keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Idle channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Idle loop closes",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Walk duration",
+   "pass": true,
+   "details": {
+    "duration": 1,
+    "expected": 1
+   }
+  },
+  {
+   "name": "07-soldier.glb: Walk keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Walk channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Walk loop closes",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Run duration",
+   "pass": true,
+   "details": {
+    "duration": 0.7,
+    "expected": 0.7
+   }
+  },
+  {
+   "name": "07-soldier.glb: Run keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Run channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Run loop closes",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Sit duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "07-soldier.glb: Sit keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Sit channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Sit loop closes",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Wave duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "07-soldier.glb: Wave keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: Wave channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "07-soldier.glb: rest sole at y=0",
+   "pass": true,
+   "details": {
+    "L": 0,
+    "R": 0
+   }
+  },
+  {
+   "name": "07-soldier.glb: Idle feet grounded",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "07-soldier.glb: Idle subtle hips motion",
+   "pass": true,
+   "details": {
+    "hipVar": 0.0031
+   }
+  },
+  {
+   "name": "07-soldier.glb: Walk stance foot on ground",
+   "pass": true,
+   "details": {
+    "minSole": -0.0004
+   }
+  },
+  {
+   "name": "07-soldier.glb: Walk swing foot lifts",
+   "pass": true,
+   "details": {
+    "maxL": 0.086,
+    "maxR": 0.086
+   }
+  },
+  {
+   "name": "07-soldier.glb: Walk always one foot near ground",
+   "pass": true,
+   "details": {
+    "groundedFrames": 21
+   }
+  },
+  {
+   "name": "07-soldier.glb: Run no ground penetration",
+   "pass": true,
+   "details": {
+    "minSole": -0.0028
+   }
+  },
+  {
+   "name": "07-soldier.glb: Run high foot lift",
+   "pass": true,
+   "details": {
+    "maxL": 0.179,
+    "maxR": 0.182
+   }
+  },
+  {
+   "name": "07-soldier.glb: Run has flight frames",
+   "pass": true,
+   "details": {
+    "flight": 2
+   }
+  },
+  {
+   "name": "07-soldier.glb: Sit hips lowered to seat height",
+   "pass": true,
+   "details": {
+    "hipY": 0.555
+   }
+  },
+  {
+   "name": "07-soldier.glb: Sit feet flat on ground",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "07-soldier.glb: Wave raises right hand",
+   "pass": true,
+   "details": {
+    "rest": 0.88,
+    "raised": 1.77
+   }
+  },
+  {
+   "name": "07-soldier.glb: Wave returns to rest pose",
+   "pass": true,
+   "details": {
+    "end": 0.897,
+    "rest": 0.88
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: glTF 2.0 GLB",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: single mesh / single primitive / 1 material",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: attributes POSITION/NORMAL/COLOR_0/JOINTS_0/WEIGHTS_0",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: feet on ground (min y ≈ 0)",
+   "pass": true,
+   "details": {
+    "minY": 0
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: height 1.55..1.92 m",
+   "pass": true,
+   "details": {
+    "height": 1.822
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: bbox x within ±0.75 m",
+   "pass": true,
+   "details": {
+    "minX": -0.32,
+    "maxX": 0.32
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: normals unit",
+   "pass": true,
+   "details": {
+    "badN": 0
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: vertex colours valid & varied",
+   "pass": true,
+   "details": {
+    "cmin": 0,
+    "cmax": 1,
+    "levels": 11
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: 24 joints in skin",
+   "pass": true,
+   "details": {
+    "nJ": 24
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: weights normalised (sum=1)",
+   "pass": true,
+   "details": {
+    "badW": 0
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: joint indices < 24",
+   "pass": true,
+   "details": {
+    "maxJ": 22
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: indices in range",
+   "pass": true,
+   "details": {
+    "nTri": 9594
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: triangle count 5k..40k",
+   "pass": true,
+   "details": {
+    "nTri": 9594
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: foot vertex groups found",
+   "pass": true,
+   "details": {
+    "footL": 226,
+    "footR": 226
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: clips Idle/Walk/Run/Sit/Wave present",
+   "pass": true,
+   "details": {
+    "animNames": [
+     "Idle",
+     "Walk",
+     "Run",
+     "Sit",
+     "Wave"
+    ]
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Idle duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Idle keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Idle channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Idle loop closes",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Walk duration",
+   "pass": true,
+   "details": {
+    "duration": 1,
+    "expected": 1
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Walk keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Walk channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Walk loop closes",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Run duration",
+   "pass": true,
+   "details": {
+    "duration": 0.7,
+    "expected": 0.7
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Run keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Run channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Run loop closes",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Sit duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Sit keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Sit channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Sit loop closes",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Wave duration",
+   "pass": true,
+   "details": {
+    "duration": 2,
+    "expected": 2
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Wave keys monotonic & finite",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: Wave channels 24R/1T",
+   "pass": true
+  },
+  {
+   "name": "08-traffic-officer.glb: rest sole at y=0",
+   "pass": true,
+   "details": {
+    "L": 0,
+    "R": 0
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Idle feet grounded",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Idle subtle hips motion",
+   "pass": true,
+   "details": {
+    "hipVar": 0.003
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Walk stance foot on ground",
+   "pass": true,
+   "details": {
+    "minSole": -0.0004
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Walk swing foot lifts",
+   "pass": true,
+   "details": {
+    "maxL": 0.085,
+    "maxR": 0.085
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Walk always one foot near ground",
+   "pass": true,
+   "details": {
+    "groundedFrames": 21
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Run no ground penetration",
+   "pass": true,
+   "details": {
+    "minSole": -0.0027
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Run high foot lift",
+   "pass": true,
+   "details": {
+    "maxL": 0.176,
+    "maxR": 0.179
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Run has flight frames",
+   "pass": true,
+   "details": {
+    "flight": 2
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Sit hips lowered to seat height",
+   "pass": true,
+   "details": {
+    "hipY": 0.545
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Sit feet flat on ground",
+   "pass": true,
+   "details": {
+    "minSole": 0,
+    "maxSole": 0
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Wave raises right hand",
+   "pass": true,
+   "details": {
+    "rest": 0.865,
+    "raised": 1.737
+   }
+  },
+  {
+   "name": "08-traffic-officer.glb: Wave returns to rest pose",
+   "pass": true,
+   "details": {
+    "end": 0.881,
+    "rest": 0.865
+   }
+  }
+ ],
+ "characters": [
+  {
+   "file": "01-young-man-brown-blazer.glb",
+   "bytes": 857104,
+   "sha256": null,
+   "triangles": 14296,
+   "vertices": 9351,
+   "height": 1.803,
+   "joints": 24,
+   "clips": {
+    "Idle": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Walk": {
+     "duration": 1,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Run": {
+     "duration": 0.7,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Sit": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Wave": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    }
+   }
+  },
+  {
+   "file": "02-young-man-navy-blazer.glb",
+   "bytes": 857104,
+   "sha256": null,
+   "triangles": 14296,
+   "vertices": 9351,
+   "height": 1.769,
+   "joints": 24,
+   "clips": {
+    "Idle": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Walk": {
+     "duration": 1,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Run": {
+     "duration": 0.7,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Sit": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Wave": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    }
+   }
+  },
+  {
+   "file": "03-young-man-grey-blazer.glb",
+   "bytes": 854964,
+   "sha256": null,
+   "triangles": 14268,
+   "vertices": 9321,
+   "height": 1.804,
+   "joints": 24,
+   "clips": {
+    "Idle": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Walk": {
+     "duration": 1,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Run": {
+     "duration": 0.7,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Sit": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Wave": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    }
+   }
+  },
+  {
+   "file": "04-woman-hijab-abaya.glb",
+   "bytes": 828956,
+   "sha256": null,
+   "triangles": 14506,
+   "vertices": 8840,
+   "height": 1.637,
+   "joints": 24,
+   "clips": {
+    "Idle": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Walk": {
+     "duration": 1,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Run": {
+     "duration": 0.7,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Sit": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Wave": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    }
+   }
+  },
+  {
+   "file": "05-vendor-fruit-seller.glb",
+   "bytes": 773500,
+   "sha256": null,
+   "triangles": 11300,
+   "vertices": 8557,
+   "height": 1.755,
+   "joints": 24,
+   "clips": {
+    "Idle": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Walk": {
+     "duration": 1,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Run": {
+     "duration": 0.7,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Sit": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Wave": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    }
+   }
+  },
+  {
+   "file": "06-bus-driver.glb",
+   "bytes": 591048,
+   "sha256": null,
+   "triangles": 9000,
+   "vertices": 5977,
+   "height": 1.831,
+   "joints": 24,
+   "clips": {
+    "Idle": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Walk": {
+     "duration": 1,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Run": {
+     "duration": 0.7,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Sit": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Wave": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    }
+   }
+  },
+  {
+   "file": "07-soldier.glb",
+   "bytes": 807904,
+   "sha256": null,
+   "triangles": 9632,
+   "vertices": 9465,
+   "height": 1.81,
+   "joints": 24,
+   "clips": {
+    "Idle": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Walk": {
+     "duration": 1,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Run": {
+     "duration": 0.7,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Sit": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Wave": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    }
+   }
+  },
+  {
+   "file": "08-traffic-officer.glb",
+   "bytes": 625796,
+   "sha256": null,
+   "triangles": 9594,
+   "vertices": 6439,
+   "height": 1.822,
+   "joints": 24,
+   "clips": {
+    "Idle": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Walk": {
+     "duration": 1,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Run": {
+     "duration": 0.7,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Sit": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    },
+    "Wave": {
+     "duration": 2,
+     "rotChannels": 24,
+     "transChannels": 1
+    }
+   }
+  }
+ ]
+}

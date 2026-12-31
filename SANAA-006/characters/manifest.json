@@ -1,0 +1,689 @@
+{
+  "project": "SANAA-006",
+  "roster": "Yemeni-attire characters",
+  "front": "+Z",
+  "up": "+Y",
+  "units": "metres",
+  "characters": [
+    {
+      "name": "Young Man — Brown Blazer",
+      "file": "01-young-man-brown-blazer.glb",
+      "bytes": 857104,
+      "sha256": "735f63c4ba9b334af44161067961d2f29df59bc23ea1ca5f6b7842d131e74a4d",
+      "vertices": 9351,
+      "triangles": 14296,
+      "joints": 24,
+      "bones": [
+        "root",
+        "hips",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "jaw",
+        "clavicleL",
+        "upperarmL",
+        "forearmL",
+        "handL",
+        "clavicleR",
+        "upperarmR",
+        "forearmR",
+        "handR",
+        "thighL",
+        "shinL",
+        "footL",
+        "toeL",
+        "thighR",
+        "shinR",
+        "footR",
+        "toeR",
+        "propR"
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Walk",
+          "duration": 1.0,
+          "loop": true,
+          "keys": 31
+        },
+        {
+          "name": "Run",
+          "duration": 0.7,
+          "loop": true,
+          "keys": 22
+        },
+        {
+          "name": "Sit",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Wave",
+          "duration": 2.0,
+          "loop": false,
+          "keys": 61
+        }
+      ],
+      "bbox": {
+        "min": [
+          -0.31912851333618164,
+          0.0,
+          -0.17097142338752747
+        ],
+        "max": [
+          0.31912851333618164,
+          1.8031630516052246,
+          0.2306196391582489
+        ]
+      },
+      "id": "01",
+      "slug": "01-young-man-brown-blazer",
+      "outfit": "suit",
+      "arm_mode": "free",
+      "height": 1.76,
+      "parts": 30
+    },
+    {
+      "name": "Young Man — Navy Blazer",
+      "file": "02-young-man-navy-blazer.glb",
+      "bytes": 857104,
+      "sha256": "83aaf00e25996b3739779ddd9d7a580eead58abd196291e2529ecc4482e30869",
+      "vertices": 9351,
+      "triangles": 14296,
+      "joints": 24,
+      "bones": [
+        "root",
+        "hips",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "jaw",
+        "clavicleL",
+        "upperarmL",
+        "forearmL",
+        "handL",
+        "clavicleR",
+        "upperarmR",
+        "forearmR",
+        "handR",
+        "thighL",
+        "shinL",
+        "footL",
+        "toeL",
+        "thighR",
+        "shinR",
+        "footR",
+        "toeR",
+        "propR"
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Walk",
+          "duration": 1.0,
+          "loop": true,
+          "keys": 31
+        },
+        {
+          "name": "Run",
+          "duration": 0.7,
+          "loop": true,
+          "keys": 22
+        },
+        {
+          "name": "Sit",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Wave",
+          "duration": 2.0,
+          "loop": false,
+          "keys": 61
+        }
+      ],
+      "bbox": {
+        "min": [
+          -0.3207716643810272,
+          0.0,
+          -0.16902856528759003
+        ],
+        "max": [
+          0.3207716643810272,
+          1.7691267728805542,
+          0.22799897193908691
+        ]
+      },
+      "id": "02",
+      "slug": "02-young-man-navy-blazer",
+      "outfit": "suit",
+      "arm_mode": "free",
+      "height": 1.74,
+      "parts": 30
+    },
+    {
+      "name": "Young Man — Grey Blazer",
+      "file": "03-young-man-grey-blazer.glb",
+      "bytes": 854964,
+      "sha256": "293eddc208a5956a0748a4d50e82a28080bf82ff76c24fe60b4c9b7b0ab3cad3",
+      "vertices": 9321,
+      "triangles": 14268,
+      "joints": 24,
+      "bones": [
+        "root",
+        "hips",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "jaw",
+        "clavicleL",
+        "upperarmL",
+        "forearmL",
+        "handL",
+        "clavicleR",
+        "upperarmR",
+        "forearmR",
+        "handR",
+        "thighL",
+        "shinL",
+        "footL",
+        "toeL",
+        "thighR",
+        "shinR",
+        "footR",
+        "toeR",
+        "propR"
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Walk",
+          "duration": 1.0,
+          "loop": true,
+          "keys": 31
+        },
+        {
+          "name": "Run",
+          "duration": 0.7,
+          "loop": true,
+          "keys": 22
+        },
+        {
+          "name": "Sit",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Wave",
+          "duration": 2.0,
+          "loop": false,
+          "keys": 61
+        }
+      ],
+      "bbox": {
+        "min": [
+          -0.33084091544151306,
+          0.0,
+          -0.1729142814874649
+        ],
+        "max": [
+          0.33084091544151306,
+          1.8042124509811401,
+          0.23324032127857208
+        ]
+      },
+      "id": "03",
+      "slug": "03-young-man-grey-blazer",
+      "outfit": "suit",
+      "arm_mode": "free",
+      "height": 1.78,
+      "parts": 29
+    },
+    {
+      "name": "Woman — Hijab & Abaya",
+      "file": "04-woman-hijab-abaya.glb",
+      "bytes": 828956,
+      "sha256": "8ba1d7949c8cf0a765d029fd83029bfd3373b14858912a22b156ce3f33aeacfd",
+      "vertices": 8840,
+      "triangles": 14506,
+      "joints": 24,
+      "bones": [
+        "root",
+        "hips",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "jaw",
+        "clavicleL",
+        "upperarmL",
+        "forearmL",
+        "handL",
+        "clavicleR",
+        "upperarmR",
+        "forearmR",
+        "handR",
+        "thighL",
+        "shinL",
+        "footL",
+        "toeL",
+        "thighR",
+        "shinR",
+        "footR",
+        "toeR",
+        "propR"
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Walk",
+          "duration": 1.0,
+          "loop": true,
+          "keys": 31
+        },
+        {
+          "name": "Run",
+          "duration": 0.7,
+          "loop": true,
+          "keys": 22
+        },
+        {
+          "name": "Sit",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Wave",
+          "duration": 2.0,
+          "loop": false,
+          "keys": 61
+        }
+      ],
+      "bbox": {
+        "min": [
+          -0.3049516975879669,
+          0.0,
+          -0.23797999322414398
+        ],
+        "max": [
+          0.3049516975879669,
+          1.6368428468704224,
+          0.20043177902698517
+        ]
+      },
+      "id": "04",
+      "slug": "04-woman-hijab-abaya",
+      "outfit": "woman",
+      "arm_mode": "free",
+      "height": 1.63,
+      "parts": 25
+    },
+    {
+      "name": "Vendor — Fruit Seller",
+      "file": "05-vendor-fruit-seller.glb",
+      "bytes": 773500,
+      "sha256": "49c3e2491ac90d8ff4813399398f12a214ff7a3963f81c551afd93f0f100e781",
+      "vertices": 8557,
+      "triangles": 11300,
+      "joints": 24,
+      "bones": [
+        "root",
+        "hips",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "jaw",
+        "clavicleL",
+        "upperarmL",
+        "forearmL",
+        "handL",
+        "clavicleR",
+        "upperarmR",
+        "forearmR",
+        "handR",
+        "thighL",
+        "shinL",
+        "footL",
+        "toeL",
+        "thighR",
+        "shinR",
+        "footR",
+        "toeR",
+        "propR"
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Walk",
+          "duration": 1.0,
+          "loop": true,
+          "keys": 31
+        },
+        {
+          "name": "Run",
+          "duration": 0.7,
+          "loop": true,
+          "keys": 22
+        },
+        {
+          "name": "Sit",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Wave",
+          "duration": 2.0,
+          "loop": false,
+          "keys": 61
+        }
+      ],
+      "bbox": {
+        "min": [
+          -0.3109566569328308,
+          0.0,
+          -0.16514286398887634
+        ],
+        "max": [
+          0.3109566569328308,
+          1.7551428079605103,
+          0.40314286947250366
+        ]
+      },
+      "id": "05",
+      "slug": "05-vendor-fruit-seller",
+      "outfit": "vendor",
+      "arm_mode": "carry",
+      "height": 1.7,
+      "parts": 22
+    },
+    {
+      "name": "Bus Driver",
+      "file": "06-bus-driver.glb",
+      "bytes": 591048,
+      "sha256": "f1f87415641fe2c85f81b19d4bf8084904cf401674ccfd2070d30c12b5e83406",
+      "vertices": 5977,
+      "triangles": 9000,
+      "joints": 24,
+      "bones": [
+        "root",
+        "hips",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "jaw",
+        "clavicleL",
+        "upperarmL",
+        "forearmL",
+        "handL",
+        "clavicleR",
+        "upperarmR",
+        "forearmR",
+        "handR",
+        "thighL",
+        "shinL",
+        "footL",
+        "toeL",
+        "thighR",
+        "shinR",
+        "footR",
+        "toeR",
+        "propR"
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Walk",
+          "duration": 1.0,
+          "loop": true,
+          "keys": 31
+        },
+        {
+          "name": "Run",
+          "duration": 0.7,
+          "loop": true,
+          "keys": 22
+        },
+        {
+          "name": "Sit",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Wave",
+          "duration": 2.0,
+          "loop": false,
+          "keys": 61
+        }
+      ],
+      "bbox": {
+        "min": [
+          -0.3152976930141449,
+          0.0,
+          -0.1334247589111328
+        ],
+        "max": [
+          0.3152976930141449,
+          1.8307714462280273,
+          0.17891575396060944
+        ]
+      },
+      "id": "06",
+      "slug": "06-bus-driver",
+      "outfit": "driver",
+      "arm_mode": "free",
+      "height": 1.76,
+      "parts": 24
+    },
+    {
+      "name": "Soldier",
+      "file": "07-soldier.glb",
+      "bytes": 807904,
+      "sha256": "63e5d41e4eae109e3426282233f957430b22d3df80f9b58b92d0ea139ecc5290",
+      "vertices": 9465,
+      "triangles": 9632,
+      "joints": 24,
+      "bones": [
+        "root",
+        "hips",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "jaw",
+        "clavicleL",
+        "upperarmL",
+        "forearmL",
+        "handL",
+        "clavicleR",
+        "upperarmR",
+        "forearmR",
+        "handR",
+        "thighL",
+        "shinL",
+        "footL",
+        "toeL",
+        "thighR",
+        "shinR",
+        "footR",
+        "toeR",
+        "propR"
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Walk",
+          "duration": 1.0,
+          "loop": true,
+          "keys": 31
+        },
+        {
+          "name": "Run",
+          "duration": 0.7,
+          "loop": true,
+          "keys": 22
+        },
+        {
+          "name": "Sit",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Wave",
+          "duration": 2.0,
+          "loop": false,
+          "keys": 61
+        }
+      ],
+      "bbox": {
+        "min": [
+          -0.3331744968891144,
+          0.0,
+          -0.16545523703098297
+        ],
+        "max": [
+          0.3331744968891144,
+          1.8103654384613037,
+          0.20665092766284943
+        ]
+      },
+      "id": "07",
+      "slug": "07-soldier",
+      "outfit": "soldier",
+      "arm_mode": "free",
+      "height": 1.78,
+      "parts": 24
+    },
+    {
+      "name": "Traffic Officer",
+      "file": "08-traffic-officer.glb",
+      "bytes": 625796,
+      "sha256": "267f23cf155c083953229e3098b0c44d395facc2e35c944ac59279e986fb1f8c",
+      "vertices": 6439,
+      "triangles": 9594,
+      "joints": 24,
+      "bones": [
+        "root",
+        "hips",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "jaw",
+        "clavicleL",
+        "upperarmL",
+        "forearmL",
+        "handL",
+        "clavicleR",
+        "upperarmR",
+        "forearmR",
+        "handR",
+        "thighL",
+        "shinL",
+        "footL",
+        "toeL",
+        "thighR",
+        "shinR",
+        "footR",
+        "toeR",
+        "propR"
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Walk",
+          "duration": 1.0,
+          "loop": true,
+          "keys": 31
+        },
+        {
+          "name": "Run",
+          "duration": 0.7,
+          "loop": true,
+          "keys": 22
+        },
+        {
+          "name": "Sit",
+          "duration": 2.0,
+          "loop": true,
+          "keys": 61
+        },
+        {
+          "name": "Wave",
+          "duration": 2.0,
+          "loop": false,
+          "keys": 61
+        }
+      ],
+      "bbox": {
+        "min": [
+          -0.3162741959095001,
+          0.0,
+          -0.15399999916553497
+        ],
+        "max": [
+          0.3162741959095001,
+          1.8220000267028809,
+          0.17789918184280396
+        ]
+      },
+      "id": "08",
+      "slug": "08-traffic-officer",
+      "outfit": "officer",
+      "arm_mode": "free",
+      "height": 1.75,
+      "parts": 30
+    }
+  ]
+}
