@@ -34,6 +34,17 @@ python3 SANAA-005/tests/city-integration-verify.py
 Writes `evidence/city-integration-results.json` and the evidence PNGs; exit code 0
 means all checks passed (last run: 86/86).
 
+Touch controls on a phone viewport (390×844, touch emulation, real touch events):
+
+```sh
+python3 SANAA-005/tests/touch-pad-verify.py          # after-fix run: 48/48
+python3 SANAA-005/tests/touch-pad-verify.py --quick --label before   # layout/hit checks only
+```
+
+Writes `evidence/touch-pad/touch-pad-results-<label>.json` and the screenshots; exit
+code 0 means all checks passed. The pad is anchored to the game frame (`#viewport-wrap`)
+over the canvas box, six distinct grid cells, 70 px above the landmark dock.
+
 ## Layout
 
 - `city/` — the city page (copy of the SANAA-LIFE-REVIEW P0 dev page + wiring
@@ -41,10 +52,17 @@ means all checks passed (last run: 86/86).
   and 30 NPC LOD GLBs, the integration module (`js/sanaa-city-integration.js`).
 - `tests/city-integration-verify.py` — static scope/byte-identity checks + runtime
   verification + rendering pixel proof + evidence.
-- `evidence/` — metrics JSON and screenshots (01…08).
+- `tests/touch-pad-verify.py` — 390×844 touch viewport: pad anchoring, elementFromPoint
+  at each of the six buttons, real touch presses (move/turn/run/jump), hosted-geometry
+  check, `window.__perf` + perf panel layout.
+- `evidence/` — metrics JSON and screenshots (01…08); `evidence/touch-pad/` — before/after
+  touch-pad results JSON and screenshots.
 - `SHA256SUMS.txt`, `REPORT.md`, `REPORT` sections in `REPORT.md`.
 
 ## Trial bundle
 
-`SANAA-005-city-integration.zip` (37,147,710 B, sha256 `8bdf3807…770859`) is the
-same `city/` folder ready for the S23 Ultra (`python3 serve.py` or static hosting).
+`SANAA-005-city-integration-touchfix.zip` (37,149,064 B, sha256 `29c34637…034771`, 56
+files) is the same `city/` folder with the touch-pad fix (§8 of `REPORT.md`), ready for
+the S23 Ultra (`python3 serve.py` or static hosting). The earlier 480e8f9 bundle
+`SANAA-005-city-integration.zip` (37,147,710 B, sha256 `8bdf3807…770859`) differs only
+in `js/sanaa-city-integration.js`.

@@ -428,42 +428,114 @@ function installInput(SANAA) {
   });
 }
 
+// The touch layer is anchored to the GAME FRAME (the canvas' container
+// `#viewport-wrap`), never to the document. On a phone the document can be
+// much taller than the canvas (hosted wrapper: frame 1995 px, canvas
+// 342x560), and `position: fixed` on body then puts the pad far below the
+// canvas off-screen — the owner's "المفاتيح لم تظهر لي" defect. The layer is
+// a child of #viewport-wrap and is laid over the canvas box itself; it is
+// re-measured whenever the canvas box changes.
+function canvasBoxInWrap(canvas, wrap) {
+  if (canvas.offsetParent === wrap || canvas.parentElement === wrap) {
+    return {
+      x: canvas.offsetLeft,
+      y: canvas.offsetTop,
+      w: canvas.offsetWidth || canvas.clientWidth,
+      h: canvas.offsetHeight || canvas.clientHeight
+    };
+  }
+  const cr = canvas.getBoundingClientRect();
+  const wr = wrap.getBoundingClientRect();
+  return { x: cr.left - wr.left, y: cr.top - wr.top, w: cr.width, h: cr.height };
+}
+
+function layoutHudLayer() {
+  const layer = S.layer;
+  if (!layer) return null;
+  const canvas = S.canvas || document.getElementById('gl-canvas');
+  const wrap = layer.parentElement || document.body;
+  if (!canvas) return null;
+  const box = canvasBoxInWrap(canvas, wrap);
+  if (!(box.w > 0) || !(box.h > 0)) return null;
+  layer.style.left = box.x + 'px';
+  layer.style.top = box.y + 'px';
+  layer.style.width = box.w + 'px';
+  layer.style.height = box.h + 'px';
+  if (S.perfPanel) {
+    // keep the ?perf=1 panel just below the page header (the header wraps on
+    // a phone, so its height is measured rather than guessed)
+    const header = document.querySelector('.hud-header');
+    const hr = header ? header.getBoundingClientRect() : null;
+    const cr = canvas.getBoundingClientRect();
+    const topPx = hr ? Math.max(8, Math.round(hr.bottom - cr.top + 6)) : 72;
+    S.perfPanel.style.top = topPx + 'px';
+  }
+  return box;
+}
+
+function installHudLayer() {
+  const wrap = document.getElementById('viewport-wrap') || document.body;
+  const layer = document.createElement('div');
+  layer.id = 'sanaa005-layer';
+  wrap.appendChild(layer);
+  S.layer = layer;
+  layoutHudLayer();
+  const sync = () => { layoutHudLayer(); };
+  window.addEventListener('resize', sync);
+  window.addEventListener('orientationchange', sync);
+  window.addEventListener('scroll', sync, true);
+  if (typeof ResizeObserver === 'function') {
+    try {
+      S.hudResizeObserver = new ResizeObserver(sync);
+      const canvas = document.getElementById('gl-canvas');
+      if (canvas) S.hudResizeObserver.observe(canvas);
+      S.hudResizeObserver.observe(wrap);
+    } catch (_) {}
+  }
+  S.hudSyncTimer = setInterval(sync, 1000);
+  return layer;
+}
+
 function installHud() {
   const css = document.createElement('style');
   css.textContent = `
-    #sanaa005-hud { position: fixed; left: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 25;
+    #sanaa005-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 26;
+      pointer-events: none; overflow: hidden; }
+    #sanaa005-hud { position: absolute; left: 10px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 25;
       font: 12px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
       color: #f2f5f8; background: rgba(16, 20, 26, 0.58); border-radius: 10px; padding: 7px 10px;
-      pointer-events: none; direction: rtl; max-width: 52vw; }
+      pointer-events: none; direction: rtl; max-width: calc(100% - 200px); }
     #sanaa005-hud b { color: #ffcf5c; }
-    #sanaa005-pad { position: fixed; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 26;
+    #sanaa005-pad { position: absolute; right: 10px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 26;
       display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px); gap: 6px;
-      direction: ltr; user-select: none; -webkit-user-select: none; touch-action: none; }
-    #sanaa005-pad button { border: 1px solid rgba(255,255,255,0.22); background: rgba(16,20,26,0.55);
+      direction: ltr; pointer-events: none; user-select: none; -webkit-user-select: none; touch-action: none; }
+    #sanaa005-pad button { pointer-events: auto; border: 1px solid rgba(255,255,255,0.22); background: rgba(16,20,26,0.55);
       color: #f2f5f8; border-radius: 12px; font-size: 18px; touch-action: none; -webkit-tap-highlight-color: transparent; }
     #sanaa005-pad button.on { background: rgba(255, 207, 92, 0.35); }
-    #sanaa005-pad .run { grid-column: 1 / 2; grid-row: 3 / 4; font-size: 12px; }
-    #sanaa005-pad .jump { grid-column: 3 / 4; grid-row: 1 / 2; font-size: 12px; }
+    #sanaa005-pad .run, #sanaa005-pad .jump { font-size: 12px; font-weight: 600; }
   `;
   document.head.appendChild(css);
 
+  const layer = installHudLayer();
+
   if (PERF_MODE) {
     const css2 = document.createElement('style');
-    css2.textContent = '#sanaa005-perf { position: fixed; top: 64px; left: 10px; z-index: 27; direction: ltr; text-align: left;'
+    css2.textContent = '#sanaa005-perf { position: absolute; top: 72px; left: 10px; z-index: 27; direction: ltr; text-align: left;'
       + ' font: 11px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: #f2f5f8; background: rgba(12, 16, 22, 0.72);'
       + ' border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; padding: 6px 8px; pointer-events: none; white-space: nowrap; }';
     document.head.appendChild(css2);
     const panel = document.createElement('div');
     panel.id = 'sanaa005-perf';
-    document.body.appendChild(panel);
+    layer.appendChild(panel);
     S.perfPanel = panel;
+    layoutHudLayer();
     setInterval(updatePerfPanel, 500);
   }
 
   const hud = document.createElement('div');
   hud.id = 'sanaa005-hud';
   hud.innerHTML = '<b>SANAA-005</b> · لاعب v8 + 10 شخصيات · WASD/الأسهم للحركة · Shift جري · Space قفز · اسحب للدوران';
-  document.body.appendChild(hud);
+  layer.appendChild(hud);
   S.hud = hud;
 
   const pad = document.createElement('div');
@@ -472,6 +544,7 @@ function installHud() {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = label;
+    b.dataset.key = key;
     if (cls) b.className = cls;
     if (gridArea) b.style.gridArea = gridArea;
     b.setAttribute('aria-label', label);
@@ -494,13 +567,17 @@ function installHud() {
     b.addEventListener('pointerleave', (e) => { if (e.buttons === 0) up(e); });
     pad.appendChild(b);
   };
-  mk('▲', '', 'forward', '2 / 2 / 3 / 3');
-  mk('◀', '', 'left', '1 / 1 / 2 / 2');
-  mk('▶', '', 'right', '1 / 3 / 2 / 4');
+  // Six distinct cells of the 3x3 grid — no cell is shared by two buttons.
+  //   [جري] [ ▲ ] [   ]
+  //   [ ◀ ] [   ] [ ▶ ]
+  //   [   ] [ ▼ ] [قفز]
+  mk('▲', '', 'forward', '1 / 2 / 2 / 3');
+  mk('◀', '', 'left', '2 / 1 / 3 / 2');
+  mk('▶', '', 'right', '2 / 3 / 3 / 4');
   mk('▼', '', 'back', '3 / 2 / 4 / 3');
-  mk('جري', 'run', 'run', '3 / 1 / 4 / 2');
-  mk('قفز', 'jump', 'jump', '1 / 3 / 2 / 4');
-  document.body.appendChild(pad);
+  mk('جري', 'run', 'run', '1 / 1 / 2 / 2');
+  mk('قفز', 'jump', 'jump', '3 / 3 / 4 / 4');
+  layer.appendChild(pad);
   S.pad = pad;
 }
 
@@ -1084,6 +1161,21 @@ window.__perf = {
   firstFrameMs: null,
   get: perfSnapshot
 };
+
+// A wrapper page that embeds the game in an iframe cannot always read the
+// game frame's `window.__perf` (cross-origin frame, sandbox without
+// same-origin). A wrapper can ask for the same snapshot with
+// `frame.contentWindow.postMessage({ type: 'sanaa005:perf:request' }, '*')`
+// and receives `{ type: 'sanaa005:perf', snapshot }` back from this frame.
+window.addEventListener('message', (ev) => {
+  const data = ev && ev.data;
+  if (!data || typeof data !== 'object' || data.type !== 'sanaa005:perf:request') return;
+  const target = (ev.source && typeof ev.source.postMessage === 'function')
+    ? ev.source
+    : (window.parent && window.parent !== window ? window.parent : null);
+  if (!target) return;
+  try { target.postMessage({ type: 'sanaa005:perf', snapshot: perfSnapshot() }, '*'); } catch (_) {}
+});
 
 window.addEventListener('error', (ev) => {
   S.consoleErrors.push(String((ev && ev.message) || ev));
