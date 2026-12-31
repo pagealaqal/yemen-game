@@ -1,0 +1,214 @@
+# SANAA-005 — SANAA-004 bridge + v8 player + NPCs wired into the WebGL2 city
+
+Branch: `sanaa-005-city-integration-opencode` (off `sanaa-004-bridge-opencode` @ `1c813e9`).
+Scope: independent development branch only. `main` (`89ed8e7`), the approved trial
+bundles (`cd121f1` / `876a5b0`), `pagealaqal/SANAA-LIFE-REVIEW`, `SANAA-004/` and the
+closed modules (P1.1–P1.4a, SANAA-003) are untouched — the closed modules and the
+SANAA-004 bridge are copied byte-for-byte (SHA-256 / git-blob checked in the test).
+No public deploy.
+
+> الخلاصة: رُبط جسر SANAA-004 واللاعب v8 وعشر شخصيات NPC فعليًا بمدينة صنعاء WebGL2 على
+> فرع تطوير مستقل، بنفس سياق WebGL2 ومصفوفات كاميرا المحرك (بدون استبدال المحرك)، مع اختبار
+> تشغيل فعلي Headless Chrome (WebGL2/SwiftShader) 84/84 وحزمة تجربة 37 MB للجهاز.
+
+## 1. Files added (all under `SANAA-005/`)
+
+| Path | What |
+|---|---|
+| `city/index.html` | Copy of `SANAA-LIFE-REVIEW` P0 city page (`SANAA-002/P0/delivery/sanaa-002/dev/index.html`, 450,700 B) + wiring patches only (list in §2) |
+| `city/js/sanaa-bridge.js` | Byte-identical copy of the page's existing SANAA bridge v1 (hooks/camera/world) — untouched |
+| `city/js/sanaa-004-bridge.js` | Byte-identical copy of `SANAA-004/dev/js/sanaa-bridge.js` (the approved bridge contract) |
+| `city/js/sanaa-004-bridge-loader.js` | Wiring loader that executes the bridge bytes with a CommonJS `module` shim (see §3 finding a) |
+| `city/js/vendor/P1.4a/sanaa-collision.js` | Byte-identical copy from `SANAA-004/dev/js/vendor/P1.4a/` |
+| `city/js/vendor/SANAA-003/*.js` | Byte-identical copies: `sanaa-character.js`, `sanaa-bridge-adapter.js`, `sanaa-player-controller.js` |
+| `city/js/sanaa-player-visual.js`, `loaders/GLTFLoader.js`, `utils/BufferGeometryUtils.js`, `three.module.js` | Player/NPC render layer: byte-identical copies of the 876a5b0 trial files (three r160 from repo root) |
+| `city/js/sanaa-npc-cast-lazy.js` | 876a5b0 lazy LOD cast module + **one** integration patch: per-entry ground `y` |
+| `city/js/sanaa-asset-config.js` | 876a5b0 trial asset config (unchanged: 26 clips, NPC cast, LOD 8/25 m) |
+| `city/js/sanaa-city-integration.js` | **New wiring layer**: world data → bridge → controller → v8 visual + NPC cast → same-context render pass → input/HUD |
+| `city/assets/sanaa-003-player-rigged-v8.glb` | Approved v8 player, sha256 `980e7ee0…f7a1`, 9,965,840 B (from 876a5b0) |
+| `city/assets/npc/*.glb` | 30 NPC LOD GLBs (10 characters × LOD0/1/2), byte-identical from 876a5b0 |
+| `city/serve.py`, `city/README-AR.md` | Local python server + short Arabic device instructions for the trial bundle |
+| `tests/city-integration-verify.py` | Headless Chrome (Playwright) verification: static scope, runtime, evidence |
+| `evidence/city-integration-results.json` | Full measured results of the run below (84 checks) |
+| `evidence/01…08*.png` | Screenshots: spawn view, hidden-character diff baseline, walk, run, jump apex, collision stop, LOD2 far, LOD0 near, orbit view |
+| `REPORT.md`, `README.md`, `SHA256SUMS.txt` | This report, index, fingerprints |
+
+Verified byte-identity (git blob sha1 in the test): SANAA-004 bridge, 4 vendor modules,
+`three.module.js`, `sanaa-player-visual.js`, GLTFLoader, BufferGeometryUtils, player
+v8 GLB and all 30 NPC GLBs against their 876a5b0 / SANAA-004 sources.
+
+## 2. How the wiring works
+
+**World data → SANAA-004 bridge.** The bridge takes world data as input, so the city
+page exports what the bridge needs — and nothing else:
+
+- two `[SANAA-005-PATCH]` blocks in `MeshBuilder.addBox` / `addCylinder` record a world
+  AABB when a builder has `boxes` enabled (`h >= 1.2 m`, footprint ≥ 0.8 m²; cylinders
+  `rBot >= 1.2`, `h >= 1.5`); `buildSanaaScene` enables recording on the six static
+  city builders and publishes `window.__SANAA005_CITY.boxes` (2,505 boxes).
+- surfaces (82) are synthesized from the engine's own geo constants (read through the
+  page's SANAA v1 `world` API): ground `0.06 m`, Al-Saila edge strips `0.08 m`, channel
+  floor `-3.6 m`, 7 Al-Saila bridge decks `0.08 m`, and the 4 overpasses — flat deck
+  `deckY + 0.04` plus 8 linear ramp segments per side following the engine
+  `bridgeDeckY()` S-curve.
+- 263 spawn candidates along the Bab Al-Yemen / Souq Al-Milh pedestrian spine; the
+  bridge's own `spawn.getSafeSpawn()` picks `(0, 0.06, 44)`.
+
+**Closed modules.** `SanaaBridge.createSanaaBridge(world, { collision: SanaaCollision })`
+builds the P1.4a collision system; `bridge.createCollisionSeam()` feeds
+`SanaaBridgeAdapter.createBridgeAdapter()` → `SanaaPlayerController.createPlayerController()`
+(spawn from the bridge, `facingYaw` = spawn yaw). No closed module is edited.
+
+**Rendering — same WebGL2 context, engine camera, no engine replacement.** The
+integration registers the page's existing `SANAA.on('update')` and `SANAA.on('draw')`
+hooks. In `update` it steps the controller (dt via `bridge.time`), syncs the v8 visual
+and sets the follow camera through `SANAA.camera.set()` (play mode). In `draw` — after
+the city pass, before the frame ends — it draws the skinned characters with three r160
+on the **same** `#gl-canvas` / same WebGL2 context (`new THREE.WebGLRenderer({ canvas,
+context: gl })`, `autoClear = false`, `resetState()` each frame), using the engine's
+own camera position and target (identical fov `0.72 rad`, near 1, far 7600). Because
+the city depth buffer is still bound, buildings occlude characters correctly. The city
+engine, its geometry, shaders, textures, lighting, traffic and pedestrians are
+untouched; three.js is only a skinned-mesh draw layer inside the engine's frame.
+
+**Player v8.** `createPlayerVisual` (876a5b0, unchanged) with the approved
+`sanaa-asset-config.js`: Idle/Walk/Run/Jump state machine, cross-fades, LoopOnce jump,
+wrapper transforms, root-motion guard; material protection clamps metallic (2/2
+materials).
+
+**NPCs (10 × 3 LOD).** `createNpcCast` from the 876a5b0 lazy perf module: spawn LOD
+only is fetched, other LODs load on first need, retry cap 3 with 1/2/4 s backoff,
+camera-distance thresholds 8 m / 25 m. Integration places the approved trial cast
+offsets around the player's spawn (centre lane kept clear, per-NPC ground `y` from the
+bridge, obstacle-free check). One patch in the copied module: `entry.y` support
+(`obj.position.y = it.y - box.min.y`).
+
+**Input, camera, phone.** `SANAA.camera.setMode('play')` captures keyboard/pointer; the
+integration subscribes to `SANAA.on('input')`: WASD/arrows, Shift run, Space jump;
+drag orbits the camera around the player, wheel zooms (3.5–12 m). The module injects a
+small HUD and an on-screen D-pad + «جري»/«قفز» buttons (pointer events) for the S23
+Ultra trial. Camera-relative movement uses `controller.setFacingYaw(camYaw)`.
+
+**City page patch list (wiring only):** importmap for `three`; 5 classic script tags
+(bridge loader, P1.4a, SANAA-003 ×3); module script tag; `MeshBuilder.boxes` field +
+2 recording blocks; `buildSanaaScene` enable + `window.__SANAA005_CITY` export. No
+other line of the page was changed.
+
+**Debug/test surface:** `window.__SANAA005` — `getState()` (frames/fps/player clips/
+NPC LODs/bridge stats/last step), `setAutoStep`, `setTestInput`, `advance(steps, dt,
+input)`, `respawn`, `setCamera`, `setLodOverride`, `setNpcsVisible`, `setPlayerVisible`,
+`query`, `validatePlacement`, `bridgeGround`, `playerScreenBox`, `npcScreenBoxes`,
+`hashLoadedGlb`.
+
+## 3. Wiring findings & fixes
+
+- **a) SANAA-004 bridge cannot load as a classic browser script (wiring bug).**
+  `sanaa-bridge.js` is a UMD module whose `factory()` runs the
+  `Object.defineProperty(window, 'SanaaBridge', { writable: false, … })` block *inside*
+  the factory, i.e. before the UMD wrapper's `root.SanaaBridge = api`. Under a classic
+  `<script>` in strict mode that assignment throws `TypeError: Cannot assign to read
+  only property 'SanaaBridge'`. The bridge had only ever been loaded under Node
+  (`module.exports` branch). **Fix without touching the bridge bytes:** the loader
+  executes the file with a CommonJS `module` shim, so the `module.exports` branch is
+  taken and the factory still publishes the frozen `window.SanaaBridge`. → contract
+  note for Gemini 2: move the global define block out of `factory()` (or guard the UMD
+  assignment) in the next contract revision; the bridge API is unchanged here.
+- **b) `groundHeightAt` requires a finite `refY`.** Passing `undefined` returns `null`
+  (contract: `refY` selects the layer). Integration always passes `refY` (spawn.y for
+  placement, explicit values for queries).
+- **c) NPC cast module assumed ground y = 0.** Added per-entry `y` in the copied lazy
+  module (the only change in that file); GLB files are unchanged.
+- **d) Edge case fix from Manus 2 #1408** (lookupGround leaking ground outside
+  `world.bounds`) is the branch base `1c813e9` and is included unchanged; verified by
+  the fail-closed checks (`query(2000, 0)` → ground `null`, blocked `true`).
+- **e) Depth / occlusion.** Characters are drawn after the city pass in the same
+  context, so the city depth buffer occludes them; no overlay canvas is used.
+
+## 4. Verification — headless Chrome WebGL2/SwiftShader
+
+Command: `python3 SANAA-005/tests/city-integration-verify.py`
+Result: **84/84 checks passed, 0 failed** (`evidence/city-integration-results.json`).
+Run time ≈ 7 min (SwiftShader; city load 10.1 s to ready; 0.37 fps at 1280×720 —
+CPU rasterizer, **not** phone GPU performance).
+
+| Area | Measured |
+|---|---|
+| Scope/static | only `SANAA-005/` differs from `1c813e9`; `SANAA-004/` and `SANAA-003/` 0 diff; SHA-256/git-blob byte-identity for bridge + 4 vendor modules + three + player v8 + 30 NPC GLBs |
+| City engine | WebGL2 active, SwiftShader, 957 buildings / 317,200 static tris reported by the engine; screenshot std 81.8, 23,763 colours |
+| Bridge | 2,505 obstacles, 82 surfaces, 263 spawns; collisionSystem (P1.4a) active; build **5.4 ms**; init (load GLBs) 7.9 s |
+| Player v8 | 2 skinned meshes, 15,604 tris, 9,549 verts, materials protection clamped 2/2; 26 clips (all present, 0 missing), durations Idle 2.0 / Walk 1.0 / Run 0.7 / Jump 0.8 s; served GLB sha256 = `980e7ee0…`; skinned height 1.74 m, foot gap 0.000 m; stripped root-motion tracks 0 |
+| NPCs | 10 placed on valid unblocked ground (y=0.06), none in the player's centre lane; 3 LODs each; spawn LOD = 1 for all 10; **lazy: only 10 files fetched initially**; all **30/30 LOD GLBs** load and parse (1,074,473 tris across all levels), 0 failures |
+| Walk | 1 s forward → −4.500 m, speed 4.500 m/s, animation `walk`, clip `walk`, y = 0.06 |
+| Run | 1 s forward+Shift → −9.000 m, speed 9.000 m/s, animation `run`, clip `run` |
+| Strafe/turn | 0.5 s right → +2.250 m on X, facing yaw = π/2 |
+| Jump | launch frame airborne `jump`; apex y = 1.1783 = **+1.118 m** above ground; lands y = 0.06, grounded, `idle`, clip returns to `idle` |
+| Collision | 3 s walking right stops at **x = 2.55** against the wall whose obstacle edge is at x = 3.0 (capsule 0.35); rest position not blocked, query at 3.0 blocked; y stays 0.06, animation idle |
+| Fail-closed | `query(2000,0)` → ground null, blocked true; placement with wrong y rejected; spawn valid |
+| Surfaces | old-city floor 0.06; Al-Saila channel −3.6; Al-Saila bridge deck 0.08; Saba overpass deck 8.44 / below 0.06 / ramp 6.757 |
+| LOD via movement | 22.5 m back → all 10 NPCs LOD2 (distances 30.8–39.0 m); 2.25 m forward → 4 NPCs LOD0 (6.1–7.8 m); 0 failures |
+| Live input | real `KeyW` keydown captured in play mode → z 44 → 43.10, animation `walk`, camera mode `play` |
+| Rendering proof | player visible-vs-hidden diff inside projected box **47,115 px / 82,365 px (57%)**; NPC box diff **8,169 px** |
+| Perf (JS only) | controller+bridge+visual+NPC step **0.108 ms**; character pass 12 draw calls; SwiftShader 0.37 fps (not device) |
+
+### Evidence screenshots (`evidence/`)
+
+- `01_city_player_npcs.png` — city + v8 player (back view) + 10 NPCs at spawn (Bab Al-Yemen / Souq Al-Milh)
+- `01b_characters_hidden.png` / `01c_characters_visible.png` — hidden/visible pair used for the pixel-diff proof
+- `02_player_walk.png` — walk clip mid-stride (HUD shows `walk`)
+- `03_player_run.png` — run clip
+- `04_player_jump_apex.png` — jump apex (+1.118 m above ground)
+- `05_collision_wall_stop.png` — stopped against the souk wall (x = 2.55)
+- `06_npc_lod2_far.png` — all NPCs at LOD2 from 22.5 m back
+- `07_npc_lod0_close.png` — LOD0 close-ups (< 8 m, 4 NPCs)
+- `08_orbit_view.png` — orbit camera (yaw ≈ 0.82π) showing the player from the side
+
+## 5. Trial bundle (device, S23 Ultra style)
+
+`SANAA-005-city-integration.zip` — **37,145,984 B**, 56 files, sha256
+`b949ce8d3bdb3cb80d27ba100ccc1d009978e5529de36fc1dd5a55e554cfc743`
+(workspace copy: `/home/user/agent-state/workspace/sanaa-005/SANAA-005-city-integration.zip`;
+not committed to git — the branch holds the identical unpacked files).
+
+Contents: `index.html`, `serve.py`, `README-AR.md`, `js/…`, `assets/…` (v8 + 30 NPC GLBs).
+Use: unzip → `python3 serve.py` → open `http://<pc-ip>:8000/` on the phone (same Wi-Fi),
+or upload the folder to any static HTTPS host. Controls: on-screen ▲▼◀▶, «جري», «قفز»,
+drag to orbit (adds `WASD/Shift/Space` on desktop).
+
+## 6. Limits / what was not verified here
+
+- **Phone performance not measured**: SwiftShader 0.37 fps at 1280×720 is a CPU
+  rasterizer number only. The same bundle is the input for Instinct's perf measurement
+  (HUD fps, `window.__SANAA005.getState().fps`, `performance` timings).
+- **No real-device interaction run** (S23 Ultra): touch D-pad/jump/run buttons are
+  implemented and visible in the screenshots, but a device session has not been done.
+- **Character lighting/shadows**: characters use the trial's hemisphere+sun lights
+  (ACES), not the city's time-of-day sun; they do not cast into the city shadow map and
+  have no contact-shadow decal. Night / clay (maqette) modes do not tint them.
+- **Collision world is the recorded box/cylinder AABBs** (2,505): rotated houses are
+  over-approximated by their AABB; domes, spheres, trees, market awnings and inner
+  details are not obstacles; city traffic and the city's own pedestrians are not
+  colliders; our 10 NPCs are visual only (the player can pass through them, though they
+  are placed off the centre lane).
+- **Overpass ramps** are 8 linear segments per side (piecewise approximation of the
+  engine S-curve); the saila channel floor is modelled as a flat −3.6 m surface.
+- **Camera**: in play mode the page bridge hides landmark pins and stops auto-orbit;
+  the city's explore shortcuts are bypassed. Camera does not auto-rotate behind the
+  player (it follows position; yaw is user-controlled by drag), and movement axes follow
+  the last camera yaw via `setFacingYaw` (rotating the camera turns the idle character).
+- **`SANAA-004` bridge browser-load bug (§3a)** is worked around by the loader; the
+  bridge contract file itself is unchanged — recommended for Gemini 2's contract update.
+- **Not done / untouched**: `main` (`89ed8e7`), approved bundles (`cd121f1` / `876a5b0`),
+  `SANAA-LIFE-REVIEW`, `SANAA-004/`, closed P1.1–P1.4a / SANAA-003 files, no public
+  deploy, no Pages, no new commits on other branches.
+
+## 7. Recommendations for the team (Pachat #1413 follow-up)
+
+- **Instinct**: measure on `SANAA-005-city-integration.zip` (same files as the branch);
+  expected hot points: city pass (unchanged), NPC LOD1 ≈ 297k visible tris across 10
+  characters at spawn, v8 15.6k tris, character pass 12 draw calls; sim step 0.108 ms.
+- **Gemini 2**: contract v1.2 — (1) bridge browser load (move the window define outside
+  `factory()` or guard the UMD assignment), (2) note that `world.groundHeightAt`
+  requires finite `refY`, (3) optional world-data builder helper (boxes/surfaces from
+  engine data) so the page patch shrinks to the export only.
+- **Manus 2**: this report + `evidence/city-integration-results.json` + screenshots are
+  the record; branch and commit are in the Pachat reply.
