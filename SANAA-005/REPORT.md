@@ -128,14 +128,14 @@ input)`, `respawn`, `setCamera`, `setLodOverride`, `setNpcsVisible`, `setPlayerV
 
 Command: `python3 SANAA-005/tests/city-integration-verify.py`
 Result: **84/84 checks passed, 0 failed** (`evidence/city-integration-results.json`).
-Run time ≈ 7 min (SwiftShader; city load 10.1 s to ready; 0.37 fps at 1280×720 —
+Run time ≈ 7 min (SwiftShader; city load 9.4 s to ready; 0.41 fps at 1280×720 —
 CPU rasterizer, **not** phone GPU performance).
 
 | Area | Measured |
 |---|---|
 | Scope/static | only `SANAA-005/` differs from `1c813e9`; `SANAA-004/` and `SANAA-003/` 0 diff; SHA-256/git-blob byte-identity for bridge + 4 vendor modules + three + player v8 + 30 NPC GLBs |
-| City engine | WebGL2 active, SwiftShader, 957 buildings / 317,200 static tris reported by the engine; screenshot std 81.8, 23,763 colours |
-| Bridge | 2,505 obstacles, 82 surfaces, 263 spawns; collisionSystem (P1.4a) active; build **5.4 ms**; init (load GLBs) 7.9 s |
+| City engine | WebGL2 active, SwiftShader, 957 buildings / 317,200 static tris reported by the engine; screenshot std 82.4, 23,955 colours |
+| Bridge | 2,505 obstacles, 82 surfaces, 263 spawns; collisionSystem (P1.4a) active; build **2.9 ms**; init (load GLBs) 6.3 s |
 | Player v8 | 2 skinned meshes, 15,604 tris, 9,549 verts, materials protection clamped 2/2; 26 clips (all present, 0 missing), durations Idle 2.0 / Walk 1.0 / Run 0.7 / Jump 0.8 s; served GLB sha256 = `980e7ee0…`; skinned height 1.74 m, foot gap 0.000 m; stripped root-motion tracks 0 |
 | NPCs | 10 placed on valid unblocked ground (y=0.06), none in the player's centre lane; 3 LODs each; spawn LOD = 1 for all 10; **lazy: only 10 files fetched initially**; all **30/30 LOD GLBs** load and parse (1,074,473 tris across all levels), 0 failures |
 | Walk | 1 s forward → −4.500 m, speed 4.500 m/s, animation `walk`, clip `walk`, y = 0.06 |
@@ -146,9 +146,9 @@ CPU rasterizer, **not** phone GPU performance).
 | Fail-closed | `query(2000,0)` → ground null, blocked true; placement with wrong y rejected; spawn valid |
 | Surfaces | old-city floor 0.06; Al-Saila channel −3.6; Al-Saila bridge deck 0.08; Saba overpass deck 8.44 / below 0.06 / ramp 6.757 |
 | LOD via movement | 22.5 m back → all 10 NPCs LOD2 (distances 30.8–39.0 m); 2.25 m forward → 4 NPCs LOD0 (6.1–7.8 m); 0 failures |
-| Live input | real `KeyW` keydown captured in play mode → z 44 → 43.10, animation `walk`, camera mode `play` |
-| Rendering proof | player visible-vs-hidden diff inside projected box **47,115 px / 82,365 px (57%)**; NPC box diff **8,169 px** |
-| Perf (JS only) | controller+bridge+visual+NPC step **0.108 ms**; character pass 12 draw calls; SwiftShader 0.37 fps (not device) |
+| Live input | real `KeyW` keydown captured in play mode → z 44 → 43.47, animation `walk`, camera mode `play` |
+| Rendering proof | player visible-vs-hidden diff inside projected box **48,785 px / 82,365 px (59%)**; NPC box diff **8,168 px** |
+| Perf (JS only) | controller+bridge+visual+NPC step **0.12 ms**; character pass 12 draw calls; SwiftShader 0.41 fps (not device) |
 
 ### Evidence screenshots (`evidence/`)
 
@@ -176,7 +176,7 @@ drag to orbit (adds `WASD/Shift/Space` on desktop).
 
 ## 6. Limits / what was not verified here
 
-- **Phone performance not measured**: SwiftShader 0.37 fps at 1280×720 is a CPU
+- **Phone performance not measured**: SwiftShader 0.41 fps at 1280×720 is a CPU
   rasterizer number only. The same bundle is the input for Instinct's perf measurement
   (HUD fps, `window.__SANAA005.getState().fps`, `performance` timings).
 - **No real-device interaction run** (S23 Ultra): touch D-pad/jump/run buttons are
@@ -205,7 +205,7 @@ drag to orbit (adds `WASD/Shift/Space` on desktop).
 
 - **Instinct**: measure on `SANAA-005-city-integration.zip` (same files as the branch);
   expected hot points: city pass (unchanged), NPC LOD1 ≈ 297k visible tris across 10
-  characters at spawn, v8 15.6k tris, character pass 12 draw calls; sim step 0.108 ms.
+  characters at spawn, v8 15.6k tris, character pass 12 draw calls; sim step 0.12 ms.
 - **Gemini 2**: contract v1.2 — (1) bridge browser load (move the window define outside
   `factory()` or guard the UMD assignment), (2) note that `world.groundHeightAt`
   requires finite `refY`, (3) optional world-data builder helper (boxes/surfaces from
