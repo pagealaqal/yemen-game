@@ -1,4 +1,4 @@
-befc3f5316c3c8d93c2d4771a75dae85f0d0e74daeca431749f2e0798e2fe3a9  ./REPORT.md
+6bd1f71a260618f607457adac5af3f1e0fa751e2e9119132b8671deeb4e34a8d  ./REPORT.md
 697e88db4c15af49ec2df42bcfa1ab8af73cd8c62e8651a306b10239a843fd92  ./dev/js/sanaa-bridge.js
 480fc2fa1e0e1850de723931859a89a30a369f9bf43bd23f04853c7f0b905615  ./dev/js/vendor/P1.1-r4/sanaa-player.js
 deabdb29d9aa84022ff62fcfedb434060e522e76362456b9cd0eae8091732f93  ./dev/js/vendor/P1.2-r1/sanaa-player.js
@@ -7,8 +7,11 @@ cefa2a901116cd4f372ab3e976905479a947f361a8bedadd85fbb38ab062638d  ./dev/js/vendo
 e71b6f8e274701aeaad4d15a519e9f3642ab67a742f2b5594b7f0bd0dd699791  ./dev/js/vendor/SANAA-003/sanaa-bridge-adapter.js
 430301f9a5c9583311ea656451b4ded346d0d94475f76984b52e9f64cb9b307a  ./dev/js/vendor/SANAA-003/sanaa-character.js
 480df4a2afc937a9d94851159ef2e83fd356f0f40368092c41c42ed6056d3cf2  ./dev/js/vendor/SANAA-003/sanaa-player-controller.js
+7c3a85675f918ffd21bf217d30feae6cbc05edf3727baebdc46d3f37790acdc7  ./evidence/harness-results.json
 3bf1aa51b9900d4ce4eb4afe396768c47bafda64486cc90d49dba917e37158a5  ./evidence/perf-results.json
+8d37c8504ba2e64f0a06cc5e3a67e9f5a5f8a4b9a51fde5394ab1e58f1fe09d8  ./tests/bridge-perf-adapter.mjs
 2aa95ff80c179737331a9d5d65bd1248ad22b8ec227edc579cdb935bb8e93a52  ./tests/fixtures/city.mjs
 2d2ec1db9b4b21f6e7e3c78eee60dcab17e99596727f6ccf75ac031123b0f136  ./tests/sanaa-bridge-alloc-probe.mjs
 6e3424c7e0bcdae061be778a580a3e670ba1abe154bc438dacdade2eb05555a4  ./tests/sanaa-bridge-perf.mjs
 63cc402cc8dfc61777491c38f6fe1eb7070664f719e7aa0dc00abb4c91a8d0d6  ./tests/sanaa-bridge-test.mjs
+0ccf4aed4632c306581936d2e9a27f2408465dc0d1d5679855edee714b80b10a  ./tests/vendor/bridge-perf-harness.mjs

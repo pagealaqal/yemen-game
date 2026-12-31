@@ -26,6 +26,9 @@ not engine data.
 | `tests/sanaa-bridge-test.mjs` | Contract + integration tests, Node only (40 tests) |
 | `tests/sanaa-bridge-perf.mjs` | Performance gate, Node only (18 gates) + evidence writer |
 | `tests/sanaa-bridge-alloc-probe.mjs` | Allocation probe child process (GC-event counter) |
+| `tests/bridge-perf-adapter.mjs` | Small adapter for Instinct's approved harness (`createBridge`, `createStub`, `cases`, `worstCase`; no test logic) |
+| `tests/vendor/bridge-perf-harness.mjs` | Instinct's approved harness, byte-identical (sha256 `0ccf4aed…`, from Pachat #1378) |
+| `evidence/harness-results.json` | Full raw output of the harness run |
 | `tests/fixtures/city.mjs` | Deterministic synthetic city (2,000 boxes, 51 surfaces) |
 | `evidence/perf-results.json` | Raw measured results of the last perf run |
 | `REPORT.md`, `SHA256SUMS.txt` | This report and fingerprints |
@@ -35,6 +38,8 @@ Run from the repository root:
 ```
 node SANAA-004/tests/sanaa-bridge-test.mjs
 node SANAA-004/tests/sanaa-bridge-perf.mjs
+BRIDGE_ADAPTER=$PWD/SANAA-004/tests/bridge-perf-adapter.mjs \
+  node SANAA-004/tests/vendor/bridge-perf-harness.mjs 100000
 ```
 
 ## 2. Contract surface (#1368)
@@ -164,7 +169,34 @@ layers); determinism, result-object reuse, stats, 2,000-box fixture index.
 `node SANAA-004/tests/sanaa-bridge-perf.mjs` → **TOTAL: passed 18, failures 0**
 (writes `evidence/perf-results.json`; exits non-zero on any failed gate).
 
-## 7. Limits — what is not verified
+## 7. Instinct's approved harness run (#1378 / #1379)
+
+`bridge-perf-harness.mjs` (sha256 `0ccf4aed4632c306581936d2e9a27f2408465dc0d1d5679855edee714b80b10a`,
+copied byte-identical to `tests/vendor/`) run with
+`BRIDGE_ADAPTER=$PWD/SANAA-004/tests/bridge-perf-adapter.mjs node SANAA-004/tests/vendor/bridge-perf-harness.mjs 100000`:
+
+- **Result: `pass: true`, all 14 checks pass** (exit code 0). Raw output in
+  `evidence/harness-results.json`.
+- Index build: **8.27 ms** (limit 50 ms).
+- Per-query (100,000 calls after 10,000 warm-up, per-call `hrtime` timing):
+
+| case | mean | p95 | p99 | max | bytes/call (harness `heapUsed`, limit ≤32) | stub p95 |
+|---|---|---|---|---|---|---|
+| groundHeightAt | 0.072 µs | **0.087 µs** | 0.149 µs | 50.9 µs | 0.18 | 0.163 µs |
+| isBlocked | 0.134 µs | **0.176 µs** | 0.257 µs | 81.1 µs | 0.17 | 0.119 µs |
+| queryCircle | 0.128 µs | **0.172 µs** | 0.278 µs | 51.2 µs | 0.01 | 0.202 µs |
+| raycast2D | 0.515 µs | **2.061 µs** | 3.266 µs | 122.6 µs | 0.01 | 1.239 µs |
+
+- Frame budget check (5 queries per function per frame, p95-based):
+  **0.012 ms** (limit 1.0 ms).
+- The per-call `max` spikes (50–122 µs) are individual `hrtime`-timed outliers
+  (timer jitter / OS scheduling); the gate is defined on p95/p99 and both are
+  far below budget. The harness's allocation check (`heapUsed` delta without
+  GC between, threshold ≤32 B/call) shows 0.0–0.2 B/call here; the stricter
+  GC-event probe in §5 shows 0 GC events for 200,000 calls per path.
+- No gate failed; no failure is hidden.
+
+## 8. Limits — what is not verified
 
 - **No city engine in the repo**: tests and performance use synthetic 2,000-box
   data (14 dense clusters, one tight souq block, ramps and bridge decks), not

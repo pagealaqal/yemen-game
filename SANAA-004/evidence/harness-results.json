@@ -1,0 +1,122 @@
+{
+ "callsPerFn": 100000,
+ "frameBudgetMs": 16.666666666666668,
+ "queriesPerFrame": 20,
+ "results": {
+  "groundHeightAt": {
+   "n": 100000,
+   "mean": 0.07202361999999733,
+   "p50": 0.065,
+   "p95": 0.087,
+   "p99": 0.149,
+   "max": 50.944,
+   "bytesPerCall": 0.1804,
+   "stubP95": 0.163
+  },
+  "isBlocked": {
+   "n": 100000,
+   "mean": 0.13419743000002318,
+   "p50": 0.127,
+   "p95": 0.176,
+   "p99": 0.257,
+   "max": 81.141,
+   "bytesPerCall": 0.1652,
+   "stubP95": 0.119
+  },
+  "queryCircle": {
+   "n": 100000,
+   "mean": 0.12806627999998801,
+   "p50": 0.121,
+   "p95": 0.172,
+   "p99": 0.278,
+   "max": 51.205,
+   "bytesPerCall": 0.012,
+   "stubP95": 0.202
+  },
+  "raycast2D": {
+   "n": 100000,
+   "mean": 0.5146215900000002,
+   "p50": 0.163,
+   "p95": 2.061,
+   "p99": 3.266,
+   "max": 122.631,
+   "bytesPerCall": 0.0112,
+   "stubP95": 1.239
+  }
+ },
+ "indexBuildMs": 8.268542,
+ "queriesPerFunctionPerFrame": 5,
+ "checks": [
+  {
+   "name": "groundHeightAt.p95<=25us",
+   "ok": true,
+   "detail": "0.09us"
+  },
+  {
+   "name": "groundHeightAt.p99<=50us",
+   "ok": true,
+   "detail": "0.15us"
+  },
+  {
+   "name": "groundHeightAt.noAllocation",
+   "ok": true,
+   "detail": "0.2B/call"
+  },
+  {
+   "name": "isBlocked.p95<=25us",
+   "ok": true,
+   "detail": "0.18us"
+  },
+  {
+   "name": "isBlocked.p99<=50us",
+   "ok": true,
+   "detail": "0.26us"
+  },
+  {
+   "name": "isBlocked.noAllocation",
+   "ok": true,
+   "detail": "0.2B/call"
+  },
+  {
+   "name": "queryCircle.p95<=25us",
+   "ok": true,
+   "detail": "0.17us"
+  },
+  {
+   "name": "queryCircle.p99<=50us",
+   "ok": true,
+   "detail": "0.28us"
+  },
+  {
+   "name": "queryCircle.noAllocation",
+   "ok": true,
+   "detail": "0.0B/call"
+  },
+  {
+   "name": "raycast2D.p95<=150us",
+   "ok": true,
+   "detail": "2.06us"
+  },
+  {
+   "name": "raycast2D.p99<=300us",
+   "ok": true,
+   "detail": "3.27us"
+  },
+  {
+   "name": "raycast2D.noAllocation",
+   "ok": true,
+   "detail": "0.0B/call"
+  },
+  {
+   "name": "frameBudget<=1.0ms",
+   "ok": true,
+   "detail": "0.012ms (5 queries per function per frame, p95-based)"
+  },
+  {
+   "name": "indexBuild<=50ms",
+   "ok": true,
+   "detail": "8.3ms"
+  }
+ ],
+ "pass": true
+}
